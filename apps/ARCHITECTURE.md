@@ -46,4 +46,4 @@ Workflow CI đặt ở `.github/workflows/` tại gốc repo, vì GitHub chỉ �
 
 - Xem thử lúc code: Expo Go hoặc development build trên iPhone.
 - Build iOS và gửi App Store làm được từ Windows qua dịch vụ build cloud của Expo, cần tài khoản Apple Developer. Máy ảo iOS chỉ có trên macOS.
-- Kính thật cần iOS 26 trở lên. iOS cũ hơn hiện `View` thường, nên phải có nền thay thế (`design/.rules/DESIGN-GUIDELINE.md`, mục Kính).
+- App chạy từ iOS 26 trở lên, là bản đầu tiên có kính thật. Vẫn phải có nền thay thế cho người bật Giảm độ trong suốt (`design/.rules/DESIGN-GUIDELINE.md`, mục Kính).

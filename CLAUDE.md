@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-MyTV iOS: Thiết kế lại app MyTV trên iPhone: xem truyền hình, phim và nội dung giải trí, cho thuê bao MyTV. Nền tảng: app iOS viết bằng React Native (Expo) + TypeScript. Design dựng trên Builder Studio. Tài liệu và trao đổi bằng tiếng Việt.
+MyTV iOS: Thiết kế lại app MyTV trên iPhone và iPad: xem truyền hình, phim và nội dung giải trí, cho thuê bao MyTV. Nền tảng: app iOS viết bằng React Native (Expo) + TypeScript. Design dựng trên Builder Studio. Tài liệu và trao đổi bằng tiếng Việt.
 File này giữ rule chung cho cả dự án. Mỗi folder có `CLAUDE.md` riêng, chỉ nói về folder đó: đọc nó trước khi đọc hoặc sửa file trong folder.
 
 ## Bản đồ folder

@@ -1,6 +1,6 @@
 # MyTV iOS
 
-Thiết kế lại app MyTV trên iPhone: xem truyền hình, phim và nội dung giải trí, cho thuê bao MyTV.
+Thiết kế lại app MyTV trên iPhone và iPad: xem truyền hình, phim và nội dung giải trí, cho thuê bao MyTV.
 
 > **Trạng thái:** repo mới khởi tạo, chưa có code. Hiện có khung tài liệu, rule design, khung thư mục của app và tài liệu hướng dẫn cho agent. Nền tảng: app iOS viết bằng React Native (Expo) + TypeScript.
 

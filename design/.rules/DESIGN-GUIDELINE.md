@@ -137,12 +137,12 @@ Design trên Builder Studio dùng [Liquid Glass UI](https://liquidglass.onemoret
 
 - **Phần nào của giao diện dùng kính:** _chưa chốt_.
 - Chỉ chọn hiệu ứng kính mà app iOS làm được: `regular` hoặc `clear`, màu phủ (tint), phản hồi khi chạm, các mảnh kính gần nhau hoà vào nhau.
-- Mỗi chỗ dùng kính phải có bản thay thế cho iOS dưới 26 và cho người bật Giảm độ trong suốt: nền đặc bằng token `bg-*`, chữ vẫn đạt tương phản. Vẽ cả hai bản.
+- Mỗi chỗ dùng kính phải có bản thay thế cho người bật Giảm độ trong suốt: nền đặc bằng token `bg-*`, chữ vẫn đạt tương phản. Vẽ cả hai bản.
 - Đo tương phản của chữ trên kính với nền sáng nhất và tối nhất có thể nằm dưới nó (poster, video).
 
 ## Bố cục
 
-Khung vẽ trên Builder Studio: điện thoại rộng 390. iPad và các cỡ iPhone khác cần vẽ: _chưa chốt_.
+Khung vẽ trên Builder Studio: điện thoại rộng 390, và iPad. Cỡ khung iPad và các cỡ iPhone khác cần vẽ: _chưa chốt_.
 
 - Nội dung và nút bấm nằm trong vùng an toàn (safe area): không bị Dynamic Island, góc bo hay thanh Home che.
 - Vùng chạm tối thiểu 44 × 44 pt.
