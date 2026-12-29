@@ -1,0 +1,41 @@
+# design/
+
+Định hướng hình ảnh, design token và rule dựng component, page của MyTV iOS. Design dựng trên Builder Studio (project **MyTV iOS**, nền tảng App).
+
+| File | Chứa gì | Đọc khi |
+|---|---|---|
+| `VISUAL-DIRECTION.md` | Bản mới nhất đã chốt về định hướng hình ảnh và lý do đằng sau: tone & voice, inspiration, reference, shape, pattern | Đề xuất bộ màu, bộ token hoặc một quyết định hình ảnh |
+| `DESIGN-TOKEN.md` | Toàn bộ design token của dự án, chia theo cụm và ba tầng primitive → brand → semantic, mỗi token ghi alias | Cần chọn một token; thêm, sửa, xoá token |
+| `.rules/DESIGN-TOKEN-RULE.md` | Kiến trúc ba tầng token, cách đặt tên, quy trình khi cần một màu. Chỉ giữ rule; danh sách token nằm ở `DESIGN-TOKEN.md` | Trước khi thêm hoặc đổi token; tô màu cho một phần tử |
+| `.rules/DESIGN-GUIDELINE.md` | Dùng gì ở đâu: màu, trạng thái tương tác, chữ, icon, bo góc, kính, bố cục, chuyển động, giọng văn | Dựng hoặc review giao diện |
+| `.rules/MAIN-COMPONENT-RULE.md` | Bốn tầng component, bên trong component, đặt tên, việc đi kèm | Tạo, sửa, đổi tên, chuyển folder, xoá, review một component |
+| `.rules/SNOWFLAKE-RULE.md` | Rule riêng của `_SF_`: một enum chốt cấu hình, thêm / bỏ trường hợp | Tạo hoặc sửa một `_SF_` |
+| `.rules/TEMPLATE-RULE.md` | Dựng page từ một template `_TP_` và các `_SF_`; sắp page theo flow | Dựng, sửa, review một page |
+| `.rules/CONNECT-CODE-RULE.md` | Export từ Builder Studio về repo, viết lại component bằng React Native, giữ bảng trạng thái | Export; viết component React Native; tạo, đổi tên, xoá component |
+| `components/` | Design doc của từng component: `<ID>.md`, ví dụ `ELButton.md` | Tạo, sửa, dùng hoặc chuyển một component sang code |
+| `builder-studio/` | Bản export App mới nhất từ Builder Studio, đã giải nén. Chỉ đọc | Xem code của design; viết component React Native |
+
+## Tầng component
+
+`_EL_` Element → `_MC_` Main Component → `_SF_` Snowflake → `_TP_` Template → Page. Tầng bên phải dựng từ tầng bên trái. Rule của từng tầng: `.rules/MAIN-COMPONENT-RULE.md`. Bản đồ mọi component (nằm ở tầng nào, dựng từ gì, ai dùng): `apps/docs/COMPONENT-MAP.md`.
+
+## Ghi vào VISUAL-DIRECTION.md
+
+File này chỉ chứa nội dung user đã chốt. Trước khi ghi: tóm tắt lại định hướng cho user, đợi user xác nhận, rồi mới ghi. Đề xuất đang bàn dở thì giữ trong cuộc trao đổi.
+
+## Ghi vào DESIGN-TOKEN.md
+
+Thêm, sửa token theo quy trình ở `.rules/DESIGN-TOKEN-RULE.md`. Mỗi token nằm đúng tầng và đúng cụm của nó, kèm alias trỏ xuống token tầng dưới.
+
+## Bản chính nằm ở đâu
+
+| Thứ | Bản chính | Bản đi theo |
+|---|---|---|
+| Rule | `.rules/` trong repo | Không có bản sao trên Builder Studio |
+| Giao diện component và page | Project **MyTV iOS** trên Builder Studio | `builder-studio/` (export), rồi `apps/src/components/` |
+| Token | `DESIGN-TOKEN.md` | Color preset trên Builder Studio, rồi `apps/src/theme/` |
+
+- Mở Builder Studio: trong bản clone của `tannguyenho/builder-studio`, chạy `npm run dev`, rồi mở http://localhost:3333.
+- Project Builder Studio chỉ được lưu trong trình duyệt đang mở nó. Xoá dữ liệu trình duyệt hoặc đổi máy là mất project, và Builder Studio chưa nhập lại được bản export. Sau mỗi phiên sửa design thì export về repo theo `.rules/CONNECT-CODE-RULE.md`.
+- `builder-studio/` chỉ được thay bằng một bản export mới, không sửa tay. Muốn đổi giao diện thì sửa trên Builder Studio.
+- Lượt làm việc không mở được Builder Studio: báo user những thay đổi design còn chờ làm trên đó.

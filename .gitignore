@@ -1,0 +1,8 @@
+.claude/worktrees/
+.claude/settings.local.json
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Tài liệu cá nhân để tạm ở gốc repo, không đưa lên git
+/*.pdf
