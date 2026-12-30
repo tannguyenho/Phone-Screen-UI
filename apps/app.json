@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "MyTV",
+    "slug": "mytv-ios",
+    "scheme": "mytv",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#121212",
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "ios": {
+      "bundleIdentifier": "vn.mytv.ios.dev",
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-font",
+      "expo-status-bar",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "DEFAULT"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

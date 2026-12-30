@@ -1,0 +1,26 @@
+/* Chỉ bản web xem thử. Đưa cỡ chữ và vùng chạm của Liquid Glass UI về đúng bộ của app
+   (src/theme/type.ts, NFR-14). Thư viện ở src/vendor/ giữ nguyên bản gốc. */
+.mytv-glass.mytv-glass svg { width: var(--glass-icon, 20px); height: var(--glass-icon, 20px); }
+.mytv-tabbar [role='tab'] { font-size: 11px; line-height: 15px; font-weight: 400; letter-spacing: 0; padding-inline: 0; }
+.mytv-tabbar [role='tab'][aria-selected='true'] { font-weight: 600; }
+.mytv-tabs { width: 100%; }
+.mytv-tabs [role='tab'], .mytv-tabs [role='radio'] { flex: 1 1 0; height: 44px; padding-inline: 10px; font-size: 15px; line-height: 21px; }
+[data-glass-popup] { max-width: calc(100vw - 32px); }
+[data-glass-popup] [role^='menuitem'], [data-glass-popup] [role='option'] { min-height: 44px; font-size: 17px; line-height: 24px; }
+.mytv-input input { font-size: 17px; line-height: 24px; color: inherit; font-family: inherit; }
+.mytv-input[data-error] > div { outline: 1px solid #ff5c53; outline-offset: -1px; }
+.mytv-dialog h2 { font-size: 17px; line-height: 24px; }
+.mytv-dialog p { font-size: 15px; line-height: 21px; }
+.mytv-dialog button { min-height: 44px; font-size: 17px; line-height: 24px; }
+.mytv-toast { font-size: 15px; line-height: 21px; }
+.mytv-toast [data-slot='toast-title'] { font-size: 15px; line-height: 21px; }
+.mytv-toast [data-slot='toast-description'] { font-size: 13px; line-height: 18px; }
+.mytv-toast button { min-width: 44px; min-height: 44px; font-size: 15px; }
+.mytv-accordion button { min-height: 44px; font-size: 17px; line-height: 24px; }
+.mytv-accordion [data-glass-accordion-panel] > div { font-size: 15px; line-height: 21px; }
+.mytv-select button { font-size: 17px; line-height: 24px; }
+.mytv-slide { font-size: 17px; line-height: 24px; }
+.mytv-slider :is(span, label, output) { font-size: 15px; line-height: 21px; }
+.mytv-slide-fill { background: #ff5c53; color: #121212; }
+/* Trình duyệt tự vẽ viền và nền cho phần tử popover; kính đã có viền và nền riêng. */
+[data-glass-popup][popover] { border: 0; background: transparent; }

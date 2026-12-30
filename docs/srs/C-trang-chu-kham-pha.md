@@ -195,7 +195,7 @@ Không có thông báo riêng. Lưu theo F-042, nhắc lịch theo F-037, mời 
 
 | Màn | Trạng thái |
 |---|---|
-| Banner | Đang tải, phim miễn phí, phim cần gói, đang xem dở, kênh trực tiếp, sự kiện sắp diễn ra, đã lưu, chỉ có một nội dung, ảnh không tải được, có nhãn Top 10 (F-084) |
+| Banner | Đang tải, phim miễn phí, phim cần gói, đang xem dở, kênh trực tiếp, sự kiện sắp diễn ra, đã lưu, chỉ có một nội dung, ảnh không tải được |
 | Banner trên iPad | Cầm dọc, cầm ngang, chia đôi màn hình |
 
 ### Tiêu chí nghiệm thu
@@ -1259,68 +1259,3 @@ Trên iPad cầm ngang, danh sách nằm bên trái, trang chi tiết nằm bên
 | AC-029-21 | 01, 12 | Trên hệ thống đã có mười thông báo phim mới; cài app mới, mở app là khách | Chuông không có số, danh sách trống; gửi thêm một phim mới thì chuông ghi 1 |
 | AC-029-22 | 06, 08 | Phát hành tập mới của một phim ngắn nhiều tập đang xem dở; bấm mục đó trong danh sách rồi quay lại; phát hành tập nữa, đang ở Phim truyện thì bấm thông báo của iOS rồi quay lại | Cả hai lần mở phim ngắn ở đúng tập mới; lần đầu quay lại danh sách, lần sau quay lại Phim truyện |
 | AC-029-23 | 03, 06, 11 | Tắt cả ba công tắc trên máy này; trên máy khác, đặt lại mật khẩu mà không đăng xuất các thiết bị khác | iOS vẫn hiện thông báo; danh sách có mục đó, bấm vào thì mở trang Tài khoản |
-
-## F-084 Nhãn Top 10 trên banner
-
-Người xem biết phim trên banner đang đứng hạng mấy trong tuần.
-
-### Luồng chính
-
-Bắt đầu khi banner trang chủ hiện một phim đang có trong Top 10.
-
-1. App gắn nhãn thứ hạng lên phim đó.
-2. Người xem bấm banner như bình thường (F-019).
-
-### Sơ đồ luồng
-
-```mermaid
-flowchart TD
-  A["Banner hiện một nội dung"] --> B{"Ở đâu, ai đang xem?"}
-  B -->|"Không phải banner trang chủ"| X["Không có nhãn"]
-  B -->|"Hồ sơ trẻ em"| X
-  B -->|"Banner trang chủ; khách, hồ sơ thường"| C{"Lấy được thứ hạng tuần này?"}
-  C -->|"Không lấy được"| E1["ER-084-01"] --> X
-  C -->|"Phim không có trong Top 10"| X
-  C -->|"Có"| D["Hiện nhãn, ví dụ Top 1 Phim bộ tuần này"]
-  D -->|"Sang tuần mới, hoặc rời Top 10"| X
-  D -->|"Đổi thứ hạng"| D
-  D & X -->|"Bấm banner"| P["Như F-019"]
-```
-
-### Yêu cầu
-
-| Mã | Yêu cầu |
-|---|---|
-| FR-084-01 | Nhãn chỉ có trên banner ở mục Đề xuất của Trang chủ. Không có trên thẻ nội dung, trang phim, chuyên mục và các tab khác. |
-| FR-084-02 | Nhãn ghi thứ hạng và loại phim: "Top 1 Phim bộ tuần này", "Top 4 Phim lẻ tuần này". Thứ hạng khớp với F-023. |
-| FR-084-03 | Phim đổi hạng thì số đổi theo. Phim rời Top 10 hoặc hết tuần thì nhãn mất ở lần tải kế tiếp. Tuần tính từ Thứ Hai tới Chủ Nhật theo giờ Việt Nam. |
-| FR-084-04 | Nhãn không che tên phim, nhãn độ tuổi và các nút, đọc được trên ảnh sáng và ảnh tối. VoiceOver đọc nhãn ngay sau tên phim. |
-| FR-084-05 | Khách và mọi hồ sơ thường thấy nhãn như nhau. Hồ sơ trẻ em không có nhãn. |
-
-### Thông báo trong app
-
-Không có thông báo riêng.
-
-### Lỗi và ngoại lệ
-
-| Mã | Tình huống | App hiện | Người dùng làm được gì |
-|---|---|---|---|
-| ER-084-01 | Không lấy được thứ hạng | Không hiện nhãn, banner vẫn chạy bình thường | Không phải làm gì; app thử lại ở lần tải kế tiếp |
-
-### Màn hình và trạng thái cần vẽ
-
-| Màn | Trạng thái |
-|---|---|
-| Banner | Có nhãn Phim bộ, có nhãn Phim lẻ, hạng 10, ảnh sáng, ảnh tối, không có nhãn; iPhone, iPad |
-
-### Tiêu chí nghiệm thu
-
-| Mã | Kiểm | Khi | Thì |
-|---|---|---|---|
-| AC-084-01 | 01 | Tìm một phim đang có nhãn trên banner ở các dải, trang phim và tab Phim truyện | Chỉ banner trang chủ có nhãn |
-| AC-084-02 | 02 | So số trên nhãn với dải Top 10 | Cùng thứ hạng, đúng Phim bộ hoặc Phim lẻ |
-| AC-084-03 | 03 | Trên hệ thống, đổi phim từ hạng 1 xuống hạng 3, rồi đưa ra khỏi Top 10; mỗi lần tải lại trang chủ | Nhãn thành Top 3; sau đó mất nhãn, phim vẫn ở banner |
-| AC-084-04 | 03 | Để app qua Thứ Hai khi chưa có bảng của tuần mới, tải lại trang chủ | Không còn nhãn của tuần cũ |
-| AC-084-05 | 04 | Xem nhãn trên một ảnh rất sáng và một ảnh rất tối; bật VoiceOver | Đọc được cả hai; nghe tên phim rồi tới nhãn |
-| AC-084-06 | 05 | Xem banner khi là khách, khi ở hồ sơ thường, khi ở hồ sơ trẻ em | Hai người đầu thấy nhãn giống nhau; hồ sơ trẻ em không có |
-| AC-084-07 | 02 | Chặn phần thứ hạng trên hệ thống, mở trang chủ | Banner chạy bình thường, không có nhãn, không có câu lỗi |

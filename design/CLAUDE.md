@@ -4,6 +4,7 @@
 
 | File | Chứa gì | Đọc khi |
 |---|---|---|
+| `DESIGN.md` | Bản tóm tắt hệ thống thiết kế theo định dạng DESIGN.md: giá trị màu sáng và tối, rule chính, chọn element nào. Giá trị màu chép từ `DESIGN-TOKEN.md`, rule chép từ `.rules/` | Cần nắm nhanh cả hệ thống để dựng một màn; đưa cho công cụ đọc định dạng DESIGN.md |
 | `VISUAL-DIRECTION.md` | Bản mới nhất đã chốt về định hướng hình ảnh và lý do đằng sau: tone & voice, inspiration, reference, shape, pattern | Đề xuất bộ màu, bộ token hoặc một quyết định hình ảnh |
 | `DESIGN-TOKEN.md` | Toàn bộ design token của dự án, chia theo cụm và ba tầng primitive → brand → semantic, mỗi token ghi alias | Cần chọn một token; thêm, sửa, xoá token |
 | `.rules/DESIGN-TOKEN-RULE.md` | Kiến trúc ba tầng token, cách đặt tên, quy trình khi cần một màu. Chỉ giữ rule; danh sách token nằm ở `DESIGN-TOKEN.md` | Trước khi thêm hoặc đổi token; tô màu cho một phần tử |
@@ -25,7 +26,7 @@ File này chỉ chứa nội dung user đã chốt. Trước khi ghi: tóm tắt
 
 ## Ghi vào DESIGN-TOKEN.md
 
-Thêm, sửa token theo quy trình ở `.rules/DESIGN-TOKEN-RULE.md`. Mỗi token nằm đúng tầng và đúng cụm của nó, kèm alias trỏ xuống token tầng dưới.
+Thêm, sửa token theo quy trình ở `.rules/DESIGN-TOKEN-RULE.md`. Mỗi token nằm đúng tầng và đúng cụm của nó, kèm alias trỏ xuống token tầng dưới. Đổi giá trị hoặc alias thì sửa `DESIGN.md` trong cùng lượt.
 
 ## Bản chính nằm ở đâu
 
@@ -35,7 +36,7 @@ Thêm, sửa token theo quy trình ở `.rules/DESIGN-TOKEN-RULE.md`. Mỗi toke
 | Giao diện component và page | Project **MyTV iOS** trên Builder Studio | `builder-studio/` (export), rồi `apps/src/components/` |
 | Token | `DESIGN-TOKEN.md` | Color preset trên Builder Studio, rồi `apps/src/theme/` |
 
-- Mở Builder Studio: trong bản clone của `tannguyenho/builder-studio`, chạy `npm run dev`, rồi mở http://localhost:3333.
+- Mở Builder Studio: trong bản clone của `tannguyenho/builder-studio`, chạy `npm run dev`, rồi mở http://localhost:3333/builder/mytv-ios.
 - Project Builder Studio chỉ được lưu trong trình duyệt đang mở nó. Xoá dữ liệu trình duyệt hoặc đổi máy là mất project, và Builder Studio chưa nhập lại được bản export. Sau mỗi phiên sửa design thì export về repo theo `.rules/CONNECT-CODE-RULE.md`.
 - `builder-studio/` chỉ được thay bằng một bản export mới, không sửa tay. Muốn đổi giao diện thì sửa trên Builder Studio.
 - Lượt làm việc không mở được Builder Studio: báo user những thay đổi design còn chờ làm trên đó.

@@ -49,7 +49,6 @@ Mỗi tính năng của đợt 1 dẫn tới bốn tài liệu và giai đoạn 
 | F-027 | Duyệt theo thể loại, quốc gia | [PRD](prd/C-trang-chu-kham-pha.md#f-027-duyệt-theo-thể-loại-quốc-gia) | [SRS](../srs/C-trang-chu-kham-pha.md#f-027-duyệt-theo-thể-loại-quốc-gia), 10 yêu cầu | [API](../api/C-trang-chu-kham-pha.md#f-027-duyệt-theo-thể-loại-quốc-gia), 2 API | [Test](../test-cases/C-trang-chu-kham-pha.md#f-027-duyệt-theo-thể-loại-quốc-gia), 16 case | 6 |
 | F-028 | Trang chuyên mục | [PRD](prd/C-trang-chu-kham-pha.md#f-028-trang-chuyên-mục) | [SRS](../srs/C-trang-chu-kham-pha.md#f-028-trang-chuyên-mục), 11 yêu cầu | [API](../api/C-trang-chu-kham-pha.md#f-028-trang-chuyên-mục), dùng lại | [Test](../test-cases/C-trang-chu-kham-pha.md#f-028-trang-chuyên-mục), 15 case | 6 |
 | F-029 | Thông báo trong app | [PRD](prd/C-trang-chu-kham-pha.md#f-029-thông-báo-trong-app) | [SRS](../srs/C-trang-chu-kham-pha.md#f-029-thông-báo-trong-app), 14 yêu cầu | [API](../api/C-trang-chu-kham-pha.md#f-029-thông-báo-trong-app), 4 API | [Test](../test-cases/C-trang-chu-kham-pha.md#f-029-thông-báo-trong-app), 26 case | 2 |
-| F-084 | Nhãn Top 10 trên banner | [PRD](prd/C-trang-chu-kham-pha.md#f-084-nhãn-top-10-trên-banner) | [SRS](../srs/C-trang-chu-kham-pha.md#f-084-nhãn-top-10-trên-banner), 5 yêu cầu | [API](../api/C-trang-chu-kham-pha.md#f-084-nhãn-top-10-trên-banner), dùng lại | [Test](../test-cases/C-trang-chu-kham-pha.md#f-084-nhãn-top-10-trên-banner), 7 case | 6 |
 
 ## D. Truyền hình
 

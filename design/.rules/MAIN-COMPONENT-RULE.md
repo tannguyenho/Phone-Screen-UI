@@ -53,4 +53,6 @@ Xong khi (cả tạo lẫn sửa): component có đúng một design doc và đ�
 - **Trạng thái tương tác chỉ có Hover và Pressed.** Đang chọn, bị tắt, đang tải, lỗi là variant thường của component.
 - **Component và page chỉ nhận style viết thẳng (inline style) và preset.** Class CSS và Tailwind không hiện trong trình thiết kế.
 - **Một số tên bị từ chối** vì trùng thứ code cần (`Image`, `Link`, `Script`, `Component`…). Đặt đủ tiền tố tầng thì không gặp.
+- **Component code (như `GlassButton`) không tạo thẳng thành component được.** Bọc nó bằng Create Layout trước, rồi chọn khung bọc và bấm Make Component.
+- **Prop dạng danh sách không biến thành prop của component bọc ngoài được** (ví dụ danh sách tab). Sửa danh sách trong component gốc.
 - **Bản export App chỉ nhận một danh sách thư viện cố định.** Import ngoài danh sách thì export báo lỗi và dừng. Tình trạng của Liquid Glass UI: `apps/docs/COMPONENT-MAP.md`, mục Đồng bộ với code.

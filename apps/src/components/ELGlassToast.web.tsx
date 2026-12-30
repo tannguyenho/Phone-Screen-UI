@@ -1,0 +1,13 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { GlassToaster, toast } from '@/vendor/liquid-glass/glass-toast';
+import type { ToastOptions } from './glass.types';
+import './ELGlassSurface';
+
+export function showToast({ title, text, kind = 'success', actionLabel, onAction }: ToastOptions) {
+  toast[kind](title, { description: text, duration: 5000, ...(actionLabel && { action: { label: actionLabel, onAction: () => onAction?.() } }) });
+}
+
+export function ELGlassToastHost() {
+  const { top } = useSafeAreaInsets();
+  return <GlassToaster side="top" align="center" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} gather={false} offset={top + 8} className="mytv-toast" />;
+}

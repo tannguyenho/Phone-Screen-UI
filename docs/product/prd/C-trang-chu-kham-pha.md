@@ -21,7 +21,7 @@ Mở app là thấy ngay thứ đáng xem, cần tìm gì thì tìm được tro
 - **Mức ưu tiên**: Phải có.
 - **Trong phạm vi**: tối đa 10 nội dung do hệ thống chọn, gồm phim, kênh, sự kiện; tự chuyển sau 5 giây và dừng khi người xem chạm vào; nút chính theo quyền xem; nút lưu, yêu thích kênh hoặc nhắc lịch; ảnh khổ ngang cho iPad; không tự chuyển khi bật Giảm chuyển động hoặc VoiceOver.
 - **Ngoài phạm vi**: tự phát trailer hoặc video trong banner; banner quảng cáo của bên ngoài (F-073); chọn banner riêng cho từng hồ sơ thường; banner dẫn tới trang web.
-- **Phụ thuộc**: F-072 (nút chính và quyền xem); F-042, F-036, F-037 (nút lưu theo loại nội dung); F-084 (nhãn Top 10); F-016 (nội dung trẻ em); người biên tập của MyTV chọn nội dung và ảnh hai khổ.
+- **Phụ thuộc**: F-072 (nút chính và quyền xem); F-042, F-036, F-037 (nút lưu theo loại nội dung); F-016 (nội dung trẻ em); người biên tập của MyTV chọn nội dung và ảnh hai khổ.
 - **Đo bằng**: tỷ lệ lượt mở trang chủ có bấm vào banner (NFR-25: Bấm banner).
 
 ## F-020 Thanh danh mục phụ
@@ -65,7 +65,7 @@ Mở app là thấy ngay thứ đáng xem, cần tìm gì thì tìm được tro
 - **Mức ưu tiên**: Phải có.
 - **Trong phạm vi**: hai dải Top 10 Phim bộ và Top 10 Phim lẻ; số thứ hạng to cạnh poster; ngày cập nhật; ẩn dải khi có dưới ba phim.
 - **Ngoài phạm vi**: Top 10 theo thể loại, theo tỉnh thành hay theo từng hồ sơ; hiện số lượt xem; mũi tên tăng giảm hạng; Top 10 của kênh, sự kiện và Shorts.
-- **Phụ thuộc**: F-022 (thẻ nội dung); F-084 (nhãn trên banner dùng cùng thứ hạng); F-016 (hồ sơ trẻ em không có dải này); hệ thống thống kê lượt xem của MyTV tính thứ hạng.
+- **Phụ thuộc**: F-022 (thẻ nội dung); F-016 (hồ sơ trẻ em không có dải này); hệ thống thống kê lượt xem của MyTV tính thứ hạng.
 - **Đo bằng**: tỷ lệ lượt mở trang chủ có mở một phim từ dải Top 10 (NFR-25: Thẻ được bấm).
 
 ## F-024 Sự kiện trực tiếp trên trang chủ
@@ -133,14 +133,3 @@ Mở app là thấy ngay thứ đáng xem, cần tìm gì thì tìm được tro
 - **Ngoài phạm vi**: gửi thông báo qua email hay tin nhắn; xoá từng thông báo; hẹn giờ không làm phiền trong app (iOS đã có); lọc thông báo theo loại; thông báo cho hồ sơ trẻ em; trang soạn và gửi thông báo của MyTV.
 - **Phụ thuộc**: F-037 (nhắc lịch và quyền thông báo); F-076 (ba công tắc); F-007, F-017, F-056, F-067, F-068, F-110 (nguồn của từng loại); F-060 (nơi mở phim ngắn); F-016 (hồ sơ trẻ em); dịch vụ gửi thông báo của Apple.
 - **Đo bằng**: tỷ lệ lượt mở app từ thông báo có bắt đầu xem, lấy từ sự kiện Mở app (mở từ thông báo) và Mở app có xem.
-
-## F-084 Nhãn Top 10 trên banner
-
-- **Vấn đề**: banner giới thiệu một phim nhưng không cho biết vì sao phim đó đáng xem.
-- **Dành cho**: khách chưa đăng nhập, người đã mua gói, người xem phim bộ.
-- **Mục tiêu**: nhìn banner là biết phim đang đứng hạng mấy trong tuần, làm lý do để bấm xem.
-- **Mức ưu tiên**: Nên có.
-- **Trong phạm vi**: nhãn thứ hạng trên banner của mục Đề xuất; khớp với dải Top 10; tự đổi và tự mất theo bảng của tuần; đọc được bằng VoiceOver.
-- **Ngoài phạm vi**: nhãn Top 10 trên thẻ nội dung, trang phim và chuyên mục; bấm vào nhãn để mở dải Top 10; nhãn khác như Mới hay Độc quyền trên banner.
-- **Phụ thuộc**: F-019 (banner); F-023 (thứ hạng); F-016 (hồ sơ trẻ em không có nhãn).
-- **Đo bằng**: tỷ lệ bấm vào banner có nhãn so với banner không có nhãn (NFR-25: Bấm banner).

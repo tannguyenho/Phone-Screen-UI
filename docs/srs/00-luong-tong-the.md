@@ -371,7 +371,7 @@ Mỗi nhóm có bốn file cùng tên. PRD nói vì sao làm, SRS nói app hoạ
 |---|---|---|---|---|---|
 | A. Tài khoản và đăng nhập | F-001 đến F-012 | [PRD](../product/prd/A-tai-khoan-dang-nhap.md) | [SRS](A-tai-khoan-dang-nhap.md) | [API](../api/A-tai-khoan-dang-nhap.md) | [Test case](../test-cases/A-tai-khoan-dang-nhap.md) |
 | B. Hồ sơ | F-013 đến F-017 | [PRD](../product/prd/B-ho-so.md) | [SRS](B-ho-so.md) | [API](../api/B-ho-so.md) | [Test case](../test-cases/B-ho-so.md) |
-| C. Trang chủ và khám phá | F-018 đến F-029, F-084 | [PRD](../product/prd/C-trang-chu-kham-pha.md) | [SRS](C-trang-chu-kham-pha.md) | [API](../api/C-trang-chu-kham-pha.md) | [Test case](../test-cases/C-trang-chu-kham-pha.md) |
+| C. Trang chủ và khám phá | F-018 đến F-029 | [PRD](../product/prd/C-trang-chu-kham-pha.md) | [SRS](C-trang-chu-kham-pha.md) | [API](../api/C-trang-chu-kham-pha.md) | [Test case](../test-cases/C-trang-chu-kham-pha.md) |
 | D. Truyền hình | F-030 đến F-037, F-106, F-107 | [PRD](../product/prd/D-truyen-hinh.md) | [SRS](D-truyen-hinh.md) | [API](../api/D-truyen-hinh.md) | [Test case](../test-cases/D-truyen-hinh.md) |
 | E. Phim và nội dung theo yêu cầu | F-038 đến F-043, F-081, F-082, F-108, F-109 | [PRD](../product/prd/E-phim-tai-xuong.md) | [SRS](E-phim-tai-xuong.md) | [API](../api/E-phim-tai-xuong.md) | [Test case](../test-cases/E-phim-tai-xuong.md) |
 | F. Trình phát | F-044 đến F-053, F-083, F-098, F-099, F-101, F-102 | [PRD](../product/prd/F-trinh-phat.md) | [SRS](F-trinh-phat.md) | [API](../api/F-trinh-phat.md) | [Test case](../test-cases/F-trinh-phat.md) |

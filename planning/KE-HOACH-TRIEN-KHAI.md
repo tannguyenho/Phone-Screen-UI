@@ -50,8 +50,8 @@ Giai đoạn 6 không cần kết quả của 4 và 5, nên có thêm người t
 | 3 | 11 | 135 | 222 | 25 | 223 | 96 |
 | 4 | 15 | 130 | 162 | 9 | 165 | 62 |
 | 5 | 13 | 138 | 200 | 15 | 196 | 65 |
-| 6 | 10 | 95 | 128 | 14 | 135 | 49 |
-| Tổng | 83 | 938 | 1254 | 134 | 1277 | 491 |
+| 6 | 9 | 90 | 121 | 14 | 128 | 48 |
+| Tổng | 82 | 933 | 1247 | 134 | 1270 | 490 |
 
 ## Cách làm một tính năng
 
@@ -206,7 +206,7 @@ Chưa biết xem gì thì app gợi ý, biết rồi thì tìm ra ngay.
 **Tính năng**
 
 - Tìm: Tìm kiếm (F-025), Tìm bằng giọng nói (F-026), Tìm theo diễn viên, đạo diễn (F-109).
-- Khám phá: Top 10 (F-023), Nhãn Top 10 trên banner (F-084), Duyệt theo thể loại, quốc gia (F-027), Trang chuyên mục (F-028).
+- Khám phá: Top 10 (F-023), Duyệt theo thể loại, quốc gia (F-027), Trang chuyên mục (F-028).
 - Shorts: Luồng video ngắn (F-059), Phim ngắn nhiều tập (F-060), Từ Shorts sang phim gốc (F-061).
 
 **Design cần dựng**: trang tìm kiếm và kết quả, gồm phim của một diễn viên; bộ lọc; trang chuyên mục; luồng video dọc; danh sách tập của phim ngắn.
@@ -243,7 +243,7 @@ Ba dấu hiệu sau cần số của app cũ, lấy từ MyTV ở Giai đoạn 0
 
 ## Nếu cần rút ngắn
 
-Các tính năng mức Nên có làm sau cùng trong giai đoạn của nó, và bỏ được mà vẫn phát hành: Khoá nội dung theo độ tuổi (F-017), Phóng to hình khi xem truyền hình (F-051), Nhãn Thuyết minh AI, Đa ngôn ngữ (F-081), Biểu tượng Full HD và 4K (F-082), Giữ âm thanh và phụ đề giữa các tập (F-083), Nhãn Top 10 trên banner (F-084), Tìm theo diễn viên, đạo diễn (F-109).
+Các tính năng mức Nên có làm sau cùng trong giai đoạn của nó, và bỏ được mà vẫn phát hành: Khoá nội dung theo độ tuổi (F-017), Phóng to hình khi xem truyền hình (F-051), Nhãn Thuyết minh AI, Đa ngôn ngữ (F-081), Biểu tượng Full HD và 4K (F-082), Giữ âm thanh và phụ đề giữa các tập (F-083), Tìm theo diễn viên, đạo diễn (F-109).
 
 Thông tin và báo cáo quảng cáo (F-110) cũng đang ở mức Nên có, nhưng Nghị định 342/2025/NĐ-CP buộc phải có chỗ báo cáo quảng cáo, nên không bỏ.
 

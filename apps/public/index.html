@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- App chỉ có chế độ tối: kính Liquid Glass đọc class và data-theme này. -->
+<html lang="vi" class="dark" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" href="/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <style id="expo-reset">
+      @font-face { font-family: Inter; font-weight: 400; font-display: block; src: url('/fonts/Inter_400Regular.ttf'); }
+      @font-face { font-family: Inter; font-weight: 500; font-display: block; src: url('/fonts/Inter_500Medium.ttf'); }
+      @font-face { font-family: Inter; font-weight: 600; font-display: block; src: url('/fonts/Inter_600SemiBold.ttf'); }
+      html, body { height: 100%; background: #121212; color-scheme: dark; }
+      body { overflow: hidden; margin: 0; font-family: -apple-system, "SF Pro Text", Inter, sans-serif; }
+      :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+      :focus:not(:focus-visible) { outline: none; }
+      ::-webkit-scrollbar { display: none; }
+      #root { display: flex; height: 100%; flex: 1; overflow: clip; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

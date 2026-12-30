@@ -1,11 +1,12 @@
 # apps/
 
-Source code của MyTV iOS (app iOS viết bằng React Native (Expo) + TypeScript). Hiện mới có khung thư mục, chưa có code.
+Source code của MyTV iOS (app iOS viết bằng React Native (Expo) + TypeScript). Giao diện đợt 1 chạy bằng dữ liệu mẫu, chưa nối server.
 
 | File | Chứa gì | Đọc khi |
 |---|---|---|
 | `ARCHITECTURE.md` | Cây thư mục, vai trò từng phần, ranh giới giữa các phần | Trước khi thêm file hoặc chọn chỗ đặt code |
 | `docs/adr/` | ADR: quyết định kiến trúc khó đảo ngược của app | Trước khi sửa khu vực đã có ADR; ghi một quyết định kiến trúc mới |
+| `docs/giao-dien-dot-1/` | Task dựng giao diện đợt 1 theo từng nhóm màn, hướng dẫn chung và checklist kiểm; bắt đầu từ `TASKS.md` | Dựng, sửa hoặc kiểm một màn |
 | `docs/COMPONENT-MAP.md` | Bản đồ component theo bốn tầng: nằm ở đâu, dựng từ gì, ai đang dùng; trạng thái chuyển từ Builder Studio sang React Native | Sửa một component và cần biết ảnh hưởng tới đâu; chuyển component sang code |
 
 Rule dựng component và design token nằm ở `design/` (xem `design/CLAUDE.md`). Viết component React Native từ design: `design/.rules/CONNECT-CODE-RULE.md`. Quyết định của cả dự án nằm ở `docs/adr/` gốc repo.

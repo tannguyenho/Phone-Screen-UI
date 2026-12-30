@@ -43,7 +43,6 @@
 | F-027 | Duyệt theo thể loại, quốc gia | Lọc kho phim theo thể loại và quốc gia. |
 | F-028 | Trang chuyên mục | Trang riêng cho từng kho nội dung: Cine, Galaxy Play, Anime, Short Dramas, Học cùng MyTV. |
 | F-029 | Thông báo trong app | Danh sách thông báo có dấu chưa đọc, nút đánh dấu đã đọc hết, trang chi tiết. |
-| F-084 | Nhãn Top 10 trên banner | Top 10 Phim bộ, Top 10 Phim lẻ của tuần. Chỉ hiện trên banner trang chủ. |
 
 ## D. Truyền hình
 

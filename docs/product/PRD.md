@@ -11,7 +11,7 @@ Cập nhật: 30/12/2026 · Trạng thái: **đã duyệt ngày 30/12/2026**
 - Bốn việc phải tốt hơn app cũ: phát ổn định, vào tài khoản dễ, gói cước rõ ràng, quảng cáo đúng người.
 - Làm cho cả iPhone và iPad, chạy từ iOS 26 trở lên, chỉ có tiếng Việt.
 - Mở app là xem được nội dung miễn phí. Phần còn lại hầu hết cần đăng nhập.
-- Đợt 1 có 83 tính năng: 75 phải có, 8 nên có.
+- Đợt 1 có 82 tính năng: 75 phải có, 7 nên có.
 
 ## Vấn đề
 
@@ -52,12 +52,12 @@ Chỉ số là đề xuất. Số nền ghi "cần MyTV cấp" vì chưa có s�
 
 ## Phạm vi
 
-- **Đợt 1**: 83 tính năng ở mục Yêu cầu, trừ các dòng Để sau.
+- **Đợt 1**: 82 tính năng ở mục Yêu cầu, trừ các dòng Để sau.
 - **Thiết bị**: iPhone và iPad. iOS 26 trở lên, tức iPhone 11 và SE thế hệ 2 trở lên.
 - **Đợt sau, nhưng phải xong trước ngày phát hành**: Tiện ích VNPT khác (F-079), vì app cũ đang có.
 - **Đợt sau, không chặn phát hành**: Nhập e-voucher, mã giới thiệu (F-070) và Quà của tôi (F-071), vì chưa quan trọng; Góp ý về phụ đề, cảnh báo (F-054) và Chat hỗ trợ (F-078), vì mới thấy trên website.
 - **Bỏ hẳn**: xem chung và kết nối TV (gồm cả đưa hình lên TV), miễn phí data VinaPhone, Sport Hub cùng phần xem nhiều trận, tiếng Anh, và các tính năng mang mã đã bỏ ở dòng dưới. Phần nào app cũ đang có thì người dùng sẽ mất khi cập nhật, nên cần báo trước.
-- **Mã đã bỏ, không dùng lại**: F-062 đến F-065 (xem chung, kết nối TV), F-075 (miễn phí data VinaPhone), F-080 (tiếng Anh), F-100 (đưa hình lên TV), F-111 và F-112 (Sport Hub, xem nhiều trận), F-085 đến F-097, F-104, F-105, F-113. Tính năng mới lấy mã từ F-114.
+- **Mã đã bỏ, không dùng lại**: F-062 đến F-065 (xem chung, kết nối TV), F-075 (miễn phí data VinaPhone), F-080 (tiếng Anh), F-084 (nhãn Top 10 trên banner), F-100 (đưa hình lên TV), F-111 và F-112 (Sport Hub, xem nhiều trận), F-085 đến F-097, F-104, F-105, F-113. Tính năng mới lấy mã từ F-114.
 - **Ngoài phạm vi**: làm mới hoặc sửa backend, app trên TV, website, bản Android, trang quản trị.
 
 ## Dùng app khi chưa đăng nhập
@@ -114,7 +114,6 @@ Mỗi người trong nhà có Xem tiếp và đề xuất riêng. Trẻ em chỉ
 Mở app là thấy ngay thứ đáng xem hoặc thứ đang xem dở. Không còn lối vào nào dẫn tới dịch vụ đã ngừng như HBO GO.
 
 - **Phải có**: Thanh điều hướng đáy (F-018); Banner đầu trang (F-019); Thanh danh mục phụ (F-020); Xem tiếp (F-021); Dải nội dung đề xuất (F-022); Top 10 (F-023); Sự kiện trực tiếp trên trang chủ (F-024); Tìm kiếm (F-025); Tìm bằng giọng nói (F-026); Duyệt theo thể loại, quốc gia (F-027); Trang chuyên mục (F-028); Thông báo trong app (F-029).
-- **Nên có**: Nhãn Top 10 trên banner (F-084).
 
 ### D. Truyền hình
 
@@ -214,7 +213,7 @@ Các quy định thay đổi theo kênh hoặc theo gói thì app lấy từ h�
 Chưa ai mở app 3.1.6 để đối chiếu danh mục. Phần lớn tính năng có nguồn cho thấy đang có trên app điện thoại, trừ:
 
 - **Suy ra**: nguồn chỉ nói chung, hoặc chỉ mô tả trên website hay TV. Gồm F-010 đến F-012, F-015, F-017, F-027, F-029, F-036, F-037, F-049, F-052, F-054, F-072, F-078, F-098, F-099, F-101 đến F-103, F-107, F-108.
-- **Chưa rõ**: chưa có nguồn nào cho thấy đã có trên app điện thoại, cần đối chiếu. Gồm F-051, F-053, F-081 đến F-084, F-106, F-109, F-110. Trong số này, backend đã có F-053, F-106, F-109, F-110 (chủ dự án xác nhận ngày 30/12/2026).
+- **Chưa rõ**: chưa có nguồn nào cho thấy đã có trên app điện thoại, cần đối chiếu. Gồm F-051, F-053, F-081 đến F-083, F-106, F-109, F-110. Trong số này, backend đã có F-053, F-106, F-109, F-110 (chủ dự án xác nhận ngày 30/12/2026).
 
 ## Giả định
 

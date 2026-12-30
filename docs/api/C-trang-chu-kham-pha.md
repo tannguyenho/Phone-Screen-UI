@@ -49,7 +49,6 @@ Dùng lại API-022-01 với `slug` là `home`: mảng `banner`, tối đa 10 m�
 | Chữ trên nút chính | `banner[].entitlement` và `banner[].playTarget`, theo F-072 |
 | Đã lưu hay chưa | Dùng lại API của F-042: `GET /me/watchlist/ids`. Kênh thì `GET /me/favorite-channels` (F-036). Sự kiện sắp diễn ra thì danh sách nhắc trên máy (F-037) |
 | Bấm nút lưu | `PUT` hoặc `DELETE` của chính các API trên |
-| Nhãn Top 10 | `banner[].top10`, xem F-084 |
 
 `banner` là mảng rỗng, hoặc cả API-022-01 lỗi mà trang còn dữ liệu cũ không có banner, thì theo ER-019-01. Ảnh lỗi thì theo ER-019-02.
 
@@ -255,7 +254,6 @@ Trả về `200`:
       "genres": ["Tâm lý", "Gia đình"],
       "status": null,
       "startAt": null,
-      "top10": { "list": "SERIES", "rank": 1, "weekStart": "2026-12-28" },
       "entitlement": {
         "contentId": "ep_5",
         "state": "PLAYABLE",
@@ -276,7 +274,6 @@ Trả về `200`:
       "genres": [],
       "status": "UPCOMING",
       "startAt": "2026-12-30T20:30:00+07:00",
-      "top10": null,
       "entitlement": {
         "contentId": "evt_2001",
         "state": "UPCOMING",
@@ -934,12 +931,3 @@ Gọi hai lần: mã mới thay mã cũ của cùng `X-Device-Id`, gửi trùng 
 - `type` và `data` như ở API-029-01, nên bấm thông báo thì tới cùng nơi như bấm trong danh sách, kể cả khi app đã tắt hẳn. Bấm quay lại thì theo FR-018-02, không về danh sách. App gọi API-029-03 với `notificationId` (FR-029-08).
 - Máy đã tắt loại đó ở F-076, hoặc `permission` khác `GRANTED`, thì hệ thống gửi bản không có `alert`: iOS không hiện gì, app đang mở vẫn tăng số ở chuông (FR-029-01).
 - Sáu loại ở FR-029-11 thì hệ thống luôn gửi kèm `alert`, không xét công tắc ở F-076.
-
-## F-084 Nhãn Top 10 trên banner
-
-Dùng lại API-022-01: `banner[].top10` ở trang `home`.
-
-- `list` là `SERIES` hoặc `MOVIES`, `rank` từ 1 tới 10. App ghép thành "Top 1 Phim bộ tuần này" (FR-084-02). `rank` lấy từ cùng bảng với hai dải của F-023.
-- `weekStart` là Thứ Hai của tuần, theo giờ Việt Nam. Sang tuần mới mà chưa có bảng mới thì hệ thống trả `top10` là `null` (FR-084-03).
-- `top10` là `null` khi phim không ở trong Top 10, khi là kênh hay sự kiện, khi gọi bằng hồ sơ trẻ em, và khi hệ thống không lấy được thứ hạng (ER-084-01). Lỗi phần thứ hạng không làm hỏng cả API-022-01.
-- Mẫu ContentCard không có `top10`, nên nhãn không thể hiện ở nơi khác (FR-084-01).

@@ -259,15 +259,3 @@ Tài khoản, nội dung thử, máy và mức ưu tiên theo [cách kiểm chun
 | TC-029-24 | FR-029-07; NFR-17 | Thiết bị, P2 | iPad 11 inch cầm ngang; GOI-KHONG-QC; hai khuyến mãi | 1. Mở danh sách, bấm khuyến mãi thứ nhất, rồi thứ hai. 2. Chia đôi màn hình. | Danh sách ở bên trái đứng yên, trang chi tiết bên phải đổi theo. Bước 2 còn một cột, quay lại được danh sách. |
 | TC-029-25 | AC-029-22 | Chính, P1 | GOI-KHONG-QC; SHORT-BO còn ra tiếp, đang xem dở; iOS cho phép thông báo | 1. Phát hành tập mới, mở danh sách, bấm mục đó, bấm quay lại. 2. Sang Phim truyện, cuộn hai màn hình, về màn hình chính. 3. Phát hành tập nữa, bấm thông báo của iOS, bấm quay lại. | Cả hai lần phim ngắn mở ở đúng tập vừa phát hành, không qua trang phim. Bước 1 quay lại danh sách. Bước 3 quay lại Phim truyện, đúng vị trí đã cuộn. |
 | TC-029-26 | AC-029-23; TB-029-06 | Quyền, P0 | GOI-KHONG-QC trên hai máy; máy này tắt cả ba công tắc, iOS cho phép thông báo, app ở nền | 1. Trên máy kia, đặt lại mật khẩu, bỏ tích Đăng xuất khỏi các thiết bị khác. 2. Trên máy này, bấm thông báo của iOS. 3. Bấm chuông. | iOS hiện câu của F-007. Bước 2 mở trang Tài khoản. Bước 3 mục đó đứng đầu và đã đọc. |
-
-## F-084 Nhãn Top 10 trên banner
-
-| Mã | Kiểm | Loại | Chuẩn bị | Các bước | Kết quả mong đợi |
-|---|---|---|---|---|---|
-| TC-084-01 | AC-084-01 | Chính, P1 | KHACH; một phim bộ hạng 1 đang có trên banner | 1. Tìm phim đó trên banner, trong các dải, ở kết quả tìm, trên trang phim, ở tab Phim truyện và trong chuyên mục. | Chỉ banner ở mục Đề xuất có nhãn. |
-| TC-084-02 | AC-084-02 | Chính, P0 | KHACH; banner có một phim bộ hạng 1 và một phim lẻ hạng 4 | 1. Đọc hai nhãn. 2. So với hai dải Top 10. | "Top 1 Phim bộ tuần này" và "Top 4 Phim lẻ tuần này"; số khớp với hai dải. |
-| TC-084-03 | AC-084-03 | Chính, P1 | KHACH; phim hạng 1 trên banner | 1. Đổi thành hạng 3, tải lại Trang chủ. 2. Đổi thành hạng 10, tải lại. 3. Đổi thành hạng 11, tải lại. | Nhãn ghi Top 3, rồi Top 10, rồi mất. Phim vẫn ở banner cả ba lần. |
-| TC-084-04 | AC-084-04 | Biên, P2 | KHACH; máy đặt múi giờ khác Việt Nam; hệ thống thử chỉnh được giờ | 1. Đặt giờ hệ thống 23:59 Chủ Nhật theo giờ Việt Nam, tải lại. 2. Đặt 00:01 Thứ Hai, chưa có bảng mới, tải lại. 3. Có bảng mới, tải lại. | Bước 1 còn nhãn, bước 2 không còn, bước 3 có nhãn theo bảng mới. |
-| TC-084-05 | AC-084-05; NFR-11, NFR-13 | Thiết bị, P1 | KHACH; iPhone SE thế hệ 2; một ảnh rất sáng, một ảnh rất tối | 1. Đọc nhãn trên hai ảnh. 2. Bật VoiceOver, chạm tên phim. | Nhãn đọc được trên cả hai ảnh, không đè lên tên, nhãn độ tuổi và nút. Nghe tên phim rồi tới nhãn. |
-| TC-084-06 | AC-084-06 | Quyền, P1 | KHACH; BON-HO-SO với hồ sơ thường và hồ sơ trẻ em; một phim nhãn P trong Top 10 có trên banner của cả ba | 1. Xem nhãn ở từng người. | KHACH và hồ sơ thường thấy cùng nhãn. Hồ sơ trẻ em thấy phim nhưng không có nhãn. |
-| TC-084-07 | AC-084-07; ER-084-01 | Lỗi, P1 | KHACH; hệ thống trả banner nhưng thiếu phần thứ hạng | 1. Mở Trang chủ, để banner chạy hết một vòng. 2. Đặt lại thứ hạng, tải lại. | Bước 1 banner chạy bình thường, không có nhãn và câu lỗi. Bước 2 có nhãn. |
