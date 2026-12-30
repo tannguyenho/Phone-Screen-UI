@@ -1,3 +1,4 @@
+import { findDownload, isPlayable } from '@/stores/downloads';
 import type { PlaySource } from '@/stores/playback';
 import { useSession } from '@/stores/session';
 import type { Access, ContentCard } from '@/types/content';
@@ -16,7 +17,7 @@ export function sourceOf(id: string, episode?: number): PlaySource | null {
   const title = findTitle(id);
   if (title) {
     const at = title.episodes ? (episode ?? 1) : undefined;
-    return { id, kind: 'film', title: title.title, detail: at ? `Tập ${at}` : undefined, episode: at, image: title.wideUrl ?? title.posterUrl, durationSec: title.durationSec, ageRating: title.ageRating };
+    return { id, kind: 'film', title: title.title, detail: at ? `Tập ${at}` : undefined, episode: at, image: title.wideUrl ?? title.posterUrl, durationSec: title.durationSec, ageRating: title.ageRating, offline: isPlayable(findDownload(id, at ?? null)) };
   }
   const channel = findChannel(id);
   if (channel) return liveOf(channel);

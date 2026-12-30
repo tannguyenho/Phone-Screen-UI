@@ -1,6 +1,6 @@
 import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Animated, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Animated, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { cueAt, programsBehind } from '@/api/playback';
 import { useReduceMotion, useScreenReader } from '@/hooks/useA11y';
@@ -17,6 +17,7 @@ import { ELImage } from './ELImage';
 import { ELScrim } from './ELScrim';
 import { ELText } from './ELText';
 import { ELTimeline } from './ELTimeline';
+import { MCAdBreak } from './MCAdBreak';
 import { MCNextCard, MCPlayEnd, useEpisodes } from './MCNextEpisode';
 import { usePlayChoices } from './MCPlayOptions';
 import { MCStageStrip } from './MCStageStrip';
@@ -93,10 +94,10 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
 
   // Đang phát thì các nút tự ẩn sau 3 giây; đang dừng hoặc bật VoiceOver thì không (FR-044-01).
   useEffect(() => {
-    if (!mine || !shown || !play.playing || reader || hold || dragging) return;
+    if (!mine || !shown || !play.playing || play.advert || reader || hold || dragging) return;
     const timer = setTimeout(() => setShown(false), 3000);
     return () => clearTimeout(timer);
-  }, [mine, shown, play.playing, play.touchedAt, reader, hold, dragging]);
+  }, [mine, shown, play.playing, play.touchedAt, play.advert, reader, hold, dragging]);
   useEffect(() => {
     if (!play.playing) setShown(true);
   }, [play.playing]);
@@ -142,7 +143,7 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
   const lower = { label: 'Giảm chất lượng', onPress: () => (usePlayPrefs.setState({ quality: '480p' }), play.retry(), play.say('Đã giảm chất lượng hình.', { ms: 3000 })) };
   const trouble: Partial<Record<NonNullable<typeof play.problem>, Omit<MCStateProps, 'inline' | 'onMedia'>>> = {
     weak: { icon: 'wifi', text: 'Mạng đang yếu, hình chưa tải kịp.', action: retry, secondary: quality === '480p' ? undefined : lower },
-    offline: { icon: 'offline', text: 'Mất kết nối mạng. Có mạng lại, nội dung sẽ tự phát tiếp.', action: retry, secondary: { label: 'Mở Tải xuống', onPress: () => open.push('/downloads') } },
+    offline: { icon: 'offline', text: now.trialSec ? 'Mất kết nối mạng. Số phút xem thử còn lại được giữ nguyên.' : live ? 'Mất kết nối mạng.' : 'Mất kết nối mạng. Có mạng lại, nội dung sẽ tự phát tiếp.', action: retry, secondary: { label: 'Mở Tải xuống', onPress: () => open.push('/downloads') } },
     failed: live
       ? { icon: 'broadcast', text: `Tín hiệu ${isChannel ? 'kênh' : 'trận này'} đang bị gián đoạn. MyTV đang tự thử lại.`, action: retry }
       : { icon: 'warning', text: 'Chưa phát được nội dung này. Mã lỗi: 103.', action: retry, secondary: call },
@@ -181,13 +182,16 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
     return { label: time(at), detail: programs.find((item) => item.startAt <= at && at < item.endAt)?.title };
   };
   const marks = programs.map((item) => now.durationSec - (Date.now() - Date.parse(item.startAt)) / 1000).filter((sec) => sec > 0);
-  const warned = !(tight && !play.playing) && film && fresh && !covered && !!session.warning;
-  const tagged = film && !covered && !!now.ageRating && (controls || warned);
-  const crowded = tight && (near || warned);
-  const cue = film && !covered && chosen.subtitle ? cueAt(chosen.subtitle.id, play.position) : null;
-  const resumed = film && fresh && play.resumedFrom;
-  const trialText = mine && !covered && now.trialSec && (fresh || controls || now.trialSec <= 60) ? trial : null;
   const note = mine && noted ? play.note : null;
+  // Khung trong trang thấp: đang có câu báo thì cất câu cảnh báo và các nút giữa, để không đè nhau.
+  const told = !full && !!note && !note.center;
+  const warned = !told && !(tight && !play.playing) && film && fresh && !covered && !!session.warning;
+  const tagged = film && !covered && !!now.ageRating && (controls || warned);
+  const crowded = told || (tight && (near || warned));
+  const cue = film && !covered && chosen.subtitle ? cueAt(chosen.subtitle.id, play.position) : null;
+  const resumed = film && fresh && !covered && play.resumedFrom;
+  // Trên trang dải xem thử nằm ngay dưới hình và luôn hiện; toàn màn hình thì hiện đầu lượt, cùng các nút và ở phút cuối (FR-103-05).
+  const trialText = mine && now.trialSec && !play.pip && (!full || (!covered && (fresh || controls || now.trialSec <= 60))) ? trial : null;
 
   // Vừa khung: hình 16:9 nằm trọn trong màn. Đầy màn: phủ kín, cắt phần thừa (F-050).
   const wide = box.height ? Math.min(box.width, (box.height * 16) / 9) : box.width;
@@ -214,19 +218,27 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
   );
 
   // Trên trang hình thấp, dải nằm cạnh nút Về để không chạm các nút giữa hình; toàn màn hình thì nằm trên thanh thời gian.
-  const strips = (resumed || trialText || strip) && !hold && (
+  const strips = (resumed || (full && trialText) || strip) && !hold && (
     <View pointerEvents={locked ? 'none' : 'box-none'} style={styles.strips}>
       {resumed ? <MCStageStrip text={`Xem tiếp từ phút ${Math.max(1, Math.floor(resumed / 60))}.`} actions={[{ label: 'Xem từ đầu', onPress: () => (play.seek(0), usePlayback.setState({ resumedFrom: null })) }]} /> : null}
-      {trialText && <MCStageStrip {...trialText} />}
+      {full && trialText && <MCStageStrip {...trialText} />}
       {strip}
     </View>
   );
 
+  const measure = ({ nativeEvent: { layout } }: LayoutChangeEvent) => setBox({ width: layout.width, height: full ? layout.height : 0 });
+  if (mine && play.advert && !cover) {
+    return (
+      <View onLayout={measure} style={[styles.stage, full ? styles.full : styles.inline]}>
+        {!full && <View pointerEvents="none" style={styles.strut} />}
+        <MCAdBreak full={full} pad={pad} locked={locked} lead={lead} onFullscreen={onFullscreen} />
+      </View>
+    );
+  }
+
   return (
-    <View
-      onLayout={({ nativeEvent: { layout } }) => setBox({ width: layout.width, height: full ? layout.height : 0 })}
-      style={[styles.stage, full ? styles.full : styles.inline]}
-    >
+    <>
+    <View onLayout={measure} style={[styles.stage, full ? styles.full : styles.inline]}>
       {!full && <View pointerEvents="none" style={styles.strut} />}
       {full ? (
         <View style={styles.center}>
@@ -284,15 +296,15 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
               {warned && <ELText variant={full ? 'footnote' : 'caption2'} tone="object-onmedia" accessibilityLiveRegion="polite" style={styles.shadow}>{session.warning}</ELText>}
             </View>
           )}
-          {note && !note.center && !covered && <View pointerEvents="none" style={styles.note}><MCStageStrip text={note.text} /></View>}
+          {note && !note.center && !covered && !hold && <View pointerEvents="none" style={styles.note}><MCStageStrip text={note.text} /></View>}
         </View>
         {covered && <View pointerEvents="box-none" style={!full ? [styles.cover, styles.coverSmall] : box.height > box.width ? styles.coverMid : styles.cover}>{covered}</View>}
         {covered ? null : !mine ? (
           <View pointerEvents="box-none" style={styles.center}>{onPlay && <ELGlassButton icon="play" iconFilled size="lg" onMedia accessibilityLabel={playLabel} onPress={onPlay} />}</View>
         ) : play.problem === 'buffering' ? (
-          <View style={styles.center}><ActivityIndicator accessibilityLabel="Đang tải hình" size="large" color={colors['object-onmedia']} /></View>
+          <View style={styles.center}><Disc><ActivityIndicator accessibilityLabel="Đang tải hình" size="large" color={colors['object-onmedia']} style={styles.wait} /></Disc></View>
         ) : (
-          <View pointerEvents="box-none" style={[styles.center, full && styles.spread, (near || !!strips) && controls && full && box.height < 500 && styles.raised]}>
+          <View pointerEvents="box-none" style={[styles.center, full && styles.spread, (near || !!strips || !!cue) && controls && full && box.height < 500 && styles.raised]}>
             {controls && !crowded && !dragging ? (
               <>
                 {seekable && <Disc dim={fixed}><ELGlassButton icon="rewind10" size={full ? 'lg' : 'md'} onMedia accessibilityLabel="Lùi 10 giây" onPress={() => play.skip(-10)} /></Disc>}
@@ -307,7 +319,7 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
         {!covered && (
           <View pointerEvents="box-none" style={styles.foot}>
             {(cue || (near && full)) && (
-              <View pointerEvents="box-none" style={styles.speech}>
+              <View pointerEvents="box-none" style={[styles.speech, hold && !narrow && styles.half]}>
                 <View pointerEvents="none" style={styles.cueBox}>{cue && <Cue text={cue} full={full} />}</View>
                 {near && full && <MCNextCard next={next!} hold={hold} onNext={advance} />}
               </View>
@@ -316,7 +328,7 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
             {full && strips}
             {label && !hold && <View pointerEvents="box-none" style={styles.label}>{label}</View>}
             {controls && !(near && !full) && (
-              <View style={styles.row}>
+              <View style={[styles.row, styles.times]}>
                 {!live && <ELText variant={text} tone="object-onmedia">{clock(play.position)}</ELText>}
                 {seekable ? <ELTimeline position={play.position} total={now.durationSec} live={live} marks={marks} describe={onAir} onSeek={play.seek} onDrag={setDragging} onRefuse={fixed ? () => play.seek(0) : undefined} /> : <View style={styles.lead} />}
                 {!live && <ELText variant={text} tone="object-onmedia">{clock(now.durationSec - play.position)}</ELText>}
@@ -328,6 +340,8 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
         )}
       </View>
     </View>
+    {!full && trialText && <MCStageStrip {...trialText} flat />}
+    </>
   );
 }
 
@@ -365,6 +379,8 @@ const styles = StyleSheet.create({
   fadeBottom: { top: 'auto' },
   layer: { flexGrow: 1, justifyContent: 'space-between' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[1] },
+  // Núm kéo rộng hơn thanh 7 mỗi bên.
+  times: { gap: space[3] },
   top: { minHeight: 44 },
   lead: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space[2] },
   title: { flexShrink: 1 },
@@ -377,9 +393,10 @@ const styles = StyleSheet.create({
   note: { marginTop: space[2] },
   center: { ...StyleSheet.absoluteFill, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[6] },
   spread: { gap: space[12] },
-  // iPhone cầm ngang: nhấc các nút giữa lên để thẻ Tập kế tiếp không đè nút Tới 10 giây.
+  // iPhone cầm ngang: nhấc các nút giữa lên để phụ đề và thẻ Tập kế tiếp không đè lên nút.
   raised: { bottom: space[12] },
   disc: { ...StyleSheet.absoluteFill, borderRadius: radius.pill, backgroundColor: colors['bg-media_scrim'], opacity: 0.6 },
+  wait: { padding: space[2] },
   cover: { flexGrow: 1, justifyContent: 'center' },
   // Trên trang: bù lề trên dưới của khối câu báo để khung 16:9 không cao thêm khi có lỗi.
   coverSmall: { marginVertical: -space[4] },

@@ -29,7 +29,7 @@ type Props = {
 const fit = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /**
- * Vùng chạm của khung hình (F-045, F-050). Chạm đúp ở một phần ba trái hoặc phải để lùi, tới 10 giây; chạm tiếp thì cộng dồn.
+ * Vùng chạm của khung hình (F-045, F-050). Chạm đúp ở nửa trái hoặc nửa phải để lùi, tới 10 giây; chạm tiếp thì cộng dồn.
  * Nút thay thế cho từng cử chỉ: nút lùi và tới 10 giây, hai thanh trong bảng Tuỳ chọn, nút Phóng to.
  */
 export function MCStageTouch({ width, height, label, onTap, full, zoom, room, onZoom, onFill }: Props) {
@@ -57,16 +57,17 @@ export function MCStageTouch({ width, height, label, onTap, full, zoom, room, on
       .maxDuration(400)
       .onEnd((event, done) => {
         if (!done) return;
-        const side = event.x < box.width / 3 ? -1 : event.x > (box.width * 2) / 3 ? 1 : 0;
+        const side = event.x < box.width / 2 ? -1 : 1;
+        const middle = Math.abs(event.x - box.width / 2) < box.width / 6;
         const at = Date.now();
-        const again = side !== 0 && side === box.tapSide && (box.burst > 0 || at - box.tapAt < 300);
+        const again = side === box.tapSide && (box.burst > 0 || at - box.tapAt < 300);
         box.tapAt = at;
         box.tapSide = side;
         clearTimeout(box.wait);
-        if (again) return skip(side as -1 | 1);
+        if (again) return skip(side);
         // Hai bên phải chờ xem có chạm lần hai; phần giữa thì hiện nút ngay.
-        if (side) box.wait = setTimeout(() => box.onTap(), 280);
-        else box.onTap();
+        if (middle) box.onTap();
+        else box.wait = setTimeout(() => box.onTap(), 280);
       });
     if (!full) return tap;
 

@@ -4,7 +4,7 @@ import { sessionOf } from '@/api/playback';
 import { share } from '@/hooks/share';
 import { useOpen } from '@/hooks/useOpen';
 import { ask } from '@/stores/ask';
-import { usePlayback, type PlaySource } from '@/stores/playback';
+import { episodeKey, usePlayback, type PlaySource } from '@/stores/playback';
 import { chosenOf, onCellular, rateLabel, usePlayPrefs } from '@/stores/playPrefs';
 import { useViewer } from '@/stores/session';
 import { space } from '@/theme';
@@ -27,7 +27,7 @@ export function usePlayChoices(source: PlaySource) {
   const viewer = useViewer();
   const rate = usePlayback((s) => s.rate);
   const session = useMemo(() => sessionOf({ id, episode, offline }), [id, episode, offline, viewer]);
-  const chosen = chosenOf(session, prefs);
+  const chosen = chosenOf(session, prefs, prefs.mutedAt === episodeKey(source));
   const auto = session.qualities.find((q) => q.id === session.autoQuality)?.label;
   const tracks = [session.audios.length > 1 && chosen.audio.label, session.subtitles.length > 0 && (chosen.subtitle ? `phụ đề ${chosen.subtitle.label.replace(/^T/, 't')}` : 'tắt phụ đề')].filter(Boolean).join(', ');
   return {

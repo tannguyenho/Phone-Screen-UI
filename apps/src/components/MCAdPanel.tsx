@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AD_REASONS, advertiserOf, reportAd } from '@/api/ads';
-import { ELGlassButton } from '@/components/ELGlassButton';
-import { ELGlassCheckbox } from '@/components/ELGlassCheckbox';
-import { ELGlassInput } from '@/components/ELGlassInput';
-import { ELOptionRow } from '@/components/ELOptionRow';
-import { ELText } from '@/components/ELText';
-import { MCLoad } from '@/components/MCLoad';
+import { ELGlassButton } from './ELGlassButton';
+import { ELGlassCheckbox } from './ELGlassCheckbox';
+import { ELGlassInput } from './ELGlassInput';
+import { ELOptionRow } from './ELOptionRow';
+import { ELText } from './ELText';
+import { MCLoad } from './MCLoad';
 import { useLoad } from '@/hooks/useLoad';
 import { space } from '@/theme';
 import type { AdReportReason } from '@/types/player';
@@ -15,9 +15,9 @@ export type AdView = 'menu' | 'advertiser' | 'report';
 export const AD_TITLE: Record<AdView, string> = { menu: 'Quảng cáo', advertiser: 'Đơn vị quảng cáo', report: 'Báo cáo quảng cáo' };
 
 /** Ruột của bảng Quảng cáo: đơn vị đứng sau quảng cáo và báo cáo quảng cáo (F-110). */
-export function SFAdPanel({ adId, view, onView, onSent }: { adId: string; view: AdView; onView: (view: AdView) => void; /** Đã nhận báo cáo; `text` là câu báo. */ onSent: (text: string) => void }) {
-  if (view === 'advertiser') return <SFAdvertiser adId={adId} />;
-  if (view === 'report') return <SFAdReport adId={adId} onSent={onSent} />;
+export function MCAdPanel({ adId, view, onView, onSent }: { adId: string; view: AdView; onView: (view: AdView) => void; /** Đã nhận báo cáo; `text` là câu báo. */ onSent: (text: string) => void }) {
+  if (view === 'advertiser') return <Advertiser adId={adId} />;
+  if (view === 'report') return <Report adId={adId} onSent={onSent} />;
   return (
     <View>
       <ELText variant="subheadline" tone="object-onmedia_secondary" style={styles.lead}>Đây là quảng cáo. Bạn có thể xem đơn vị quảng cáo hoặc báo cáo nếu thấy không phù hợp.</ELText>
@@ -27,7 +27,7 @@ export function SFAdPanel({ adId, view, onView, onSent }: { adId: string; view: 
   );
 }
 
-function SFAdvertiser({ adId }: { adId: string }) {
+function Advertiser({ adId }: { adId: string }) {
   // null là hệ thống chưa có thông tin, khác với chưa tải xong.
   const load = useLoad(async () => ({ who: await advertiserOf(adId) }), [adId]);
   return (
@@ -37,7 +37,7 @@ function SFAdvertiser({ adId }: { adId: string }) {
   );
 }
 
-function SFAdReport({ adId, onSent }: { adId: string; onSent: (text: string) => void }) {
+function Report({ adId, onSent }: { adId: string; onSent: (text: string) => void }) {
   const [reasons, setReasons] = useState<AdReportReason[]>([]);
   const [note, setNote] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'offline' | 'error'>('idle');

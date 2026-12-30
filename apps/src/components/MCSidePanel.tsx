@@ -1,10 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ELGlassButton } from '@/components/ELGlassButton';
-import { ELGlassSheet } from '@/components/ELGlassSheet';
-import { ELGlassSurface } from '@/components/ELGlassSurface';
-import { ELText } from '@/components/ELText';
+import { ELGlassButton } from './ELGlassButton';
+import { ELGlassSheet } from './ELGlassSheet';
+import { ELGlassSurface } from './ELGlassSurface';
+import { ELText } from './ELText';
 import { useReduceMotion } from '@/hooks/useA11y';
 import { useLayout } from '@/hooks/useLayout';
 import { radius, space } from '@/theme';
@@ -20,13 +20,15 @@ type Props = {
   onTouch?: () => void;
   /** iPad: khung nằm giữa đáy thay vì cạnh phải (bảng quảng cáo). */
   centered?: boolean;
+  /** Khung hình nằm trong trang: luôn trượt từ đáy màn, không mở trong khung hình. */
+  sheet?: boolean;
   /** `flush` là danh sách tự có lề hai bên, `fill` là danh sách tự có lề và tự cuộn. */
   content?: 'padded' | 'flush' | 'fill';
   children: ReactNode;
 };
 
 /** Bảng mở trên hình: cạnh phải khi cầm ngang và trên iPad, trượt từ đáy khi cầm dọc iPhone. Rộng tối đa 380, không quá nửa màn. */
-export function SFSidePanel({ visible, title, onClose, onBack, backTitle = 'Tuỳ chọn', onTouch, centered, content = 'padded', children }: Props) {
+export function MCSidePanel({ visible, title, onClose, onBack, backTitle = 'Tuỳ chọn', onTouch, centered, sheet, content = 'padded', children }: Props) {
   const { width, height, landscape, wide, gutter } = useLayout();
   const insets = useSafeAreaInsets();
   const still = useReduceMotion();
@@ -36,7 +38,7 @@ export function SFSidePanel({ visible, title, onClose, onBack, backTitle = 'Tu�
     if (visible) Animated.timing(enter, { toValue: 1, duration: 220, useNativeDriver: true }).start();
   }, [visible, enter]);
 
-  if (!(landscape || wide) || (centered && Math.min(width, height) >= 600)) {
+  if (sheet || !(landscape || wide) || (centered && Math.min(width, height) >= 600)) {
     return (
       <ELGlassSheet visible={visible} title={title} onClose={onClose} onMedia>
         {onBack && <ELGlassButton label={backTitle} icon="back" dense quiet onMedia onPress={onBack} style={styles.back} />}

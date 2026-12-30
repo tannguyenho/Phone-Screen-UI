@@ -39,5 +39,7 @@ export type Ad = {
   skipAfterSec: number | null;
   clickUrl: string | null;
 };
+/** Ảnh quảng cáo tỷ lệ 16:5, bấm vào thì mở trang của người quảng cáo. */
+export type Banner = { id: string; image: string; clickUrl: string };
 export type Advertiser = { name: string; countryName: string };
 export type AdReportReason = 'OFFENSIVE' | 'MISLEADING' | 'NOT_FOR_CHILDREN' | 'PROHIBITED' | 'OTHER';

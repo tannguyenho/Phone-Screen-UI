@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { respond } from '@/api/mock';
 import type { AudioTrack, PlaySession, Quality, QualityId, SubtitleTrack } from '@/types/player';
-import { usePlayback } from './playback';
+import { episodeKey, usePlayback } from './playback';
 
 type Kind = 'audio' | 'subtitle' | 'quality';
 type PlayPrefs = {
@@ -12,6 +12,8 @@ type PlayPrefs = {
   quality: QualityId;
   /** Phim vừa chọn âm thanh, phụ đề. Chỉ báo thiếu khi sang tập của chính phim đó (F-083). */
   chosenAt: string | null;
+  /** Tập vừa bấm Tắt phụ đề, để phụ đề thay cho thuyết minh không tự bật lại. */
+  mutedAt: string | null;
   /** Lựa chọn đang chờ đổi xong. */
   pending: string | null;
   /** 0 tới 1. Độ sáng và âm lượng chỉ tính trong trình phát toàn màn hình (F-045). */
@@ -32,14 +34,16 @@ export const usePlayPrefs = create<PlayPrefs>((set, get) => ({
   subtitle: 'off',
   quality: 'auto',
   chosenAt: null,
+  mutedAt: null,
   pending: null,
   brightness: 1,
   volume: 0.6,
   autoNext: true,
   seen: {},
   choose: async (kind, id, said) => {
-    if (get()[kind] === id) return;
     const { say, now } = usePlayback.getState();
+    if (kind === 'subtitle') set({ mutedAt: id === 'off' && now ? episodeKey(now) : null });
+    if (get()[kind] === id) return;
     set({ pending: id });
     try {
       await respond(null);
@@ -55,13 +59,15 @@ export const usePlayPrefs = create<PlayPrefs>((set, get) => ({
 type Chosen = { audio: AudioTrack; subtitle: SubtitleTrack | null; quality: Quality | undefined; /** Tập này thiếu loại đã chọn (ER-083-01 tới 04). */ missing: string | null };
 
 /** Âm thanh, phụ đề và chất lượng thật sự phát: loại đã chọn, hoặc loại gần nhất nội dung có (F-083, FR-098-08). */
-export function chosenOf(session: PlaySession, prefs: Pick<PlayPrefs, 'audio' | 'subtitle' | 'quality'>): Chosen {
+export function chosenOf(session: PlaySession, prefs: Pick<PlayPrefs, 'audio' | 'subtitle' | 'quality'>, muted?: boolean): Chosen {
   const wanted = prefs.audio ?? 'voice';
   const voice = session.audios.find((a) => a.id === wanted);
   const north = wanted === 'ai-nam' ? session.audios.find((a) => a.id === 'ai-nu') : undefined;
   const audio = voice ?? north ?? session.audios[0];
   const sub = session.subtitles.find((s) => s.id === prefs.subtitle);
-  const subtitle = prefs.subtitle === 'off' ? null : (sub ?? session.subtitles[0] ?? null);
+  // Thiếu thuyết minh đã chọn thì phát tiếng gốc kèm phụ đề Việt, trừ khi vừa bấm Tắt ở tập này (FR-083-02).
+  const dubless = !voice && !north && !!prefs.audio && wanted !== 'original' && !muted;
+  const subtitle = prefs.subtitle !== 'off' ? (sub ?? session.subtitles[0] ?? null) : dubless ? (session.subtitles.find((s) => s.id === 'vi') ?? null) : null;
   const at = session.qualities.findIndex((q) => q.id === prefs.quality);
   const quality = session.qualities[at] ?? session.qualities.filter((q) => !q.plan).at(-1);
   const missing =
@@ -71,7 +77,7 @@ export function chosenOf(session: PlaySession, prefs: Pick<PlayPrefs, 'audio' | 
         ? 'Tập này chưa có thuyết minh, đang phát tiếng gốc.'
         : prefs.subtitle !== 'off' && !subtitle
           ? 'Tập này chưa có phụ đề.'
-          : subtitle && !sub
+          : prefs.subtitle !== 'off' && subtitle && !sub
             ? 'Tập này chưa có phụ đề tiếng Anh, đang dùng phụ đề tiếng Việt.'
             : null;
   return { audio, subtitle, quality, missing };

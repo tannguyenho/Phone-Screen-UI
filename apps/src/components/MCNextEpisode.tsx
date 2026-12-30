@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { accessOf, sessionOf, similarTo, sourceOf } from '@/api/playback';
+import { resumeAt } from '@/api/titles';
 import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
 import { usePlayGate } from '@/hooks/usePlayGate';
 import { useTextScale } from '@/hooks/useTextScale';
 import { date } from '@/lib/format';
-import { usePlayback, type PlaySource } from '@/stores/playback';
+import { noNetwork, usePlayback, type PlaySource } from '@/stores/playback';
 import { usePlayPrefs } from '@/stores/playPrefs';
 import { useViewer } from '@/stores/session';
 import { space } from '@/theme';
@@ -25,12 +26,12 @@ export function useEpisodes({ id, episode }: Pick<PlaySource, 'id' | 'episode'>)
   const next = useMemo(() => sessionOf({ id, episode }).next, [id, episode]);
   const goTo = (to: number, auto = false) => {
     const source = sourceOf(id, to);
-    const { now, startedAt, autoCount, problem, say } = usePlayback.getState();
+    const { now, startedAt, autoCount, say } = usePlayback.getState();
     // Bấm nhiều lần liên tiếp chỉ sang một tập (FR-099-09).
     if (!source || Date.now() - startedAt < 800) return;
-    if (problem === 'offline' || now?.offline) return say('Tập sau chưa được tải xuống. Có mạng lại thì xem được.');
+    if (noNetwork() && !source.offline) return say('Tập sau chưa được tải xuống. Có mạng lại thì xem được.');
     usePlayback.setState({ autoCount: auto ? autoCount + 1 : 0 });
-    gate.play(source, accessOf(id, to), { trial: now?.trialSec !== undefined });
+    gate.play(source, accessOf(id, to), { at: resumeAt(id, to) || undefined, trial: now?.trialSec !== undefined });
   };
   const goNext = (auto = false) => {
     if (next) return next.isReleased ? goTo(next.episode, auto) : usePlayback.getState().say(releaseText(next), { ms: 3000 });

@@ -77,7 +77,8 @@ export function SFLock({ blocked, onUnlock }: { /** Đang có câu báo hoặc q
 
 const styles = StyleSheet.create({
   fill: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
-  button: { width: SIZE, height: SIZE },
+  // Nền tối sau kính: cảnh sáng thì kính trong không đủ tương phản với ổ khoá trắng.
+  button: { width: SIZE, height: SIZE, backgroundColor: colors['bg-media_scrim'] },
   ring: { ...StyleSheet.absoluteFill, transform: [{ rotate: '-90deg' }] },
   touch: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

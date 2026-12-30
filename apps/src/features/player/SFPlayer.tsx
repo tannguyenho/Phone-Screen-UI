@@ -3,6 +3,7 @@ import { ActivityIndicator, AppState, Platform, StyleSheet, View } from 'react-n
 import { PROGRESS } from '@/api/catalog';
 import { findChannel, replayOf } from '@/api/channels';
 import { accessOf, loadSource, sourceOf, titleOfClip } from '@/api/playback';
+import { resumeAt } from '@/api/titles';
 import { ELBadge } from '@/components/ELBadge';
 import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELGlassRangeSlider } from '@/components/ELGlassRangeSlider';
@@ -12,6 +13,7 @@ import { MCEpisodeList } from '@/components/MCEpisodeList';
 import { useEpisodes } from '@/components/MCNextEpisode';
 import { MCPlayMenu, PLAY_MENU_TITLE, usePlayChoices, type PlayMenu } from '@/components/MCPlayOptions';
 import { MCProgramList } from '@/components/MCProgramList';
+import { MCSidePanel } from '@/components/MCSidePanel';
 import { MCStageStrip } from '@/components/MCStageStrip';
 import { MCState } from '@/components/MCState';
 import { MCVideoStage } from '@/components/MCVideoStage';
@@ -22,21 +24,18 @@ import { useOpen } from '@/hooks/useOpen';
 import { usePlayGate } from '@/hooks/usePlayGate';
 import { behindOf, usePlayback } from '@/stores/playback';
 import { rateLabel, usePlayPrefs } from '@/stores/playPrefs';
-import { useViewer } from '@/stores/session';
 import { colors, space } from '@/theme';
 import type { Program } from '@/types/live';
 import type { TvSource } from '@/types/tv';
-import { SFAdBreak } from './SFAdBreak';
 import { SFBarButton } from './SFBarButton';
 import { SFLock } from './SFLock';
-import { SFSidePanel } from './SFSidePanel';
 import { useKeys } from './useKeys';
 import { SFTuning, useTuner } from './useTuner';
 
 type Panel = PlayMenu | 'episodes' | 'channels' | 'schedule';
 const TITLE: Record<Panel, string> = { ...PLAY_MENU_TITLE, episodes: 'Danh sách tập', channels: 'Danh sách kênh', schedule: 'Lịch phát sóng' };
 
-export type SFPlayerProps = { id: string; episode?: number; /** Vào xem thử luôn, không hỏi lại. */ trial?: boolean; /** Có lượt quảng cáo trước nội dung. */ ad?: boolean };
+export type SFPlayerProps = { id: string; episode?: number; /** Vào xem thử luôn, không hỏi lại. */ trial?: boolean };
 
 /** Đường dẫn chia sẻ là trang chứa nội dung, không phải trình phát (F-101). */
 function linkOf(id: string) {
@@ -47,7 +46,7 @@ function linkOf(id: string) {
 }
 
 /** Trình phát toàn màn hình của phim, kênh, sự kiện và đoạn video. */
-export function SFPlayer({ id, episode, trial, ad }: SFPlayerProps) {
+export function SFPlayer({ id, episode, trial }: SFPlayerProps) {
   const open = useOpen();
   const play = usePlayback();
   const gate = usePlayGate();
@@ -59,9 +58,6 @@ export function SFPlayer({ id, episode, trial, ad }: SFPlayerProps) {
   const [fromMenu, setFromMenu] = useState(false);
   const [touched, setTouched] = useState(0);
   const [locked, setLocked] = useState(false);
-  // Hồ sơ trẻ em và bản đã tải không có quảng cáo (FR-073-01).
-  const kids = useViewer() === 'kids';
-  const [advert, setAdvert] = useState(!!ad && !kids);
   const [stalled, setStalled] = useState<'no' | 'ask' | 'kept'>('no');
 
   // Nội dung đang mở ở đây: của đường dẫn, hoặc kênh vừa đổi tới.
@@ -78,9 +74,7 @@ export function SFPlayer({ id, episode, trial, ad }: SFPlayerProps) {
     // Đang phát sẵn ở trang trước thì tiếp tục đúng giây, không mở lại.
     if (now?.id === id && (!episode || now.episode === episode) && !ended) return usePlayback.setState({ pip: false, playing: now.trialSec !== 0 && position < (now.durationSec || Infinity) + 1 });
     if (!first) return;
-    const seen = PROGRESS[id];
-    const at = seen && seen.episode === (first.episode ?? null) && seen.positionSec < first.durationSec * 0.95 ? seen.positionSec : undefined;
-    gate.play(first, load.data?.access ?? accessOf(id, first.episode), { at, trial });
+    gate.play(first, load.data?.access ?? accessOf(id, first.episode), { at: resumeAt(id, first.episode ?? null) || undefined, trial });
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(begin, [id, episode, !first]);
@@ -94,26 +88,19 @@ export function SFPlayer({ id, episode, trial, ad }: SFPlayerProps) {
   const channel = findChannel(shownId);
   const episodes = useEpisodes(source ?? { id });
   const choices = usePlayChoices(source ?? { id, kind: 'film', title: '', image: '', durationSec: 0 });
-  const waitingAd = advert && started && !source?.offline;
-  useEffect(() => {
-    if (waitingAd) usePlayback.getState().pause();
-  }, [waitingAd]);
-  const endAd = () => {
-    setAdvert(false);
-    usePlayback.setState({ playing: true, startedAt: Date.now() });
-  };
+  const waitingAd = started && !!play.advert;
 
   // Lần đầu toàn màn hình: hướng dẫn cử chỉ, hiện sau câu cảnh báo đầu phim (TB-045-01).
   const { gestures } = prefs.seen;
   useEffect(() => {
-    if (gestures || !started || waitingAd) return;
+    if (gestures || !started || waitingAd || locked || panel) return;
     const timer = setTimeout(() => {
       usePlayPrefs.setState((s) => ({ seen: { ...s.seen, gestures: true } }));
       play.say('Chạm hai lần bên trái để lùi, bên phải để tới 10 giây. Vuốt dọc cạnh trái để chỉnh độ sáng, cạnh phải để chỉnh âm lượng.');
     }, 5200);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gestures, started, waitingAd]);
+  }, [gestures, started, waitingAd, locked, panel]);
   // Thoát thì trả độ sáng của máy (FR-045-08).
   useEffect(() => () => usePlayPrefs.setState({ brightness: 1 }), []);
 
@@ -188,7 +175,7 @@ export function SFPlayer({ id, episode, trial, ad }: SFPlayerProps) {
         full
         source={source}
         locked={locked}
-        hold={!!panel || waitingAd}
+        hold={!!panel}
         onPlay={begin}
         cover={cover}
         lead={<ELGlassButton icon="back" onMedia accessibilityLabel="Thoát" onPress={open.back} />}
@@ -244,9 +231,8 @@ export function SFPlayer({ id, episode, trial, ad }: SFPlayerProps) {
           </View>
         }
       />
-      {waitingAd && <SFAdBreak locked={locked} onBack={open.back} onDone={endAd} />}
       {locked && <SFLock blocked={blocked} onUnlock={() => setLocked(false)} />}
-      <SFSidePanel content={last === 'episodes' ? 'flush' : last === 'channels' || last === 'schedule' ? 'fill' : 'padded'} visible={!!panel} title={TITLE[last]} onClose={close} onTouch={() => setTouched(Date.now())} onBack={fromMenu && last !== 'menu' ? () => show('menu') : undefined}>
+      <MCSidePanel content={last === 'episodes' ? 'flush' : last === 'channels' || last === 'schedule' ? 'fill' : 'padded'} visible={!!panel} title={TITLE[last]} onClose={close} onTouch={() => setTouched(Date.now())} onBack={fromMenu && last !== 'menu' ? () => show('menu') : undefined}>
         {last === 'episodes' ? (
           <MCEpisodeList titleId={source.id} current={source.episode ?? null} onMedia onSelect={(to) => (close(), to !== source.episode && episodes.goTo(to))} />
         ) : last === 'channels' ? (
@@ -265,7 +251,7 @@ export function SFPlayer({ id, episode, trial, ad }: SFPlayerProps) {
             )}
           </>
         )}
-      </SFSidePanel>
+      </MCSidePanel>
     </View>
   );
 }
