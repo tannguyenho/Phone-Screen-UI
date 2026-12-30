@@ -34,7 +34,7 @@ Thêm, sửa token theo quy trình ở `.rules/DESIGN-TOKEN-RULE.md`. Mỗi toke
 |---|---|---|
 | Rule | `.rules/` trong repo | Không có bản sao trên Builder Studio |
 | Giao diện component và page | Project **MyTV iOS** trên Builder Studio | `builder-studio/` (export), rồi `apps/src/components/` |
-| Màn iPhone theo luồng, để xem và góp ý | Code trong `apps/` | File Figma [Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-13): mỗi nhóm màn một trang, component ở trang 🍀 COMPONENT |
+| Màn iPhone theo luồng, để xem và góp ý | Code trong `apps/` | File Figma [Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-13): mỗi nhóm màn một trang; component chia trang 🍀 ELEMENT, 🍀 MAIN COMPONENT, 🍀 TEMPLATE và mỗi nhóm một trang ❄️ SF |
 | Token | `DESIGN-TOKEN.md` | Color preset trên Builder Studio, rồi `apps/src/theme/` |
 
 - Mở Builder Studio: trong bản clone của `tannguyenho/builder-studio`, chạy `npm run dev`, rồi mở http://localhost:3333/builder/mytv-ios.
