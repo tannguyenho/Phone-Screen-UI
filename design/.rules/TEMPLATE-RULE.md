@@ -3,6 +3,8 @@
 ## 1 page = 1 template + các Snowflake
 
 - `_TP_` là **Template** của Builder Studio (khung bọc quanh page), không phải component trong Library. Mỗi page gắn **đúng một** template (ví dụ `_TP_Home`, `_TP_SettingsLayout`, `_TP_Onboarding`).
+- Template là một kiểu màn lặp lại đủ nhiều: từ 5 màn trở lên cùng bố cục thì tạo một `_TP_`. Màn ít hơn thì dùng template gần nhất, thêm trường hợp nếu cần. Không tạo template chỉ gồm khung chung (thanh trạng thái, đầu trang, thanh tab).
+- Template chia sẵn vùng theo bố cục của kiểu màn đó (ví dụ Bộ lọc, Nội dung, Hành động) và giữ lề, khoảng cách, vị trí nút ghim đáy.
 - Nội dung page nằm ở vùng nội dung của template. Mọi thứ đặt trong page là instance `_SF_` của flow đó (hoặc `SF · Dùng chung`). Không đặt `_EL_`, `_MC_`, stack hay text rời trong page. Thiếu thì bọc thành một `_SF_` mới, không đặt tạm.
 - Khung gốc của page không tô nền, không đặt padding; hai thứ đó thuộc về template.
 - Phần giống nhau giữa các màn (tab bar, thanh tiêu đề…) thuộc về template `_TP_` hoặc một `_SF_` dùng chung, không lặp lại trong từng page.
