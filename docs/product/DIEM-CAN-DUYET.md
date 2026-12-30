@@ -1,6 +1,8 @@
 # Điểm cần duyệt
 
-Những lựa chọn được viết vào tài liệu theo thông lệ của app OTT, vì MyTV chưa có quy định. Đọc trang này trước, không đồng ý dòng nào thì nói dòng đó. Cột cuối là nơi ghi chi tiết.
+Cập nhật: 30/12/2026 · Trạng thái: **đã duyệt ngày 30/12/2026**
+
+Những lựa chọn được viết vào tài liệu theo thông lệ của app OTT, vì MyTV chưa có quy định. Muốn đổi dòng nào thì sửa SRS của tính năng đó trước, rồi sửa dòng ở đây. Cột cuối là nơi ghi chi tiết.
 
 ## Nên đọc kỹ
 

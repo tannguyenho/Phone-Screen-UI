@@ -2,7 +2,7 @@
 
 Từ bộ tài liệu đã viết tới ngày lên App Store, chia thành tám giai đoạn. Mỗi giai đoạn kết thúc bằng một bản TestFlight mà người dùng thử được trọn vẹn một việc.
 
-Trạng thái: **chờ duyệt**. Duyệt xong thì bắt đầu Giai đoạn 0. Chưa ghi ngày vì chưa biết số người làm và ngày MyTV trả lời.
+Trạng thái: **đã duyệt ngày 30/12/2026**. Việc tiếp theo là Giai đoạn 0. Chưa ghi ngày vì chưa biết số người làm và ngày MyTV trả lời.
 
 ## Nhìn nhanh
 
