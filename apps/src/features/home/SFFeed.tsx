@@ -1,18 +1,26 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { recheck } from '@/api/entitlement';
 import type { ContinueItem } from '@/api/home';
 import { ELGlassMenu } from '@/components/ELGlassMenu';
 import { showToast } from '@/components/ELGlassToast';
 import { ELSkeleton } from '@/components/ELSkeleton';
+import { ELText } from '@/components/ELText';
 import { MCAdBanner } from '@/components/MCAdBanner';
 import { MCContentCard } from '@/components/MCContentCard';
 import { MCEventCard } from '@/components/MCEventCard';
 import { MCLoad } from '@/components/MCLoad';
 import { MCRail, MCRailSkeleton, useRailCard } from '@/components/MCRail';
 import { MCRankCard } from '@/components/MCRankCard';
+import { MCSectionTitle } from '@/components/MCSectionTitle';
+import { MCState } from '@/components/MCState';
+import { useLayout } from '@/hooks/useLayout';
+import type { Load } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
+import { useResume } from '@/hooks/useResume';
 import { date, remaining } from '@/lib/format';
 import { useHidden } from '@/stores/hidden';
+import { useViewer } from '@/stores/session';
 import { space } from '@/theme';
 import type { Rail } from '@/types/content';
 import { SFBanner } from './SFBanner';
@@ -20,6 +28,14 @@ import type { Feed } from './useFeed';
 
 /** Nội dung của một mục trên Trang chủ: banner rồi các dải theo thứ tự ở FR-022-04. */
 export function SFFeed({ feed, isHome, onGoHome }: { feed: Feed; isHome: boolean; onGoHome: () => void }) {
+  const viewer = useViewer();
+  const { gutter } = useLayout();
+  const open = useOpen();
+  const kids = viewer === 'kids';
+  const again = { label: 'Thử lại', onPress: () => void feed.reload() };
+  if (kids && feed.page.status === 'error' && !feed.page.data) {
+    return <MCState icon="warning" text="Chưa tải được nội dung cho trẻ em." action={again} secondary={{ label: 'Mở Tải xuống', onPress: () => open.push('/downloads') }} />;
+  }
   return (
     <MCLoad
       load={feed.page}
@@ -27,7 +43,9 @@ export function SFFeed({ feed, isHome, onGoHome }: { feed: Feed; isHome: boolean
       errorText={isHome ? 'Chưa tải được trang chủ.' : 'Chưa tải được mục này.'}
       empty={(page) =>
         page.banner.length + page.rails.length === 0 &&
-        (isHome
+        (kids
+          ? { icon: 'kids', text: 'Chưa có nội dung cho trẻ em ở đây. Thử lại sau nhé.', action: again }
+          : isHome
           ? { icon: 'film', text: 'Chưa có nội dung phù hợp. Tải lại trang sau ít phút.', action: { label: 'Tải lại', onPress: () => void feed.reload() } }
           : { icon: 'film', text: 'Mục này chưa có nội dung. Xem các mục khác trong lúc chờ.', action: { label: 'Về Đề xuất', onPress: onGoHome } })
       }
@@ -35,20 +53,42 @@ export function SFFeed({ feed, isHome, onGoHome }: { feed: Feed; isHome: boolean
       {(page) => (
         <View style={styles.page}>
           {page.banner.length > 0 && <SFBanner items={page.banner} height={feed.bannerHeight} onRecheck={() => (recheck(), void feed.page.reload())} />}
+          {feed.isKept && (
+            <View style={{ paddingHorizontal: gutter }}>
+              <ELText variant="footnote" tone="object-secondary" accessibilityRole="alert">Không có kết nối mạng. Đang hiện nội dung của lần trước.</ELText>
+            </View>
+          )}
           {isHome && (
             <>
-              <ContinueRail items={feed.watching.data ?? []} />
-              <ContentRail rail={{ id: 'my-list', title: 'Danh sách của tôi', layout: 'poster', items: feed.myList.data ?? [] }} />
-              <EventRail events={feed.events.data ?? []} />
+              {/* Khách không có hai dải này, nên cũng không có khung chờ. */}
+              {viewer !== 'guest' && (
+                <>
+                  <RailLoad title="Xem tiếp" layout="wide" load={feed.watching}>{(items) => <ContinueRail items={items} />}</RailLoad>
+                  <RailLoad title="Danh sách của tôi" load={feed.myList}>{(items) => <ContentRail rail={{ id: 'my-list', title: 'Danh sách của tôi', layout: 'poster', items }} />}</RailLoad>
+                </>
+              )}
+              {!kids && <RailLoad title="Sự kiện trực tiếp" layout="wide" load={feed.events}>{(events) => <EventRail events={events} />}</RailLoad>}
               <MCAdBanner place="home" />
             </>
           )}
-          {page.rails.map((rail) => (
-            <ContentRail key={rail.id} rail={rail} />
-          ))}
+          {page.rails.map((rail) =>
+            isHome && rail.layout === 'ranked' ? <RailLoad key={rail.id} title={rail.title} load={feed.top}>{(top) => <ContentRail rail={top} />}</RailLoad> : <ContentRail key={rail.id} rail={rail} />,
+          )}
         </View>
       )}
     </MCLoad>
+  );
+}
+
+/** Một dải tải riêng: khung chờ, hoặc câu báo và Thử lại của riêng dải đó (ER-022-01). */
+function RailLoad<T>({ title, layout, load, children }: { title: string; layout?: 'poster' | 'wide'; load: Load<T>; children: (data: T) => ReactNode }) {
+  if (load.data !== null) return children(load.data);
+  if (load.status === 'loading' || load.status === 'slow') return <MCRailSkeleton layout={layout} />;
+  return (
+    <View>
+      <MCSectionTitle title={title} />
+      <MCState inline icon="warning" text="Chưa tải được mục này." action={{ label: 'Thử lại', onPress: () => void load.reload() }} />
+    </View>
   );
 }
 
@@ -78,6 +118,7 @@ function ContinueRail({ items }: { items: ContinueItem[] }) {
   const open = useOpen();
   const size = useRailCard();
   const { ids, hide, restore } = useHidden();
+  const resume = useResume();
   const remove = (id: string) => {
     hide(id);
     showToast({ title: 'Đã bỏ khỏi Xem tiếp.', actionLabel: 'Hoàn tác', onAction: () => restore(id) });
@@ -94,7 +135,7 @@ function ContinueRail({ items }: { items: ContinueItem[] }) {
           layout="wide"
           width={size.wide}
           detail={episode ? `Tập ${episode}, ${remaining(remainingSec)}` : remaining(remainingSec).replace('c', 'C')}
-          onPress={() => open.player(card.id)}
+          onPress={() => resume({ card, episode })}
           corner={
             <ELGlassMenu
               accessibilityLabel={`Thao tác với ${card.title}`}

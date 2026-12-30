@@ -14,12 +14,14 @@ const read = (clip: Clip) => [clip.title, duration(clip.durationSec), clipNote(c
 
 /** Thẻ ảnh ngang của Thể thao: video ngắn, trận xem lại, chương trình. */
 export function SFWideCard({ image, title, note, sec, width, label, onPress }: { image: string; title: string; note?: string; /** Thời lượng ở góc ảnh. */ sec?: number; width: number; label?: string; onPress: () => void }) {
+  // Chữ lớn thì để tên xuống đủ dòng, vì hai highlight cùng trận chỉ khác nhau ở chữ "phần 1", "phần 2" cuối tên.
+  const lines = useTextScale() >= 1.4 ? undefined : 2;
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label ?? [title, note].filter(Boolean).join(', ')} style={({ pressed }) => [{ width }, pressed && styles.pressed]}>
       <ELImage source={image} ratio={16 / 9} rounded="card" />
       {sec !== undefined && <View style={[styles.time, { top: (width * 9) / 16 - 28 }]}><ELBadge label={clock(sec)} /></View>}
       <View style={styles.words}>
-        <ELText variant="footnote" weight="600" numberOfLines={2}>{title}</ELText>
+        <ELText variant="footnote" weight="600" numberOfLines={lines}>{title}</ELText>
         {note && <ELText variant="caption1" tone="object-secondary">{note}</ELText>}
       </View>
     </Pressable>

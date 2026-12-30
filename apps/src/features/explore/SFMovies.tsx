@@ -14,7 +14,7 @@ import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
 import { NO_FILTER, useFilter } from '@/stores/search';
-import { useSession } from '@/stores/session';
+import { useSession, useViewer } from '@/stores/session';
 import { space } from '@/theme';
 import { ContentRail } from '../home/SFFeed';
 import { picked } from './filter';
@@ -33,6 +33,7 @@ export function SFMovies() {
   const frame = useRef<ScrollHandle>(null);
   const choices = useLoad(getFilterChoices, [who]);
   const page = useLoad(getMovies, [who]);
+  const kids = useViewer() === 'kids';
   const grid = usePages((at) => getCatalog({ ...NO_FILTER, genres: genre === ALL ? [] : [genre] }, 'NEWEST', at), [who, genre]);
   const active = useFilter((s) => picked(s.filter).length);
   const isGrid = genre !== ALL;
@@ -65,7 +66,7 @@ export function SFMovies() {
           )}
         </MCLoad>
       ) : (
-        <MCLoad load={page} skeleton={<Skeleton />} errorText="Chưa tải được danh sách phim." offlineText="Không có kết nối mạng." empty={(data) => !data.rails.length && { icon: 'film', text: 'Chưa có nội dung phù hợp. Tải lại trang sau ít phút.', action: { label: 'Tải lại', onPress: () => void page.reload() } }}>
+        <MCLoad load={page} skeleton={<Skeleton />} errorText={kids ? 'Chưa tải được nội dung cho trẻ em.' : 'Chưa tải được danh sách phim.'} offlineText="Không có kết nối mạng." empty={(data) => !data.rails.length && (kids ? { icon: 'kids', text: 'Chưa có nội dung cho trẻ em ở đây. Thử lại sau nhé.', action: { label: 'Thử lại', onPress: () => void page.reload() } } : { icon: 'film', text: 'Chưa có nội dung phù hợp. Tải lại trang sau ít phút.', action: { label: 'Tải lại', onPress: () => void page.reload() } })}>
           {({ features, rails }) => (
             <View style={styles.page}>
               <SFFeatures items={features} label="Phim nổi bật" />

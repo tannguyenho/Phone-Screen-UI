@@ -4,7 +4,7 @@ import { programAfter } from '@/api/schedule';
 import { usePlayGate } from '@/hooks/usePlayGate';
 import { timeOnDate } from '@/lib/format';
 import { ask, useAsk } from '@/stores/ask';
-import { behindOf, usePlayback } from '@/stores/playback';
+import { behindOf, programResumeAt, usePlayback } from '@/stores/playback';
 import { usePlayPrefs } from '@/stores/playPrefs';
 import { useViewer } from '@/stores/session';
 import { useClock, useMemory, useTv } from '@/stores/tv';
@@ -12,8 +12,6 @@ import type { Program } from '@/types/live';
 import type { TvChannel, TvSource } from '@/types/tv';
 
 const isChannel = (id?: string) => !!id?.startsWith('chn_');
-/** Chỗ đang xem dở của từng chương trình, để bấm lại thì phát tiếp (FR-033-04). */
-const halfway = new Map<string, number>();
 const say = (text: string) => usePlayback.getState().say(text);
 
 /** Chương trình của kênh ở một thời điểm, để tua lại qua mốc đổi chương trình thì tên cũng đổi (FR-034-03). */
@@ -53,7 +51,7 @@ export function useTvPlayer(openedId?: string, openedProgram?: Program) {
     }
     const nextSource = program ? replayOf(next, program) : liveOf(next);
     setWanted(nextSource);
-    gate.play(nextSource, next.access, { at: program ? (halfway.get(program.programId) ?? 0) : undefined, trial: s.now?.id === next.id && !!s.now.trialSec });
+    gate.play(nextSource, next.access, { at: program ? (programResumeAt(program.programId) ?? 0) : undefined, trial: s.now?.id === next.id && !!s.now.trialSec });
   };
 
   const nowId = now?.id;
@@ -87,11 +85,6 @@ export function useTvPlayer(openedId?: string, openedProgram?: Program) {
   useEffect(
     () =>
       usePlayback.subscribe((s, before) => {
-        const { program } = (s.now ?? {}) as Partial<TvSource>;
-        if (program && s.position !== before.position) {
-          if (s.ended) halfway.delete(program.programId);
-          else halfway.set(program.programId, s.position);
-        }
         if (!s.now || !isChannel(s.now.id) || s.now.id !== before.now?.id || s.now.kind !== before.now.kind) return;
         if (s.ended && !before.ended) return advance.current();
         if (s.now.kind !== 'live') return;

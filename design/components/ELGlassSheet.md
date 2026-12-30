@@ -11,7 +11,8 @@ ID: `ELGlassSheet`. Chỉ có trong code. Bảng kính trượt lên từ đáy;
 | `onClose` | `() => void` | Bắt buộc |  |
 | `children` | `ReactNode` | Bắt buộc |  |
 | `footer` | `ReactNode` | — | Nằm dưới phần cuộn, luôn thấy: nút chính của bảng. |
-| `onMedia` | `boolean` | — | Bảng mở trên trình phát: kính tối, chữ sáng ở cả hai chế độ. |
+| `onMedia` | `boolean` | — | Bảng mở trên trình phát: kính tối, chữ trắng. |
+| `ref` | `Ref<ScrollHandle>` | — | Khung cuộn của bảng, để mở đúng mục đang chọn. |
 
 ## PLATFORM-HANDLED
 

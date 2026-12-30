@@ -2,10 +2,10 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
-## 2026-12-30 · Giao diện đợt 1 (đang dựng)
+## 2026-12-30 · Giao diện đợt 1
 
 - Nền chung của app trong `apps/`: component kính `ELGlass*` (iPhone dùng kính của iOS 26, bản web dùng Liquid Glass UI), cỡ chữ theo bộ của Apple, chỉ có chế độ tối.
-- Trang chủ đã dựng xong. Truyền hình, Phim, Trình phát, Thể thao, Đăng nhập đang dựng dở; các nhóm còn lại chưa dựng. Trạng thái từng nhóm ở `apps/docs/giao-dien-dot-1/TASKS.md`.
+- Dựng xong và kiểm lại cả 11 nhóm màn trên bản web, chạy bằng dữ liệu mẫu. Chưa thử trên iPhone, iPad thật; các dòng còn lỗi hoặc chưa kiểm được ghi trong từng file ở `apps/docs/giao-dien-dot-1/`.
 - Bỏ F-084 khỏi tài liệu, đợt 1 còn 82 tính năng.
 
 ## 2026-12-30 · Khởi tạo repo

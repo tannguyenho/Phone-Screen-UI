@@ -44,55 +44,55 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 018-1 | Thanh đáy | Từng tab đang mở, hồ sơ trẻ em; iPhone dọc | | |
-| 018-2 | Thanh trên iPad | Cầm dọc, cầm ngang, chia đôi rộng, chia đôi hẹp | | |
-| 018-3 | Đầu trang | Khách, hồ sơ thường, hồ sơ trẻ em, có số thông báo chưa đọc, nằm trên ảnh sáng, nằm trên ảnh tối | | |
-| 018-4 | Trang gốc của tab | Đang tải, đang tải lại, lỗi hệ thống, mất mạng chưa có dữ liệu | | |
+| 018-1 | Thanh đáy | Từng tab đang mở, hồ sơ trẻ em; iPhone dọc | | Đạt |
+| 018-2 | Thanh trên iPad | Cầm dọc, cầm ngang, chia đôi rộng, chia đôi hẹp | | Chưa: cầm dọc, cầm ngang đạt; chia đôi màn hình không thử được trên web |
+| 018-3 | Đầu trang | Khách, hồ sơ thường, hồ sơ trẻ em, có số thông báo chưa đọc, nằm trên ảnh sáng, nằm trên ảnh tối | | Đạt (số thông báo chưa đọc đã bỏ theo quyết định của chủ dự án) |
+| 018-4 | Trang gốc của tab | Đang tải, đang tải lại, lỗi hệ thống, mất mạng chưa có dữ liệu | | Đạt (đã sửa: tải lại hỏng thì giữ nội dung lần trước) |
 
 ### F-019 Banner đầu trang
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 019-1 | Banner | Đang tải, phim miễn phí, phim cần gói, đang xem dở, kênh trực tiếp, sự kiện sắp diễn ra, đã lưu, chỉ có một nội dung, ảnh không tải được | | |
-| 019-2 | Banner trên iPad | Cầm dọc, cầm ngang, chia đôi màn hình | | |
+| 019-1 | Banner | Đang tải, phim miễn phí, phim cần gói, đang xem dở, kênh trực tiếp, sự kiện sắp diễn ra, đã lưu, chỉ có một nội dung, ảnh không tải được | | Đạt (đã sửa: chạm vào tên không mở trang, nhãn và nút của kênh, sự kiện; tên và nút chui dưới đầu trang khi iPhone nằm ngang) |
+| 019-2 | Banner trên iPad | Cầm dọc, cầm ngang, chia đôi màn hình | | Chưa: cầm dọc, cầm ngang đạt; chia đôi màn hình không thử được trên web |
 
 ### F-020 Thanh danh mục phụ
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 020-1 | Thanh danh mục phụ | Ở đầu trang, khi đã cuộn, mục đang chọn ở giữa và ở cuối, hồ sơ trẻ em | | |
-| 020-2 | Nội dung của mục | Đang tải, có nội dung, trống, lỗi | | |
-| 020-3 | Bảng danh mục | Đủ bốn nhóm, danh sách dài phải cuộn; iPad hiện thành khung cạnh nút | | |
+| 020-1 | Thanh danh mục phụ | Ở đầu trang, khi đã cuộn, mục đang chọn ở giữa và ở cuối, hồ sơ trẻ em | | Đạt |
+| 020-2 | Nội dung của mục | Đang tải, có nội dung, trống, lỗi | | Đạt |
+| 020-3 | Bảng danh mục | Đủ bốn nhóm, danh sách dài phải cuộn; iPad hiện thành khung cạnh nút | | Lỗi: iPhone đạt; iPad mở bảng giữa màn, không phải khung cạnh nút (ELGlassSheet dùng chung) |
 
 ### F-021 Xem tiếp
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 021-1 | Dải Xem tiếp | Đang tải, một nội dung, nhiều nội dung, có phim bộ, có phim ngắn nhiều tập, có nội dung cần gói | | |
-| 021-2 | Thẻ Xem tiếp | Mới sang tập kế, đang xem dở, menu ba chấm đang mở | | |
-| 021-3 | Lưới Xem tất cả | Có nội dung, bỏ hết thì về trang chủ | | |
+| 021-1 | Dải Xem tiếp | Đang tải, một nội dung, nhiều nội dung, có phim bộ, có phim ngắn nhiều tập, có nội dung cần gói | | Chưa: chưa thấy phim ngắn nhiều tập (không có dữ liệu mẫu); trạng thái chỉ một nội dung mới thấy ở hồ sơ trẻ em; còn lại đạt (đã sửa: chạm thẻ thì mở trang phim và phát từ chỗ dừng) |
+| 021-2 | Thẻ Xem tiếp | Mới sang tập kế, đang xem dở, menu ba chấm đang mở | | Chưa: chưa có dữ liệu mẫu cho "mới sang tập kế"; đang xem dở và menu ba chấm đạt |
+| 021-3 | Lưới Xem tất cả | Có nội dung, bỏ hết thì về trang chủ | | Đạt |
 
 ### F-022 Dải nội dung đề xuất
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 022-1 | Trang chủ | Đang tải, khách, hồ sơ mới, hồ sơ đang xem dở, hồ sơ trẻ em, mất mạng có dữ liệu, mất mạng chưa có dữ liệu, lỗi cả trang, trống | | |
-| 022-2 | Thẻ nội dung | Miễn phí, cần gói, có hai nhãn, đang xem dở, tên dài hai dòng, poster không tải được, đang tải; tên dài ở cỡ chữ lớn nhất của phần Trợ năng | | |
-| 022-3 | Dải | Đang tải, ít thẻ, đủ 20 thẻ, không tải được | | |
-| 022-4 | Lưới Xem tất cả | Đang tải, có nội dung, đang tải thêm, tải thêm bị lỗi | | |
-| 022-iPad | Bản iPad | Trên iPad, dải hiện nhiều thẻ hơn và lưới có nhiều cột hơn theo bề rộng cửa sổ, cỡ thẻ không phóng to theo màn hình. | | |
+| 022-1 | Trang chủ | Đang tải, khách, hồ sơ mới, hồ sơ đang xem dở, hồ sơ trẻ em, mất mạng có dữ liệu, mất mạng chưa có dữ liệu, lỗi cả trang, trống | | Chưa: chưa có dữ liệu mẫu cho hồ sơ mới; còn lại đạt (đã sửa: giữ dữ liệu khi mất mạng; hồ sơ trẻ em trống, lỗi dùng TB-016-02, ER-016-04) |
+| 022-2 | Thẻ nội dung | Miễn phí, cần gói, có hai nhãn, đang xem dở, tên dài hai dòng, poster không tải được, đang tải; tên dài ở cỡ chữ lớn nhất của phần Trợ năng | | Chưa: chữ mới thử tới 1,5 lần, chưa tới cỡ lớn nhất của Trợ năng; chưa thấy poster lỗi trên thẻ; còn lại đạt |
+| 022-3 | Dải | Đang tải, ít thẻ, đủ 20 thẻ, không tải được | | Chưa: không dải mẫu nào có đủ 20 thẻ; còn lại đạt (đã sửa: từng dải có khung chờ, câu lỗi và Thử lại riêng) |
+| 022-4 | Lưới Xem tất cả | Đang tải, có nội dung, đang tải thêm, tải thêm bị lỗi | | Chưa: dải mẫu dưới 30 phim nên chưa thấy tải thêm và tải thêm lỗi ở lưới của dải, mới thấy ở /filter; còn lại đạt |
+| 022-iPad | Bản iPad | Trên iPad, dải hiện nhiều thẻ hơn và lưới có nhiều cột hơn theo bề rộng cửa sổ, cỡ thẻ không phóng to theo màn hình. | | Đạt |
 
 ### F-023 Top 10
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 023-1 | Dải Top 10 | Đang tải, đủ mười phim, ít hơn mười phim, không tải được | | |
-| 023-2 | Thẻ Top 10 | Hạng một chữ số, hạng 10, phim cần gói, có hai nhãn phụ | | |
-| 023-3 | Lưới Xem tất cả | Có số thứ hạng; iPhone, iPad | | |
+| 023-1 | Dải Top 10 | Đang tải, đủ mười phim, ít hơn mười phim, không tải được | | Đạt (đã sửa: dải tải riêng, dưới 3 phim thì ẩn) |
+| 023-2 | Thẻ Top 10 | Hạng một chữ số, hạng 10, phim cần gói, có hai nhãn phụ | | Đạt (phim cần gói không có nhãn trên thẻ, theo chủ dự án) |
+| 023-3 | Lưới Xem tất cả | Có số thứ hạng; iPhone, iPad | | Đạt |
 
 ### F-024 Sự kiện trực tiếp trên trang chủ
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 024-1 | Dải Sự kiện trực tiếp | Đang tải, chỉ có đang diễn ra, chỉ có sắp diễn ra, có cả hai, không tải được | | |
-| 024-2 | Thẻ sự kiện | Trực tiếp, sắp diễn ra chưa nhắc, đã đặt nhắc, cần gói | | |
+| 024-1 | Dải Sự kiện trực tiếp | Đang tải, chỉ có đang diễn ra, chỉ có sắp diễn ra, có cả hai, không tải được | | Chưa: chưa có kịch bản chỉ đang diễn ra và chỉ sắp diễn ra; còn lại đạt |
+| 024-2 | Thẻ sự kiện | Trực tiếp, sắp diễn ra chưa nhắc, đã đặt nhắc, cần gói | | Đạt (cần gói không có nhãn trên thẻ, theo chủ dự án) |

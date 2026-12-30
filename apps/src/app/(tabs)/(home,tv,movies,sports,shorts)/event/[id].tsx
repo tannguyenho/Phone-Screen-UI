@@ -5,5 +5,5 @@ import { SFKidsBlock } from '@/features/sports/SFKidsBlock';
 /** Trang một trận hoặc sự kiện. */
 export default function EventRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  return <SFKidsBlock><SFEvent id={id} /></SFKidsBlock>;
+  return <SFKidsBlock content><SFEvent id={id} /></SFKidsBlock>;
 }

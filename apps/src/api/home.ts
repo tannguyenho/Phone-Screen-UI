@@ -4,7 +4,9 @@ import { exploreDemo } from '@/stores/search';
 import type { ContentCard, Entitlement, Progress, Rail } from '@/types/content';
 import type { EndedSection, Feature, Filter, FilterChoices, Paged, Section, Sort } from '@/types/explore';
 import { findTitle, isForKids, PROGRESS, titleCard, TITLES, type CatalogTitle } from './catalog';
+import { findChannel } from './channels';
 import { entitlementOf } from './entitlement';
+import { EVENTS } from './events';
 import { ApiError, respond } from './mock';
 import { getNews } from './sports';
 import { fromNow } from './when';
@@ -15,8 +17,12 @@ export type Banner = {
   card: ContentCard;
   /** Ảnh tên phim dạng chữ nghệ thuật; không có thì hiện tên bằng chữ. */
   titleArt: string | null;
-  year: number;
-  genres: string[];
+  /** Dòng dưới tên: năm và thể loại của phim, chương trình đang phát của kênh, giải của sự kiện. */
+  note: string;
+  /** Kênh hoặc sự kiện đang diễn ra: có nhãn Trực tiếp (FR-019-02). */
+  isLive: boolean;
+  /** Giờ bắt đầu của sự kiện sắp diễn ra. */
+  startAt: string | null;
   entitlement: Entitlement;
   episode: number | null;
   progress: Progress | null;
@@ -31,6 +37,21 @@ const TABS: HomeTab[] = [
   { slug: 'galaxy-play', name: 'Galaxy Play', kind: 'SECTION' },
   { slug: 'thieu-nhi', name: 'Thiếu nhi', kind: 'CATEGORY' },
 ];
+
+// Kịch bản của Trang chủ ở bản web: ?rail=slow (từng dải tới muộn 6 giây), ?rail=error (từng dải lỗi ở lần tải đầu),
+// ?rail=few (Top 10 chỉ có 6 phim), ?rail=two (chỉ có 2 phim), ?banner=live (kênh và sự kiện), ?banner=one, ?banner=broken (ảnh hỏng).
+const query = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);
+const scene = { rail: query.get('rail'), banner: query.get('banner') };
+const failed = new Set<string>();
+/** Một dải tải riêng, để dải này hỏng thì các dải khác vẫn dùng được (ER-022-01). */
+export async function railData<T>(name: string, call: () => Promise<T>): Promise<T> {
+  if (scene.rail === 'slow') await new Promise((done) => setTimeout(done, 6000));
+  if (scene.rail === 'error' && !failed.has(name)) {
+    failed.add(name);
+    throw new ApiError('SERVER_ERROR');
+  }
+  return call();
+}
 
 const isKids = () => !!useSession.getState().profile?.isKids;
 
@@ -67,12 +88,34 @@ function bannerOf(id: string, titleArt: string | null = null): Banner {
   return {
     card: titleCard(id),
     titleArt,
-    year: t.year,
-    genres: t.genres,
+    note: [t.year, t.genres.slice(0, 3).join(', ')].join(' · '),
+    isLive: false,
+    startAt: null,
     entitlement: entitlementOf(id, t.access === 'MIXED' ? 'FREE' : t.access, t.ageRating),
     episode: t.type === 'series' ? (seen?.episode ?? 1) : null,
     progress: seen ?? null,
   };
+}
+
+/** Kênh và sự kiện trên banner (FR-019-02). */
+function liveBanners(): Banner[] {
+  const base = { titleArt: null, startAt: null, episode: null, progress: null };
+  const card = { badges: [], progress: null, rank: null };
+  const channel = findChannel('chn_vtv3')!;
+  return [
+    { ...base, card: { ...card, id: channel.id, type: 'channel', title: channel.name, posterUrl: channel.image, wideUrl: channel.image, ageRating: channel.ageRating, access: channel.access }, note: channel.nowPlaying ? `Đang phát: ${channel.nowPlaying.title}` : '', isLive: true, entitlement: entitlementOf(channel.id, channel.access, channel.ageRating) },
+    ...['evt_u23-vn-kr', 'evt_vn-id'].map((id): Banner => {
+      const { title, posterUrl, ageRating, access, competition, status, startAt } = EVENTS.find((e) => e.id === id)!;
+      return { ...base, card: { ...card, id, type: 'event', title, posterUrl, wideUrl: posterUrl, ageRating, access }, note: competition.name, isLive: status === 'LIVE', startAt: status === 'UPCOMING' ? startAt : null, entitlement: entitlementOf(id, access, ageRating) };
+    }),
+  ];
+}
+/** Banner theo kịch bản ?banner=. */
+function staged(list: Banner[]): Banner[] {
+  if (scene.banner === 'live') return [...liveBanners(), ...list];
+  if (scene.banner === 'one') return list.slice(0, 1);
+  if (scene.banner === 'broken') return list.map((item) => ({ ...item, titleArt: null, card: { ...item.card, posterUrl: '/khong-co.jpg', wideUrl: '/khong-co.jpg' } }));
+  return list;
 }
 
 const rail = (id: string, title: string, layout: Rail['layout'], ids: string[]): Rail => ({
@@ -82,6 +125,13 @@ const rail = (id: string, title: string, layout: Rail['layout'], ids: string[]):
   items: ids.map((key, at) => titleCard(`ttl_${key}`, layout === 'ranked' ? { rank: at + 1 } : undefined)),
 });
 const from = (keep: (t: (typeof TITLES)[number]) => boolean) => TITLES.filter(keep).slice(0, 20).map((t) => t.id.slice(4));
+
+const topSeries = (): Rail => ({ ...rail('top10-series', 'Top 10 Phim bộ', 'ranked', from((t) => t.type === 'series').slice(0, scene.rail === 'few' ? 6 : scene.rail === 'two' ? 2 : 10)), updatedAt: fromNow(-26 * 60) });
+/** API-023-01: dải Top 10 Phim bộ, tải riêng. Dưới ba phim thì dải trống để ẩn đi (FR-023-04). */
+export async function getTopSeries(): Promise<Rail> {
+  const top = await respond(topSeries());
+  return top.items.length < 3 ? { ...top, items: [] } : top;
+}
 
 /** API-022-01: banner và các dải của Trang chủ, hoặc của một mục trên thanh danh mục phụ. */
 export function getPage(slug: string): Promise<Page> {
@@ -115,16 +165,16 @@ export function getPage(slug: string): Promise<Page> {
     return respond({ banner: [bannerOf('ttl_tenet')], rails: [rail(`${slug}-1`, 'Nổi bật', 'wide', ['tenet', 'chien-dich-hoang-kim', 'kings-war', 'tam-sinh-tam-the']), rail(`${slug}-2`, 'Tất cả', 'poster', from((t) => t.access === 'PLAN'))] }, nothing);
   }
   return respond({
-    banner: [
+    banner: staged([
       bannerOf('ttl_nha-ba-nu', 'brand/nha-ba-nu-title'),
       bannerOf('ttl_bay-kiep-may-man'),
       bannerOf('ttl_hau-due-mat-troi'),
       bannerOf('ttl_tenet'),
       bannerOf('ttl_bo-gia'),
-    ],
+    ]),
     rails: [
       rail('trending', 'Thịnh hành', 'poster', ['nguoi-thua-ke', 'kill-me-heal-me', 'bao-ve-phuong-thanh-chu', 'co-nang-xinh-dep', 'ong-hoang-mua-sam', 'tieng-set-trong-mua', 'hospital-playlist', 'khuc-bien-tau-anh-trang']),
-      { ...rail('top10-series', 'Top 10 Phim bộ', 'ranked', from((t) => t.type === 'series').slice(0, 10)), updatedAt: fromNow(-26 * 60) },
+      topSeries(),
       rail('editorial', 'MyTV đề xuất', 'wide', ['anh-la-ngoai-le-cua-em', 'tam-sinh-tam-the', 'bo-khong-can-con-gai', 'kings-war', 'chien-dich-hoang-kim']),
       ...(account
         ? [

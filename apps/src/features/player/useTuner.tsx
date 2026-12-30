@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { CHANNELS, findChannel } from '@/api/channels';
+import { CHANNELS, findChannel, getChannels } from '@/api/channels';
 import { entitlementOf } from '@/api/entitlement';
 import { sourceOf } from '@/api/playback';
 import { ELImage } from '@/components/ELImage';
 import { ELText } from '@/components/ELText';
+import { useFavoriteIds } from '@/components/MCChannelList';
+import { useLoad } from '@/hooks/useLoad';
 import { usePlayGate } from '@/hooks/usePlayGate';
 import { usePlayback } from '@/stores/playback';
 import { useViewer } from '@/stores/session';
+import { useMemory } from '@/stores/tv';
 import { colors, space } from '@/theme';
 import type { Channel } from '@/types/live';
 
@@ -21,12 +24,20 @@ export function useTuner(current: string) {
   useEffect(() => setWaiting(null), [current]);
 
   // Kênh trước, Kênh sau bỏ qua kênh cần gói mà người xem chưa có, và vòng lại ở hai đầu.
-  const open = CHANNELS.filter((c) => (viewer !== 'kids' || c.isForKids) && entitlementOf(c.id, c.access, c.ageRating).state === 'PLAYABLE');
+  // Đi theo nhóm đang chọn ở danh sách kênh; kênh đang xem không thuộc nhóm đó thì theo mọi kênh (FR-035-07).
+  const chosen = useMemory('group');
+  const favorites = useFavoriteIds();
+  const { data } = useLoad(getChannels, [viewer]);
+  const group = chosen === 'favorites' ? favorites : data?.groups.find((item) => item.id === chosen)?.channelIds;
+  const list = group?.includes(current) ? group.flatMap((id) => findChannel(id) ?? []) : CHANNELS;
+  const open = list.filter((c) => (viewer !== 'kids' || c.isForKids) && entitlementOf(c.id, c.access, c.ageRating).state === 'PLAYABLE');
   const tune = (id: string) => {
     const channel = findChannel(id);
     const source = sourceOf(id);
     if (!channel || !source) return;
-    gate.play(source, channel.access);
+    const { now } = usePlayback.getState();
+    // Đang xem thử kênh này thì về trực tiếp vẫn là xem thử, không hỏi lại.
+    gate.play(source, channel.access, { trial: now?.id === id && !!now.trialSec });
     if (usePlayback.getState().now?.id !== id) return setWaiting(null);
     usePlayback.getState().say(channel.nowPlaying ? `${channel.name}. Đang phát: ${channel.nowPlaying.title}.` : `${channel.name}.`, { ms: 3000 });
   };

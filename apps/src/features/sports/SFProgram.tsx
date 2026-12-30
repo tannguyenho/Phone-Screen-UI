@@ -60,9 +60,9 @@ function Screen({ program, episodes, others, reload }: Program & { reload: () =>
   const { gutter, wide, landscape } = useLayout();
   const card = useRailCard();
   const player = useClipPlayer(null);
-  const stage = useStage();
   const { episodes: seen, keep } = useSports();
   const { clip } = player;
+  const stage = useStage(clip?.id);
   const playing = usePlayback((s) => !!clip && s.now?.id === clip.id);
   const second = usePlayback((s) => Math.floor(s.position));
   const path = `/highlights?program=${program.id}`;

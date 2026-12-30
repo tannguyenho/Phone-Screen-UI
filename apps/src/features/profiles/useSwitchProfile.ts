@@ -75,7 +75,7 @@ export function useSwitchProfile(next?: boolean) {
       // Đổi từ màn chặn của hồ sơ trẻ em: mở luôn nội dung vừa bị chặn.
       const state = rootOf(nav)?.getState();
       const from = state && state.index > 0 && state.routes[state.index].name === 'who-is-watching' ? deepest(state.routes[state.index - 1]) : '';
-      if (!target.isKids && /^(title|channel|event)\//.test(from)) back();
+      if (!target.isKids && /^(title|channel|event|player)\//.test(from)) back();
       else startOver();
     } catch (failed) {
       if (failed instanceof ProfileError) {

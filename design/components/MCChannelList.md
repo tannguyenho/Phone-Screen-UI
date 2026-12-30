@@ -1,6 +1,6 @@
 # `_MC_ChannelList`
 
-ID: `MCChannelList`. Chỉ có trong code. Danh sách kênh theo nhóm, dùng ở tab Truyền hình (F-030) và trong trình phát (F-035).
+ID: `MCChannelList`. Chỉ có trong code. Nhóm kênh và lưới kênh. Tự cuộn khi nằm trong khung có chiều cao cố định.
 
 ## PROPS
 

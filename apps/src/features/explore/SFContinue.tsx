@@ -10,6 +10,7 @@ import { TPPage } from '@/components/TPPage';
 import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
+import { useResume } from '@/hooks/useResume';
 import { remaining } from '@/lib/format';
 import { useHidden } from '@/stores/hidden';
 import { useSession, useViewer } from '@/stores/session';
@@ -18,6 +19,7 @@ import { space } from '@/theme';
 /** Lưới Xem tiếp, cùng thứ tự và cùng thao tác với dải ở Trang chủ (FR-021-11). */
 export function SFContinue() {
   const open = useOpen();
+  const resume = useResume();
   const isGuest = useViewer() === 'guest';
   const who = useSession((s) => s.profile?.id);
   const load = useLoad(getContinueWatching, [who]);
@@ -57,7 +59,7 @@ export function SFContinue() {
                 layout="wide"
                 width={width}
                 detail={episode ? `Tập ${episode}, ${remaining(remainingSec)}` : remaining(remainingSec).replace('c', 'C')}
-                onPress={() => open.player(card.id)}
+                onPress={() => resume({ card, episode })}
                 corner={
                   <ELGlassMenu
                     accessibilityLabel={`Thao tác với ${card.title}`}

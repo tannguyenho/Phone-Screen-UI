@@ -1,8 +1,9 @@
+import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, AppState, Platform, StyleSheet, View } from 'react-native';
 import { PROGRESS } from '@/api/catalog';
 import { findChannel, replayOf } from '@/api/channels';
-import { accessOf, loadSource, sourceOf, titleOfClip } from '@/api/playback';
+import { accessOf, isAdultOnly, loadSource, sourceOf, titleOfClip } from '@/api/playback';
 import { resumeAt } from '@/api/titles';
 import { ELBadge } from '@/components/ELBadge';
 import { ELGlassButton } from '@/components/ELGlassButton';
@@ -22,8 +23,10 @@ import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
 import { usePlayGate } from '@/hooks/usePlayGate';
-import { behindOf, usePlayback } from '@/stores/playback';
+import { timeOnDate } from '@/lib/format';
+import { behindOf, programResumeAt, usePlayback } from '@/stores/playback';
 import { rateLabel, usePlayPrefs } from '@/stores/playPrefs';
+import { useViewer } from '@/stores/session';
 import { colors, space } from '@/theme';
 import type { Program } from '@/types/live';
 import type { TvSource } from '@/types/tv';
@@ -62,14 +65,24 @@ export function SFPlayer({ id, episode, trial }: SFPlayerProps) {
 
   // Nội dung đang mở ở đây: của đường dẫn, hoặc kênh vừa đổi tới.
   const [shownId, setShownId] = useState(id);
+  const kids = useViewer() === 'kids';
+  // Hồ sơ trẻ em: xét trước khi lấy nguồn phát, để không lộ tên hay ảnh (FR-016-10).
+  const barred = kids && isAdultOnly(id);
   const known = useMemo(() => sourceOf(id, episode ?? PROGRESS[id]?.episode ?? undefined), [id, episode]);
   // Phim riêng, trailer, highlight không có trong danh mục chung thì phải tải.
-  const load = useLoad(async () => (known ? null : loadSource(id, episode)), [id, episode]);
-  const first = known ?? load.data?.source ?? null;
+  const load = useLoad(async () => (known || barred ? null : loadSource(id, episode)), [id, episode, barred]);
+  // Đổi hồ sơ ở màn trên thì còn chặn tới khi quay lại đây, để phim không tự phát phía sau màn khác.
+  const focused = useIsFocused();
+  const [held, setHeld] = useState(false);
+  const adult = barred || (kids && isAdultOnly(id, load.data?.source));
+  if (held !== (adult || (held && !focused))) setHeld(!held);
+  const blockedForKids = adult || held;
+  const first = blockedForKids ? null : (known ?? load.data?.source ?? null);
   const started = play.now?.id === shownId;
   const source = started ? play.now! : first;
 
   const begin = () => {
+    if (blockedForKids) return;
     const { now, position, ended } = usePlayback.getState();
     // Đang phát sẵn ở trang trước thì tiếp tục đúng giây, không mở lại.
     if (now?.id === id && (!episode || now.episode === episode) && !ended) return usePlayback.setState({ pip: false, playing: now.trialSec !== 0 && position < (now.durationSec || Infinity) + 1 });
@@ -137,6 +150,13 @@ export function SFPlayer({ id, episode, trial }: SFPlayerProps) {
 
   useKeys({ onExit: () => (panel ? close() : open.back()), onChannel: channel ? tuner.step : undefined });
 
+  if (blockedForKids) {
+    return (
+      <View style={styles.page}>
+        <MCState icon="kids" text="Nội dung này không dành cho hồ sơ trẻ em." action={{ label: 'Đổi hồ sơ', onPress: () => open.push('/who-is-watching') }} secondary={{ label: 'Về trang chủ', onPress: () => open.push('/') }} onMedia />
+      </View>
+    );
+  }
   if (!source) {
     return (
       <View style={styles.page}>
@@ -156,14 +176,18 @@ export function SFPlayer({ id, episode, trial }: SFPlayerProps) {
     usePlayback.setState({ pip: true });
     open.back();
   };
+  const watched = (source as Partial<TvSource>).program;
   const playProgram = (program: Program) => {
     if (!channel) return;
     if (program.programId === channel.nowPlaying?.programId) return tuner.tune(channel.id);
-    gate.play(replayOf(channel, program), channel.access, { at: 0 });
+    if (program.programId === watched?.programId) return void (play.playing || play.toggle());
+    gate.play(replayOf(channel, program), channel.access, { at: programResumeAt(program.programId) ?? 0, trial: !!play.now?.trialSec });
   };
 
   const live = source.kind === 'live';
   const behind = Math.floor(behindOf(play));
+  const offLive = behind >= 1 || (!!channel && !live);
+  const toLive = () => (live ? play.toLive() : tuner.tune(shownId));
   const kept = Math.abs(width / height - 16 / 9) < 0.02;
   const sharePath = linkOf(source.id);
   const cover = tuner.waiting ? <SFTuning channel={tuner.waiting} /> : (gate.cover ?? tuner.cover ?? episodes.cover);
@@ -197,7 +221,18 @@ export function SFPlayer({ id, episode, trial }: SFPlayerProps) {
             </>
           )
         }
-        label={live ? behind < 1 ? <ELBadge label="Trực tiếp" kind="live" /> : <ELBadge label={`Tua lại, chậm ${behind < 60 ? `${behind} giây` : `${Math.floor(behind / 60)} phút`}`} /> : channel ? <ELBadge label="Xem lại" /> : undefined}
+        labelFades={live && behind < 1}
+        label={
+          live && behind < 1 ? (
+            <ELBadge label="Trực tiếp" kind="live" />
+          ) : live || channel ? (
+            <>
+              {/* Khung bọc để nhãn thẳng hàng với nút. */}
+              <View><ELBadge label={live ? `Tua lại, chậm ${behind < 60 ? `${behind} giây` : `${Math.floor(behind / 60)} phút`}` : watched ? `Xem lại, ${timeOnDate(watched.startAt)}` : 'Xem lại'} /></View>
+              {!locked && <ELGlassButton label="Về trực tiếp" dense onMedia onPress={toLive} />}
+            </>
+          ) : undefined
+        }
         strip={
           stalled === 'ask' && !stuck ? (
             <MCStageStrip
@@ -227,7 +262,8 @@ export function SFPlayer({ id, episode, trial }: SFPlayerProps) {
                 {!!source.episode && <SFBarButton label="Danh sách tập" icon="episodes" onPress={() => show('episodes')} />}
               </>
             )}
-            {(behind >= 1 || (channel && !live)) && <SFBarButton label="Về trực tiếp" icon="broadcast" onPress={() => (live ? play.toLive() : tuner.tune(shownId))} />}
+            {/* Có câu báo thì nhãn và nút cạnh nhãn không hiện, nên nút nằm ở hàng này. */}
+            {blocked && offLive && <SFBarButton label="Về trực tiếp" icon="broadcast" onPress={toLive} />}
           </View>
         }
       />
@@ -238,7 +274,7 @@ export function SFPlayer({ id, episode, trial }: SFPlayerProps) {
         ) : last === 'channels' ? (
           <MCChannelList current={shownId} onMedia onSelect={tuner.tune} />
         ) : last === 'schedule' ? (
-          <MCProgramList channelId={shownId} current={(source as Partial<TvSource>).program?.programId ?? null} onMedia onSelect={playProgram} />
+          <MCProgramList channelId={shownId} current={watched?.programId ?? null} onMedia onSelect={playProgram} />
         ) : (
           <>
             <MCPlayMenu source={source} sharePath={sharePath} view={last as PlayMenu} onView={(view) => show(view, true)} onClose={close} onMedia />

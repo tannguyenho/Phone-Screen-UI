@@ -1,11 +1,12 @@
 import { findDownload, isPlayable } from '@/stores/downloads';
-import type { PlaySource } from '@/stores/playback';
+import { usePlayback, type PlaySource } from '@/stores/playback';
 import { useSession } from '@/stores/session';
 import type { Access, ContentCard } from '@/types/content';
 import type { Program } from '@/types/live';
 import type { AudioTrack, PlaySession, Quality } from '@/types/player';
 import { findTitle, isForKids, titleCard, TITLES, type CatalogTitle } from './catalog';
 import { findChannel, liveOf, programsOf } from './channels';
+import { entitlementOf } from './entitlement';
 import { findEvent } from './events';
 import { respond } from './mock';
 import { getClip } from './sports';
@@ -17,7 +18,7 @@ export function sourceOf(id: string, episode?: number): PlaySource | null {
   const title = findTitle(id);
   if (title) {
     const at = title.episodes ? (episode ?? 1) : undefined;
-    return { id, kind: 'film', title: title.title, detail: at ? `Tập ${at}` : undefined, episode: at, image: title.wideUrl ?? title.posterUrl, durationSec: title.durationSec, ageRating: title.ageRating, offline: isPlayable(findDownload(id, at ?? null)) };
+    return { id, kind: 'film', title: title.title, detail: at ? `Tập ${at}` : undefined, episode: at, image: title.wideUrl ?? title.posterUrl, durationSec: title.durationSec, ageRating: title.ageRating, offline: !!useSession.getState().account && isPlayable(findDownload(id, at ?? null)) };
   }
   const channel = findChannel(id);
   if (channel) return liveOf(channel);
@@ -49,6 +50,17 @@ export async function loadSource(id: string, episode?: number): Promise<{ source
 
 /** Phim chứa trailer hoặc best cut này: `clp_bo-gia_1` thuộc `ttl_bo-gia`. */
 export const titleOfClip = (id: string) => (id.startsWith('clp_') ? `ttl_${id.slice(4).replace(/_\d+$/, '')}` : null);
+
+/** Nội dung này không dành cho hồ sơ trẻ em (FR-016-01, FR-016-10). Phim ngoài danh mục chung thì chưa biết cho tới khi tải xong nguồn phát. */
+export function isAdultOnly(id: string, loaded?: PlaySource | null) {
+  const channel = findChannel(id);
+  if (channel) return !channel.isForKids;
+  const titleId = id.startsWith('ttl_') ? id : titleOfClip(id);
+  if (!titleId) return true;
+  const title = findTitle(titleId);
+  const rating = title?.ageRating ?? loaded?.ageRating;
+  return title || loaded ? rating !== 'P' && rating !== 'K' : false;
+}
 
 /** Các chương trình trong đoạn tua lại được của kênh, cho tên và vạch trên thanh thời gian (FR-034-02, FR-034-03). Sự kiện thì rỗng. */
 export function programsBehind(id: string, sec: number): Program[] {
@@ -100,6 +112,21 @@ function qualitiesOf(top: 720 | 1080 | 2160): Quality[] {
     { id: '2160p', label: '4K', plan: has === 'plan_vip_max' ? null : { id: 'plan_vip_max', name: 'Gói VIP Max' } },
   ];
   return all.filter((q) => q.id === 'auto' || parseInt(q.id, 10) <= top);
+}
+
+// Kịch bản xem thử của bản web, đọc địa chỉ lúc mở trang: ?stop=paid (đang xem thì nội dung chuyển sang cần gói),
+// ?stop=taken (đang xem nội dung cần gói thì máy khác bắt đầu xem). Xảy ra một lần, sau 4 giây phát.
+const scene = typeof document === 'undefined' ? null : (/[?&]stop=(paid|taken)\b/.exec(performance.getEntriesByType('navigation')[0]?.name ?? '')?.[1] as 'paid' | 'taken' | undefined);
+if (scene) {
+  const timer = setInterval(() => {
+    const { now, playing, problem, advert, startedAt } = usePlayback.getState();
+    if (!now || !playing || problem || advert || Date.now() - startedAt < 4000) return;
+    // Bản đã tải không cần kiểm quyền; nội dung miễn phí không tính vào số máy xem cùng lúc (FR-074-03).
+    if (now.offline || accessOf(now.id, now.episode) !== (scene === 'taken' ? 'PLAN' : 'FREE')) return;
+    clearInterval(timer);
+    // Đã có gói phù hợp thì hình không bị ngắt (FR-072-12).
+    if (scene === 'taken' || entitlementOf(now.id, 'PLAN', null).state !== 'PLAYABLE') usePlayback.setState({ problem: scene, playing: false });
+  }, 500);
 }
 
 /** Âm thanh, phụ đề, chất lượng, cảnh báo và tập kế tiếp của nguồn đang phát (API-044-01). */

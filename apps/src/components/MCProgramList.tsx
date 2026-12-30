@@ -115,6 +115,7 @@ export function MCProgramList({ channelId, onSelect, current, onMedia, end, onLi
   const place = `${channelId}_${day}`;
   useEffect(() => {
     view.current.row = null;
+    view.current.placed = '';
     setAway(false);
     list.current?.scrollTo({ y: 0, animated: false });
   }, [place]);
@@ -135,6 +136,8 @@ export function MCProgramList({ channelId, onSelect, current, onMedia, end, onLi
           <MCChipRow accessibilityLabel="Ngày phát sóng" items={days.map((key) => ({ key: String(key), label: NAMES[key] ?? shortDay(dayAt(key, '12:00')) }))} value={String(day)} onChange={(key) => setAt({ channelId, day: Number(key) })} onMedia={onMedia} end={end} />
         </View>
       )}
+      {/* Lịch mở ra đã cuộn tới chương trình đang phát, nên câu báo mất mạng đứng ngoài phần cuộn. */}
+      {load.data?.savedAt && <View style={{ paddingHorizontal: onMedia ? space[2] : gutter - space[2] }}><Note icon="offline" tone={quiet} text={`Không có kết nối mạng. Đây là lịch lưu lúc ${time(load.data.savedAt)}.`} /></View>}
       <ScrollView
         ref={list}
         style={styles.fill}
@@ -163,12 +166,7 @@ export function MCProgramList({ channelId, onSelect, current, onMedia, end, onLi
         >
           {(schedule) => (
             <>
-              <View style={styles.note}>
-                <ELIcon name={schedule.savedAt ? 'offline' : 'history'} size={16} tone={quiet} />
-                <ELText variant="footnote" tone={quiet} style={styles.fill}>
-                  {schedule.savedAt ? `Không có kết nối mạng. Đây là lịch lưu lúc ${time(schedule.savedAt)}.` : channel.catchupDays ? `Kênh này xem lại được trong ${channel.catchupDays} ngày.` : 'Kênh này không có xem lại.'}
-                </ELText>
-              </View>
+              {!schedule.savedAt && <Note icon="history" tone={quiet} text={channel.catchupDays ? `Kênh này xem lại được trong ${channel.catchupDays} ngày.` : 'Kênh này không có xem lại.'} />}
               {schedule.programs.map((program) => (
                 <View
                   key={program.programId}
@@ -198,7 +196,7 @@ export function MCProgramList({ channelId, onSelect, current, onMedia, end, onLi
           )}
         </MCLoad>
       </ScrollView>
-      {onLive && load.data && (isAway || isOther || day !== 0) && (
+      {onLive && programs.length > 0 && (isAway || isOther || day !== 0) && (
         <View {...FLOAT} pointerEvents="box-none" style={[styles.float, { bottom: onMedia ? space[3] : chrome.bottom }]}>
           <ELGlassButton label="Về trực tiếp" icon="broadcast" dense onMedia={onMedia} onPress={toLive} style={styles.middle} />
         </View>
@@ -263,6 +261,13 @@ function Row({ program, state, now, isWatching, isPlaying, isReminded, onMedia, 
     </Pressable>
   );
 }
+
+const Note = ({ icon, tone, text }: { icon: 'history' | 'offline'; tone: ObjectToken; text: string }) => (
+  <View style={styles.note}>
+    <ELIcon name={icon} size={16} tone={tone} />
+    <ELText variant="footnote" tone={tone} style={styles.fill}>{text}</ELText>
+  </View>
+);
 
 function Skeleton() {
   return (

@@ -38,7 +38,11 @@ export function SFTitle({ id, episode }: { id: string; episode?: number }) {
     if (shown.current !== profile) void reload();
     shown.current = profile;
   }, [profile, reload]);
-  const title = load.data;
+  // Đang xem mà tải lại không được (mất mạng, máy chủ lỗi) thì giữ thông tin lần trước (ER-038-02).
+  const kept = useRef<Title | null>(null);
+  if (load.data) kept.current = load.data;
+  const failed = load.status === 'offline' || load.status === 'error';
+  const title = load.data ?? (failed && kept.current?.id === id ? kept.current : null);
   if (!title) {
     if (load.status === 'loading' || load.status === 'slow') return <Waiting slow={load.status === 'slow'} />;
     return (
@@ -100,17 +104,21 @@ function Screen({ title, reload }: { title: Title; reload: () => Promise<void> }
   }, [covered]);
 
   // Rời trang thì dừng, quay lại thì phát tiếp đúng giây (FR-040-07). Toàn màn hình của chính phim này thì hình chạy tiếp.
+  // Cửa sổ nhỏ và kênh của trang khác thì để nguyên (FR-102-07).
   const fullscreen = useRef(false);
+  const own = useRef(source.id);
+  own.current = source.id;
   const away = useRef<{ source: PlaySource; at: number } | null>(null);
   useFocusEffect(
     useCallback(() => {
-      if (away.current) usePlayback.getState().start(away.current.source, away.current.at);
+      if (away.current && !usePlayback.getState().pip) usePlayback.getState().start(away.current.source, away.current.at);
       away.current = null;
       fullscreen.current = false;
       return () => {
         if (fullscreen.current) return;
-        const { now: was, position, playing, stop } = usePlayback.getState();
-        if (was && playing) away.current = { source: was, at: position };
+        const { now: was, position, playing, pip, stop } = usePlayback.getState();
+        if (was?.id !== own.current || pip) return;
+        if (playing) away.current = { source: was, at: position };
         stop();
       };
     }, []),

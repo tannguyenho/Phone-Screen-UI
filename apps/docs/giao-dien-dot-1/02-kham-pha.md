@@ -60,7 +60,7 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 |---|---|---|---|---|
 | 020-1 | Thanh danh mục phụ | Ở đầu trang, khi đã cuộn, mục đang chọn ở giữa và ở cuối, hồ sơ trẻ em | Đạt | Đạt |
 | 020-2 | Nội dung của mục | Đang tải, có nội dung, trống, lỗi | Đạt | Đạt |
-| 020-3 | Bảng danh mục | Đủ bốn nhóm, danh sách dài phải cuộn; iPad hiện thành khung cạnh nút | Chưa: iPad hiện thành khung giữa đáy, không cạnh nút (component chung); iPhone đủ bốn nhóm và cuộn được | Lỗi: iPad hiện bảng ở giữa đáy, không cạnh nút (`ELGlassSheet` dùng chung); iPhone đạt |
+| 020-3 | Bảng danh mục | Đủ bốn nhóm, danh sách dài phải cuộn; iPad hiện thành khung cạnh nút | Chưa: iPad hiện thành khung giữa đáy, không cạnh nút (component chung); iPhone đủ bốn nhóm và cuộn được | Lỗi: iPad hiện bảng ở giữa màn, không cạnh nút (`ELGlassSheet` dùng chung); iPhone đạt |
 
 ### F-021 Xem tiếp
 
@@ -75,7 +75,7 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
 | 022-1 | Trang chủ | Đang tải, khách, hồ sơ mới, hồ sơ đang xem dở, hồ sơ trẻ em, mất mạng có dữ liệu, mất mạng chưa có dữ liệu, lỗi cả trang, trống | Chưa: chưa thấy hồ sơ mới và mất mạng có dữ liệu cũ; các trạng thái khác đã thấy | Chưa: chưa mở được hồ sơ mới và mất mạng có dữ liệu cũ; các trạng thái khác đạt |
-| 022-2 | Thẻ nội dung | Miễn phí, cần gói, có hai nhãn, đang xem dở, tên dài hai dòng, poster không tải được, đang tải; tên dài ở cỡ chữ lớn nhất của phần Trợ năng | Chưa: chưa thử poster không tải được; tên dài ở cỡ chữ 2 bị cắt ở hai dòng; nhãn gói bỏ theo ý chủ dự án | Lỗi: ở cỡ chữ 2 tên dài bị cắt ở hai dòng (`MCContentCard` dùng chung); poster hỏng còn khung xám và tên, đạt |
+| 022-2 | Thẻ nội dung | Miễn phí, cần gói, có hai nhãn, đang xem dở, tên dài hai dòng, poster không tải được, đang tải; tên dài ở cỡ chữ lớn nhất của phần Trợ năng | Chưa: chưa thử poster không tải được; tên dài ở cỡ chữ 2 bị cắt ở hai dòng; nhãn gói bỏ theo ý chủ dự án | Đạt: ở cỡ chữ lớn tên hiện đủ, đã xem lại sau khi sửa |
 | 022-3 | Dải | Đang tải, ít thẻ, đủ 20 thẻ, không tải được | Chưa: chưa thấy riêng một dải không tải được và dải đủ 20 thẻ | Chưa: bản thử không có một dải lỗi riêng, không có dải đủ 20 thẻ |
 | 022-4 | Lưới Xem tất cả | Đang tải, có nội dung, đang tải thêm, tải thêm bị lỗi | Chưa: dải mẫu dài nhất có 29 phim nên chưa có trang sau; tải thêm và lỗi tải thêm mới thấy ở `/filter`, cùng thành phần | Chưa: dải dài nhất 29 phim, mỗi trang 30, nên không có trang sau ở `/rail`; tải thêm và lỗi tải thêm đạt ở `/filter` |
 | 022-iPad | Bản iPad | Trên iPad, dải hiện nhiều thẻ hơn và lưới có nhiều cột hơn theo bề rộng cửa sổ, cỡ thẻ không phóng to theo màn hình. | Đạt | Đạt |
@@ -104,7 +104,7 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
 | 027-1 | Tab Phim truyện | Đang tải, có các dải, bộ lọc đang bật | Đạt | Đạt |
-| 027-2 | Bảng Bộ lọc | Đang tải, chưa chọn, đã chọn nhiều, không có phim nào, không tải được; iPad hiện thành khung cạnh nút | Chưa: iPad hiện thành khung giữa đáy, không cạnh nút (component chung); các trạng thái khác đã thấy | Lỗi: iPad hiện bảng ở giữa đáy, không cạnh nút (`ELGlassSheet` dùng chung); các trạng thái khác đạt |
+| 027-2 | Bảng Bộ lọc | Đang tải, chưa chọn, đã chọn nhiều, không có phim nào, không tải được; iPad hiện thành khung cạnh nút | Chưa: iPad hiện thành khung giữa đáy, không cạnh nút (component chung); các trạng thái khác đã thấy | Lỗi: iPad hiện bảng ở giữa màn, không cạnh nút (`ELGlassSheet` dùng chung); các trạng thái khác đạt |
 | 027-3 | Kết quả | Đang tải, có phim, một lựa chọn, nhiều lựa chọn phải vuốt ngang, đang tải thêm, tải thêm bị lỗi, trống, lỗi, mất mạng | Đạt | Đạt |
 
 ### F-028 Trang chuyên mục

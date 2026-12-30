@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { adBreak, adsBefore } from '@/api/ads';
 import type { AgeRating } from '@/types/content';
 import type { Ad } from '@/types/player';
+import type { TvSource } from '@/types/tv';
 import { time } from '@/lib/format';
 import { demo } from './demo';
 
@@ -25,8 +26,9 @@ export type PlaySource = {
   offline?: boolean;
 };
 
-/** Chuyện xen vào khi phát (F-044). `weak` là chờ hình quá 15 giây; `seek` là không tải được đoạn vừa tua tới (ER-034-02). */
-export type PlayProblem = 'buffering' | 'weak' | 'offline' | 'failed' | 'service' | 'seek' | null;
+/** Chuyện xen vào khi phát (F-044). `weak` là chờ hình quá 15 giây; `seek` là không tải được đoạn vừa tua tới (ER-034-02).
+ * `paid`: nội dung vừa chuyển từ miễn phí sang cần gói (ER-011-01, FR-072-12). `taken`: máy khác vừa bắt đầu xem (TB-074-03). */
+export type PlayProblem = 'buffering' | 'weak' | 'offline' | 'failed' | 'service' | 'seek' | 'paid' | 'taken' | null;
 
 type Playback = {
   now: PlaySource | null;
@@ -116,7 +118,7 @@ export const usePlayback = create<Playback>((set, get) => ({
       fill: sameTitle || (now?.kind === 'live' && source.kind === 'live') ? fill : false,
       problem: source.offline ? null : (PROBLEM[demo.net] ?? null),
       startedAt: Date.now(),
-      resumedFrom: at && source.kind === 'film' ? at : null,
+      resumedFrom: at && at >= 30 && source.kind !== 'live' ? at : null,
       note: null,
       stayed: false,
       pip: false,
@@ -179,6 +181,16 @@ export const noNetwork = () => demo.net === 'offline' || globalThis.navigator?.o
 
 /** Đang trực tiếp mà xem chậm hơn bao nhiêu giây; 0 là đúng lúc trực tiếp. */
 export const behindOf = (s: Pick<Playback, 'now' | 'position'>) => (s.now?.kind === 'live' ? Math.max(0, s.now.durationSec - s.position) : 0);
+
+/** Chỗ đang xem dở của từng chương trình xem lại (FR-033-04), theo mốc ghi ở FR-044-05 và FR-044-07. */
+const programLeft = new Map<string, number>();
+export const programResumeAt = (programId: string) => programLeft.get(programId);
+usePlayback.subscribe(({ now, position }, before) => {
+  const program = (now as TvSource | null)?.program;
+  if (!program || position === before.position || position < 30) return;
+  if (position > now!.durationSec * 0.95) programLeft.delete(program.programId);
+  else programLeft.set(program.programId, position);
+});
 
 // Đồng hồ thay cho luồng phát thật. Trực tiếp: đang xem thì khoảng chậm giữ nguyên, đang dừng thì chậm thêm.
 setInterval(() => {

@@ -36,7 +36,7 @@ export function SFOnAir({ channel, source, isOn, signal, onLive }: Props) {
           <ELText variant="headline" heading>{channel.name}</ELText>
           <View accessibilityLiveRegion="polite" style={styles.status}>
             {isLive && <View style={styles.dot} />}
-            <ELText variant="footnote" tone={signal ? 'object-secondary' : isLive ? 'object-primary' : 'object-brand-primary'}>{statusOf(source, behind, signal)}</ELText>
+            <ELText variant="footnote" style={styles.shrink} tone={signal ? 'object-secondary' : isLive ? 'object-primary' : 'object-brand-primary'}>{statusOf(source, behind, signal)}</ELText>
           </View>
         </View>
         {program && <ELText variant="subheadline" tone="object-secondary">{program.title}</ELText>}
@@ -51,7 +51,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingTop: space[3], paddingBottom: space[2] },
   words: { flex: 1 },
   first: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space[2] },
-  status: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  shrink: { flexShrink: 1 },
+  status: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
   live: { alignSelf: 'center' },
   dot: { width: 7, height: 7, borderRadius: radius.pill, backgroundColor: colors['bg-error'] },
 });

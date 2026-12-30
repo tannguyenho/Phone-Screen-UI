@@ -10,7 +10,7 @@ export default function HighlightsRoute() {
   const { id, list, program, competition } = useLocalSearchParams<{ id?: string; list?: ClipList; program?: string; competition?: string }>();
   const competitionId = competition ?? null;
   return (
-    <SFKidsBlock>
+    <SFKidsBlock content={!list && !!(program ?? id)}>
       {program ? <SFProgram key={program} id={program} /> : list ? <SFClipList list={list} competitionId={competitionId} /> : <SFClipPage key={id} id={id ?? null} competitionId={competitionId} />}
     </SFKidsBlock>
   );

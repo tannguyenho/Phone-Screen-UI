@@ -42,7 +42,7 @@ Mỗi màn phải đạt trước khi báo xong:
 
 Đọc `apps/ARCHITECTURE.md` và `apps/CLAUDE.md`. Tóm tắt:
 
-- `src/app/…` là route: đọc tham số rồi gọi một component `SF*`, dưới 60 dòng. Thay dòng `export { default } from '@/components/TPSoon'` bằng route thật.
+- `src/app/…` là route: đọc tham số rồi gọi một component `SF*`, dưới 60 dòng.
 - `src/features/<nhóm>/SF*.tsx`: màn và phần của màn. Component chỉ một nhóm dùng thì để ở đây.
 - `src/api/<miền>.ts`: dữ liệu mẫu và hàm lấy dữ liệu, dạng theo `docs/api/<nhóm>.md`, luôn trả qua `respond(data, empty?)`. TypeScript thuần.
 - `src/types/<miền>.ts`: kiểu dữ liệu riêng của nhóm.
@@ -149,7 +149,7 @@ Nhiều nhóm làm cùng lúc trên một máy: mỗi lệnh `check-ui` chỉ n�
 
 ## Xong khi
 
-1. `typecheck` không có lỗi ở file của nhóm; `check-code` của nhóm báo ĐẠT, không còn `TPSoon`.
+1. `typecheck` không có lỗi ở file của nhóm; `check-code` của nhóm báo ĐẠT.
 2. `check-ui` báo ĐẠT ở mọi màn của nhóm: `iphone`, `se`, `ipad`, `ipad-land`, và `--text 1.5` ở `iphone`.
 3. Đã nhìn ảnh từng màn và mọi dòng trong checklist của nhóm, đánh dấu ở cột "Tự kiểm" của file task.
 4. Các luồng trong mục "Nối màn" của file task chạy được bằng `--do`.

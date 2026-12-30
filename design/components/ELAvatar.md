@@ -13,4 +13,4 @@ ID: `ELAvatar`. Chỉ có trong code. Ảnh đại diện của hồ sơ. Tên h
 ## RULES
 
 - Luôn có tên hồ sơ ở chữ bên cạnh hoặc nhãn VoiceOver.
-- Từ cỡ 64 thì hồ sơ trẻ em có chữ "Trẻ em".
+- Hồ sơ trẻ em luôn có nhãn "Trẻ em" ở mép dưới ảnh.

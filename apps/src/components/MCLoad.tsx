@@ -30,14 +30,15 @@ export function MCLoad<T>({ load, skeleton, errorText = 'Chưa tải được tr
   const guest = useViewer() === 'guest';
   const kept = useDownloads((s) => s.items.some(isPlayable)) && !guest && !inline;
   const retry = { label: 'Thử lại', onPress: () => void load.reload() };
+  const downloads = guest || inline ? undefined : { label: 'Mở Tải xuống', onPress: () => open.push('/downloads') };
   if (load.data !== null) {
     const none = empty?.(load.data);
     return none ? <MCState {...none} inline={inline} onMedia={onMedia} /> : children(load.data);
   }
   if (load.status === 'offline') {
-    return <MCState icon="offline" text={offlineText ?? (kept ? 'Không có kết nối mạng. Bạn vẫn xem được nội dung đã tải.' : 'Không có kết nối mạng. Kiểm tra Wi-Fi hoặc dữ liệu di động.')} action={retry} secondary={guest || inline ? undefined : { label: 'Mở Tải xuống', onPress: () => open.push('/downloads') }} inline={inline} onMedia={onMedia} />;
+    return <MCState icon="offline" text={offlineText ?? (kept ? 'Không có kết nối mạng. Bạn vẫn xem được nội dung đã tải.' : 'Không có kết nối mạng. Kiểm tra Wi-Fi hoặc dữ liệu di động.')} action={retry} secondary={downloads} inline={inline} onMedia={onMedia} />;
   }
-  if (load.status === 'error') return <MCState icon="warning" text={errorText} action={retry} inline={inline} onMedia={onMedia} />;
+  if (load.status === 'error') return <MCState icon="warning" text={errorText} action={retry} secondary={downloads} inline={inline} onMedia={onMedia} />;
   if (load.status === 'missing') return <MCState icon="info" text={missingText} action={{ label: 'Quay lại', onPress: open.back }} inline={inline} onMedia={onMedia} />;
   return (
     <View accessible accessibilityLabel="Đang tải" accessibilityState={{ busy: true }}>

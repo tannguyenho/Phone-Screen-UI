@@ -15,11 +15,14 @@ export function requireLogin(invite: string, openLogin: () => void, then: (justS
     title: invite,
     confirmLabel: 'Đăng nhập',
     cancelLabel: 'Để sau',
-    onConfirm: () => {
-      pending = () => then(true);
-      openLogin();
-    },
+    onConfirm: () => loginThen(openLogin, () => then(true)),
   });
+}
+
+/** Mở màn đăng nhập luôn, khi lời mời đã hiện sẵn trên hình; đăng nhập xong thì làm tiếp `then`. */
+export function loginThen(openLogin: () => void, then: () => void) {
+  pending = then;
+  openLogin();
 }
 
 /** Màn đăng nhập gọi khi đã xong và đã đóng. */

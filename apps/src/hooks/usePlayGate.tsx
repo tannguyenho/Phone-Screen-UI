@@ -19,7 +19,7 @@ type Options = {
  */
 export function usePlayGate() {
   const open = useOpen();
-  const [wait, setWait] = useState<{ source: PlaySource; access: Access } | null>(null);
+  const [wait, setWait] = useState<{ source: PlaySource; access: Access; at?: number } | null>(null);
   const play = (source: PlaySource, access: Access, { at, trial }: Options = {}) => {
     const age = source.ageRating ?? null;
     const what = source.id.startsWith('chn_') ? 'kênh' : source.id.startsWith('evt_') ? 'trận' : source.id.startsWith('ttl_') ? 'phim' : 'nội dung';
@@ -31,13 +31,13 @@ export function usePlayGate() {
       return open.withLogin(invite, () => play(source, access, { at, trial: true }));
     }
     const trialSec = right.state === 'TRIAL_AVAILABLE' && trial ? (right.trialRemainingSec ?? undefined) : undefined;
-    if (right.state !== 'PLAYABLE' && !trialSec) return setWait({ source, access });
+    if (right.state !== 'PLAYABLE' && !trialSec) return setWait({ source, access, at });
     passAge(age, () => {
       setWait(null);
       usePlayback.getState().start({ ...source, trialSec }, at);
     });
   };
   const close = () => setWait(null);
-  const cover = wait ? <MCAccessPanel id={wait.source.id} access={wait.access} ageRating={wait.source.ageRating} onTrial={() => play(wait.source, wait.access, { trial: true })} onClose={close} /> : undefined;
+  const cover = wait ? <MCAccessPanel id={wait.source.id} access={wait.access} ageRating={wait.source.ageRating} onTrial={() => play(wait.source, wait.access, { at: wait.at, trial: true })} onClose={close} /> : undefined;
   return { play, close, cover };
 }

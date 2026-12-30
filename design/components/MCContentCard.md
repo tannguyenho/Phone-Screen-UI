@@ -18,5 +18,5 @@ ID: `MCContentCard`. Chỉ có trong code. Thẻ nội dung của mọi dải, l
 ## RULES
 
 - Trên ảnh không có tag độ tuổi hay quyền xem.
-- Tên tối đa hai dòng, dưới tên tối đa một dòng phụ.
+- Tên tối đa hai dòng, trừ khi cỡ chữ từ 1,4 lần thì hiện đủ; dưới tên tối đa một dòng phụ.
 - Cả thẻ là một mục VoiceOver; nút phụ nằm ngoài vùng chạm của thẻ.

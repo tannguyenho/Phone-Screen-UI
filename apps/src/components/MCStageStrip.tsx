@@ -15,7 +15,7 @@ export function MCStageStrip({ text, actions = [], flat }: { text: string; actio
       {actions.length > 0 && (
         <View style={styles.actions}>
           {actions.map((action) => (
-            <Pressable key={action.label} onPress={action.onPress} disabled={action.disabled} accessibilityRole="button" style={styles.action}>
+            <Pressable key={action.label} onPress={action.onPress} disabled={action.disabled} accessibilityRole="button" hitSlop={{ left: space[2], right: space[2] }} style={styles.action}>
               <ELText variant="footnote" weight="600" tone={action.disabled ? 'object-disabled' : 'object-brand-primary'}>{action.label}</ELText>
             </Pressable>
           ))}
@@ -23,7 +23,7 @@ export function MCStageStrip({ text, actions = [], flat }: { text: string; actio
       )}
     </>
   );
-  if (flat) return <View style={[styles.flat, { paddingLeft: gutter, paddingRight: gutter - space[3] }]}>{body}</View>;
+  if (flat) return <View style={[styles.flat, { paddingLeft: gutter, paddingRight: gutter }]}>{body}</View>;
   return (
     <ELGlassSurface kind="panel" rounded="sheet" onMedia accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.box, actions.length > 0 && styles.tight]}>
       {body}
@@ -32,10 +32,11 @@ export function MCStageStrip({ text, actions = [], flat }: { text: string; actio
 }
 
 const styles = StyleSheet.create({
-  box: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%', columnGap: space[1], paddingHorizontal: space[4], paddingVertical: space[2] },
+  box: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%', columnGap: space[4], paddingHorizontal: space[4], paddingVertical: space[2] },
   flat: { minHeight: HIT, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors['bg-layer-2'] },
-  tight: { paddingVertical: 0, paddingRight: space[1] },
+  tight: { paddingVertical: 0 },
   text: { flexShrink: 1 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap' },
-  action: { minWidth: HIT, minHeight: HIT, paddingHorizontal: space[3], alignItems: 'center', justifyContent: 'center' },
+  // Nút không có lề trái: khi xuống dòng thì chữ của nút thẳng với câu báo.
+  actions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space[4] },
+  action: { minWidth: HIT, minHeight: HIT, justifyContent: 'center' },
 });

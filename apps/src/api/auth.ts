@@ -18,6 +18,7 @@
 //   /login/carrier     off, other, unknown, new
 //   /login/qr          denied, camera, expired, invalid, offline-once; mã tự hiện: short (sống 4 giây)
 //   /login/devices     two (phải gỡ hai máy), failed, late; ?for=stream: noplan, failed; tên gói và số máy theo tài khoản (?as=vip, max, free)
+import { usePlayback } from '@/stores/playback';
 import { useSession } from '@/stores/session';
 import { signinDemo } from '@/stores/signin';
 import type { ActiveStreams, AuthErrorCode, ConsentTerms, Identity, LoginDevices, MobileNumber, Otp, OtpPurpose, PasswordRule, Provider } from '@/types/auth';
@@ -260,4 +261,7 @@ let stops = 0;
 export async function stopStream() {
   await respond(null);
   if (signinDemo.state === 'failed' && stops++ === 0) throw new Error('Chưa dừng được');
+  // Máy này vừa bị dừng thì phát tiếp luôn (FR-074-06).
+  const { problem, retry } = usePlayback.getState();
+  if (problem === 'taken') retry();
 }

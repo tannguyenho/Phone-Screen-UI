@@ -75,7 +75,6 @@ function Screen({ event, highlights, others, reload }: Match & { reload: () => P
   const focused = useIsFocused();
   const gate = usePlayGate();
   const play = usePlayback();
-  const stage = useStage();
   const reminder = useReminder(event);
   const now = useNow();
   const card = useRailCard();
@@ -93,6 +92,7 @@ function Screen({ event, highlights, others, reload }: Match & { reload: () => P
   const main = sourceOf(event.id)!;
   const teaser: PlaySource = { id: `trl_${event.id}`, kind: 'film', title: `Trailer ${event.title}`, image: event.posterUrl, durationSec: event.trailerSec ?? 0, ageRating: event.ageRating };
   const source = trailer ? teaser : main;
+  const stage = useStage(source.id);
   const mine = play.now?.id === event.id;
   // Hết phút xem thử thì hình đứng lại, không phải đang tua lại.
   const behind = mine && play.now?.trialSec !== 0 ? behindOf(play) : 0;

@@ -42,7 +42,20 @@ export function MCEpisodeList({ titleId, current, onSelect, onMedia }: MCEpisode
   const [from, setFrom] = useState(startOf(current));
   const [newest, setNewest] = useState(newestFirst.has(titleId));
   const [asked, setAsked] = useState<number | null>(null);
-  const load = useLoad(() => getEpisodes(titleId, from), [titleId, from]);
+  // Khoảng đã mở thì vẫn xem được khi mất mạng (ER-039-02). Trong trình phát thì mất mạng chỉ hiện tập đã tải.
+  const opened = useRef(new Map<string, EpisodePage>());
+  const load = useLoad(async () => {
+    const key = `${titleId}#${from}`;
+    try {
+      const page = await getEpisodes(titleId, from);
+      opened.current.set(key, page);
+      return page;
+    } catch (error) {
+      const page = opened.current.get(key);
+      if (page && !onMedia) return page;
+      throw error;
+    }
+  }, [titleId, from]);
   // Biết số tập từ lần tải đầu, để hàng khoảng tập không biến mất trong lúc tải khoảng khác.
   const [last, setLast] = useState(0);
   if (load.data && load.data.last !== last) setLast(load.data.last);

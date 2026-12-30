@@ -41,9 +41,9 @@ export function SFClipPage({ id, competitionId }: { id: string | null; competiti
 function Screen({ first, competitionId }: { first: Clip; competitionId: string | null }) {
   const open = useOpen();
   const player = useClipPlayer(first);
-  const stage = useStage();
   const { gutter } = useLayout();
   const clip = player.clip!;
+  const stage = useStage(clip.id);
   const isNews = clip.kind === 'NEWS';
   const queue = useLoad(() => getNextClips(clip, competitionId), [clip.event?.id, isNews]);
   useEffect(() => {

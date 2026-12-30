@@ -7,3 +7,4 @@ ID: `MCAppHeader`. Chỉ có trong code. Đầu trang chung của Trang chủ, T
 | Prop | Giá trị | Mặc định | Tác dụng |
 |---|---|---|---|
 | `onMedia` | `boolean` | — |  |
+| `calm` | `boolean` | — |  |

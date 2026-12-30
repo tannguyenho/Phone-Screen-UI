@@ -12,6 +12,7 @@ ID: `TPStage`. Chỉ có trong code. Trang có hình ở trên cùng: truyền h
 | `children` | `ReactNode` | Bắt buộc | Nội dung cuộn. |
 | `side` | `ReactNode` | — | iPad cầm ngang: cột phải, cuộn riêng (FR-038-13). Màn khác: nối tiếp sau `children`. |
 | `onReload` | `() => Promise<unknown>` | — |  |
+| `ref` | `Ref<ScrollHandle>` | — | Khung cuộn của `children`. |
 
 ## RULES
 

@@ -30,6 +30,9 @@ export type MCScrollFrameProps = {
 // Đánh dấu lớp nổi cho scripts/check-ui.mjs: nội dung cuộn qua dưới nó không tính là đè nhau.
 const FLOAT = { dataSet: { float: '' } } as object;
 
+// Phần đáy ảnh có tên và nút của banner: chạm tới thanh nổi thì thanh có nền, để chữ không lẫn vào nhau.
+const CAPTION = 190;
+
 /** Khung cuộn chung của mọi trang: thanh nổi, vùng an toàn, tải lại, cuộn lên đầu. */
 export function MCScrollFrame({ bar, mediaHeight = 0, onReload, footer, onEndReached, ambient, ref, children }: MCScrollFrameProps) {
   const chrome = useChrome();
@@ -68,7 +71,7 @@ export function MCScrollFrame({ bar, mediaHeight = 0, onReload, footer, onEndRea
         scrollEventThrottle={32}
         onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
           y.current = contentOffset.y;
-          setPast(contentOffset.y > mediaHeight - barHeight - 40);
+          setPast(contentOffset.y > mediaHeight - barHeight - CAPTION);
           setScrolled(contentOffset.y > 4);
           if (contentOffset.y + layoutMeasurement.height > contentSize.height - 400) onEndReached?.();
         }}

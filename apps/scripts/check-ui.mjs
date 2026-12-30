@@ -29,6 +29,12 @@ const SIZES = {
   ipad: [820, 1180, 1, true, 24, 20],
   'ipad-land': [1180, 820, 1, true, 24, 20],
 };
+// Chữ có trên màn hay không. Tab khác vẫn nằm trong trang, ở lớp z-index -1 phía sau, nên trừ chữ của các tab đó ra.
+const SEEN = `(want) => {
+  const count = (el) => el.innerText.replace(/\\s+/g, ' ').split(want).length - 1;
+  const back = [...document.querySelectorAll('div')].filter((el) => getComputedStyle(el).zIndex === '-1' && el.offsetWidth > innerWidth * 0.9 && el.offsetHeight > innerHeight * 0.9);
+  return count(document.body) > back.filter((el) => !back.some((p) => p !== el && p.contains(el))).reduce((sum, el) => sum + count(el), 0);
+}`;
 const argv = process.argv.slice(2);
 const routes = [];
 const opt = { text: '1', size: 'iphone', out: '.checks', base: process.env.MYTV_WEB || 'http://localhost:8090' };
@@ -251,8 +257,8 @@ async function main() {
         else if (cmd === 'back') { await p.eval('history.back()'); await sleep(700); }
         else if (cmd === 'shot') { files.push(await shot(arg)); await audit(arg); }
         else if (cmd === 'eval') console.log('     eval: ' + JSON.stringify(await p.eval(arg.startsWith('@') ? fs.readFileSync(arg.slice(1), 'utf8') : arg)));
-        else if (cmd === 'expect') { if (!(await p.eval(`(async () => { for (let i = 0; i < 12; i++) { if (document.body.innerText.replace(/\\s+/g,' ').includes(${JSON.stringify(arg)})) return true; await new Promise((r) => setTimeout(r, 250)); } return false; })()`))) notes.push(`THIEU_CHU "${arg}"`); }
-        else if (cmd === 'absent') { if (await p.eval(`document.body.innerText.replace(/\\s+/g,' ').includes(${JSON.stringify(arg)})`)) notes.push(`THUA_CHU "${arg}"`); }
+        else if (cmd === 'expect') { if (!(await p.eval(`(async () => { for (let i = 0; i < 12; i++) { if ((${SEEN})(${JSON.stringify(arg)})) return true; await new Promise((r) => setTimeout(r, 250)); } return false; })()`))) notes.push(`THIEU_CHU "${arg}"`); }
+        else if (cmd === 'absent') { if (await p.eval(`(${SEEN})(${JSON.stringify(arg)})`)) notes.push(`THUA_CHU "${arg}"`); }
         else notes.push(`BUOC_LA ${raw}`);
       } catch (e) { notes.push(`BUOC_HONG ${raw}: ${e.message}`); }
     }

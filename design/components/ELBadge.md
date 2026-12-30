@@ -1,6 +1,6 @@
 # `_EL_Badge`
 
-ID: `ELBadge`. Chỉ có trong code.
+ID: `ELBadge`. Chỉ có trong code. Nhãn trạng thái nhỏ, nền đặc, không bấm được.
 
 ## PROPS
 

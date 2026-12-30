@@ -83,11 +83,11 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 016-1 | Trang chủ | Hồ sơ trẻ em, đang tải, trống, không tải được | Đạt | Lỗi: màn trống sai câu TB-016-02 (`features/home`); ba trạng thái kia đúng |
-| 016-2 | Truyền hình, Phim truyện, Tìm kiếm | Hồ sơ trẻ em có nội dung, không có kết quả | Chưa: chưa xem trạng thái không có kết quả ở ba màn | Lỗi: màn trống của Phim truyện sai câu TB-016-02 (`features/home`); Truyền hình, Tìm kiếm đúng |
+| 016-1 | Trang chủ | Hồ sơ trẻ em, đang tải, trống, không tải được | Đạt | Đạt: màn trống đúng TB-016-02 sau khi sửa |
+| 016-2 | Truyền hình, Phim truyện, Tìm kiếm | Hồ sơ trẻ em có nội dung, không có kết quả | Chưa: chưa xem trạng thái không có kết quả ở ba màn | Đạt: màn trống của Phim truyện đúng TB-016-02 sau khi sửa |
 | 016-3 | Thanh đáy | Ba tab | Đạt | Đạt |
 | 016-4 | Trang Tài khoản | Hồ sơ trẻ em | Đạt | Đạt |
-| 016-5 | Màn chặn | Nội dung không dành cho trẻ em, nội dung cần gói, phần không có trong hồ sơ trẻ em | Chưa: chưa xem màn chặn nội dung cần gói; hai màn chặn kia đã xem | Lỗi: `/player/…` và `/channel-schedule/…` của nội dung người lớn không hiện màn chặn (nhóm 05, 03). Chưa xem ER-016-02 vì phải hết 15 phút xem thử |
+| 016-5 | Màn chặn | Nội dung không dành cho trẻ em, nội dung cần gói, phần không có trong hồ sơ trẻ em | Chưa: chưa xem màn chặn nội dung cần gói; hai màn chặn kia đã xem | Chưa: màn chặn đúng ở trình phát, lịch kênh sau khi sửa; chưa xem ER-016-02 vì phải hết 15 phút xem thử |
 | 016-6 | Hộp hỏi đặt mã khoá | Mặc định | Đạt | Đạt |
 | 016-iPad | Bản iPad | Ảnh đại diện ở góc trang chủ có nhãn Trẻ em. Trên iPad, thanh điều hướng cũng chỉ còn ba tab, các tab còn lại dàn đều, không để chỗ trống. | Đạt | Đạt: đã xem lại sau khi thêm nhãn Trẻ em ở đầu trang |
 

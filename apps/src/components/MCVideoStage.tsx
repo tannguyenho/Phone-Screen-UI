@@ -23,6 +23,7 @@ import { useFavoriteIds, useToggleFavorite } from './MCChannelList';
 import { MCSignalCover, useChannelSignal } from './MCChannelSignal';
 import { MCSubtitleButton, MCSubtitleLine } from './MCChannelSubtitles';
 import { MCNextCard, MCPlayEnd, useEpisodes } from './MCNextEpisode';
+import { MCFreeOver, MCTakenOver } from './MCPlayStopped';
 import { usePlayChoices } from './MCPlayOptions';
 import { MCStageStrip } from './MCStageStrip';
 import { MCStageTouch, NO_ZOOM } from './MCStageTouch';
@@ -45,6 +46,8 @@ export type MCVideoStageProps = {
   bottom?: ReactNode;
   /** Nhãn luôn thấy trên hình: Trực tiếp, Tua lại. Tag độ tuổi tự hiện cùng các nút. */
   label?: ReactNode;
+  /** Nhãn chỉ hiện 5 giây đầu và cùng các nút, dùng cho Trực tiếp khi toàn màn hình (FR-031-09). */
+  labelFades?: boolean;
   /** Dải câu hỏi riêng của trang, nằm trên thanh thời gian. */
   strip?: ReactNode;
   /** Phủ kín hình và thay mọi nút: Màn quyền xem, câu báo riêng của trang. */
@@ -72,7 +75,7 @@ function useSince(from: number | undefined, ms: number) {
 }
 
 /** Khung hình của phim, kênh và sự kiện: ảnh hoặc video, lớp điều khiển, câu báo khi phát lỗi (F-044). */
-export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, heading, tools, bottom, label, strip, cover, full, locked, hold, onFullscreen }: MCVideoStageProps) {
+export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, heading, tools, bottom, label, labelFades, strip, cover, full, locked, hold, onFullscreen }: MCVideoStageProps) {
   const open = useOpen();
   const window = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -93,6 +96,8 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
   const [dragging, setDragging] = useState(false);
   const [asking, setAsking] = useState(false);
   const fresh = useSince(mine ? play.startedAt : undefined, 5000);
+  const [openedAt] = useState(Date.now);
+  const early = useSince(Math.max(openedAt, mine ? play.startedAt : 0), 5000);
   const noted = useSince(play.note?.at, play.note?.ms ?? 0);
   const behind = behindOf(play);
 
@@ -160,13 +165,18 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
     seek: { icon: 'warning', text: `Chưa tua được tới ${play.missed ? time(play.missed.at) : ''}.`, action: retry, secondary: { label: 'Về trực tiếp', onPress: play.toLive } },
   };
   const problem = mine && play.problem ? trouble[play.problem] : undefined;
+  const leave = () => (play.stop(), full && open.back());
   const covered =
     cover ??
     episodes.cover ??
     (mine && play.pip && !full ? (
       <MCState icon="pip" text="Đang phát trong cửa sổ nhỏ." action={{ label: 'Phát ở đây', onPress: () => usePlayback.setState({ pip: false }) }} inline onMedia />
     ) : mine && now.trialSec === 0 ? (
-      <MCTrialEnd source={now} onClose={() => (play.stop(), full && open.back())} />
+      <MCTrialEnd source={now} onClose={leave} />
+    ) : mine && play.problem === 'paid' ? (
+      <MCFreeOver source={now} onClose={leave} />
+    ) : mine && play.problem === 'taken' ? (
+      <MCTakenOver onClose={leave} />
     ) : problem ? (
       <MCState {...problem} inline onMedia />
     ) : signal.signal ? (
@@ -200,7 +210,7 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
   const tagged = film && !covered && !!now.ageRating && (controls || warned);
   const crowded = told || (tight && (near || warned));
   const cue = film && !covered && chosen.subtitle ? cueAt(chosen.subtitle.id, play.position) : null;
-  const resumed = film && fresh && !covered && play.resumedFrom;
+  const resumed = mine && fresh && !covered && play.resumedFrom;
   // Trên trang dải xem thử nằm ngay dưới hình và luôn hiện; toàn màn hình thì hiện đầu lượt, cùng các nút và ở phút cuối (FR-103-05).
   const trialText = mine && now.trialSec && !play.pip && (!full || (!covered && (fresh || controls || now.trialSec <= 60))) ? trial : null;
 
@@ -341,7 +351,7 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
             {channel && !hold && <View pointerEvents="none" style={[styles.label, styles.caption]}><MCSubtitleLine channel={channel} source={now} /></View>}
             {(label || channel) && !hold && (
               <View pointerEvents="box-none" style={styles.label}>
-                {label}
+                {(!labelFades || controls || early) && label}
                 {channel && (
                   <View pointerEvents="box-none" style={[styles.tools, styles.end, !controls && styles.gone]}>
                     <MCSubtitleButton channel={channel} />
@@ -439,5 +449,5 @@ const styles = StyleSheet.create({
   cueBox: { flexGrow: 1, flexShrink: 1, alignItems: 'center' },
   cue: { paddingHorizontal: space[3], paddingVertical: space[1], borderRadius: radius.poster, backgroundColor: colors['bg-media_scrim'] },
   strips: { flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
-  label: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[1] },
+  label: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space[2], paddingHorizontal: space[1] },
 });

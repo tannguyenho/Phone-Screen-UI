@@ -5,6 +5,7 @@ import { findChannel } from '@/api/channels';
 import { MCState } from '@/components/MCState';
 import { TPPage } from '@/components/TPPage';
 import { SFChannelPage } from '@/features/tv/SFChannelPage';
+import { SFKidsChannel } from '@/features/tv/SFKidsChannel';
 import { useOpen } from '@/hooks/useOpen';
 
 // Đường dẫn đã mở app. Chỉ lần mở đó không tự phát (FR-031-01), các lần mở kênh sau là từ trong app.
@@ -26,5 +27,5 @@ export default function ChannelRoute() {
       </TPPage>
     );
   }
-  return <SFChannelPage key={id} opened={{ channelId: id, programId: program, autoPlay }} />;
+  return <SFKidsChannel channelId={id}><SFChannelPage key={id} opened={{ channelId: id, programId: program, autoPlay }} /></SFKidsChannel>;
 }
