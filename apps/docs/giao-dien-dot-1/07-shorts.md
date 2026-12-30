@@ -53,23 +53,23 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 059-1 | Luồng Shorts trên iPhone | Đang tải, đang phát có tiếng, đang phát tắt tiếng, đang dừng, đang kéo thanh thời gian, mô tả mở rộng, đã thích, đã lưu, hướng dẫn lần đầu, có nút phim gốc, không có nút phim gốc | | |
-| 059-2 | Luồng Shorts khi có chuyện | Không tải được danh sách, một video hỏng, mạng yếu, mất mạng, video đã bị gỡ, video bị khoá theo độ tuổi, hết video, chuyên mục trống | | |
-| 059-3 | Luồng Shorts trên iPad | Dọc, ngang, chia đôi màn hình | | |
+| 059-1 | Luồng Shorts trên iPhone | Đang tải, đang phát có tiếng, đang phát tắt tiếng, đang dừng, đang kéo thanh thời gian, mô tả mở rộng, đã thích, đã lưu, hướng dẫn lần đầu, có nút phim gốc, không có nút phim gốc | Đạt | |
+| 059-2 | Luồng Shorts khi có chuyện | Không tải được danh sách, một video hỏng, mạng yếu, mất mạng, video đã bị gỡ, video bị khoá theo độ tuổi, hết video, chuyên mục trống | Đạt | |
+| 059-3 | Luồng Shorts trên iPad | Dọc, ngang, chia đôi màn hình | Chưa: chia đôi màn hình chưa chụp được, `check-ui` không có cỡ này (dọc và ngang đã xem) | |
 
 ### F-060 Phim ngắn nhiều tập
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 060-1 | Video phim ngắn trong luồng Shorts | Đang phát, xem tiếp tập đang dở, tập cần gói với khách, tập cần gói với người chưa có gói, đang xem thử, hết phút xem thử của cả bộ, hỏi còn xem không, hết phim, tập sau chưa phát hành | | |
-| 060-2 | Danh sách tập | Đang tải, dưới 31 tập, từ 31 tập, có tập cần gói, có tập chưa phát hành, không tải được | | |
-| 060-3 | Màn phim ngắn mở từ nơi khác | Đang tải, đang phát, hết tập khi tự phát tắt, tập không phát được, phim đã bị gỡ | | |
-| 060-iPad | Bản iPad | Trên iPad, Danh sách tập nằm ở bên phải hình, không che hình. | | |
+| 060-1 | Video phim ngắn trong luồng Shorts | Đang phát, xem tiếp tập đang dở, tập cần gói với khách, tập cần gói với người chưa có gói, đang xem thử, hết phút xem thử của cả bộ, hỏi còn xem không, hết phim, tập sau chưa phát hành | Đạt | |
+| 060-2 | Danh sách tập | Đang tải, dưới 31 tập, từ 31 tập, có tập cần gói, có tập chưa phát hành, không tải được | Đạt | |
+| 060-3 | Màn phim ngắn mở từ nơi khác | Đang tải, đang phát, hết tập khi tự phát tắt, tập không phát được, phim đã bị gỡ | Đạt | |
+| 060-iPad | Bản iPad | Trên iPad, Danh sách tập nằm ở bên phải hình, không che hình. | Đạt | |
 
 ### F-061 Từ Shorts sang phim gốc
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 061-1 | Nút phim gốc trên video | Tên ngắn, tên dài, tên dài ở cỡ chữ Trợ năng, tên trận, tên chương trình, không có nút | | |
-| 061-2 | Trang chi tiết mở từ Shorts | Có nút quay lại Shorts, đang tải, không tải được | | |
-| 061-iPad | Bản iPad | Trên iPad, nút phim gốc nằm cùng phía với tên và mô tả của video. | | |
+| 061-1 | Nút phim gốc trên video | Tên ngắn, tên dài, tên dài ở cỡ chữ Trợ năng, tên trận, tên chương trình, không có nút | Đạt | |
+| 061-2 | Trang chi tiết mở từ Shorts | Có nút quay lại Shorts, đang tải, không tải được | Đạt | |
+| 061-iPad | Bản iPad | Trên iPad, nút phim gốc nằm cùng phía với tên và mô tả của video. | Đạt | |

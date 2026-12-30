@@ -1,1 +1,3 @@
-export { default } from '@/components/TPSoon';
+import { SFShortSeriesList } from '@/features/shorts/SFShortSeriesList';
+
+export default SFShortSeriesList;
