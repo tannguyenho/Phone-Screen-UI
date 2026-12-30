@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { getAppConfig, type CatalogGroup, type HomeTab } from '@/api/home';
-import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELGlassSheet } from '@/components/ELGlassSheet';
+import { ELIcon } from '@/components/ELIcon';
 import { ELImage } from '@/components/ELImage';
 import { ELText } from '@/components/ELText';
-import { MCChipRow } from '@/components/MCChipRow';
+import { MCTextTabs } from '@/components/MCTextTabs';
+import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
 import { useSession } from '@/stores/session';
@@ -16,23 +17,22 @@ const GROUPS: Record<CatalogGroup['group'], string> = { CATEGORY: 'Danh mục', 
 const ONLY_HOME: HomeTab[] = [{ slug: 'home', name: 'Đề xuất', kind: 'HOME' }];
 
 /** Thanh danh mục phụ ngay dưới đầu trang, và bảng Tất cả danh mục (F-020). */
-export function SFCategoryStrip({ value, onChange, onMedia }: { value: string; onChange: (slug: string) => void; onMedia: boolean }) {
+export function SFCategoryStrip({ value, onChange }: { value: string; onChange: (slug: string) => void }) {
   const who = useSession((s) => s.profile?.id);
   const config = useLoad(getAppConfig, [who]);
   const [open, setOpen] = useState(false);
+  const { gutter } = useLayout();
   const tabs = config.data?.homeTabs ?? ONLY_HOME;
   const menu = config.data?.catalogMenu ?? [];
   if (tabs.length < 2) return null;
   return (
     <>
-      <MCChipRow
-        accessibilityLabel="Danh mục phụ"
-        items={tabs.map((tab) => ({ key: tab.slug, label: tab.name }))}
-        value={value}
-        onChange={onChange}
-        onMedia={onMedia}
-        end={<ELGlassButton icon="grid" accessibilityLabel="Tất cả danh mục" onMedia={onMedia} onPress={() => setOpen(true)} />}
-      />
+      <View style={styles.strip}>
+        <MCTextTabs items={tabs.map((tab) => ({ key: tab.slug, label: tab.name }))} value={value} onChange={onChange} accessibilityLabel="Danh mục phụ" />
+        <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel="Tất cả danh mục" style={({ pressed }) => [styles.all, { marginRight: gutter - space[3] }, pressed && styles.pressed]}>
+          <ELIcon name="grid" size={24} tone="object-onmedia" />
+        </Pressable>
+      </View>
       <ELGlassSheet visible={open} title="Tất cả danh mục" onClose={() => setOpen(false)}>
         <CatalogMenu
           menu={menu}
@@ -77,6 +77,8 @@ function CatalogMenu({ menu, onStrip, onPick, onLeave }: { menu: CatalogGroup[];
 }
 
 const styles = StyleSheet.create({
+  strip: { flexDirection: 'row', alignItems: 'center' },
+  all: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   groups: { gap: space[5], paddingBottom: space[4] },
   group: { gap: space[2] },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },

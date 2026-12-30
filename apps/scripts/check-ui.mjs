@@ -44,8 +44,8 @@ if (!routes.length) routes.push('/');
 const sizes = opt.size === 'all' ? Object.keys(SIZES) : opt.size.split(',');
 fs.mkdirSync(opt.out, { recursive: true });
 
-// Tối đa 3 Chrome cùng lúc trên máy, để nhiều người kiểm một lượt không làm máy quá tải.
-const SLOTS = 3;
+// Tối đa 6 Chrome cùng lúc trên máy, để nhiều người kiểm một lượt không làm máy quá tải.
+const SLOTS = 6;
 const lockDir = path.join(os.tmpdir(), 'mytv-check-ui');
 fs.mkdirSync(lockDir, { recursive: true });
 let slot = null;

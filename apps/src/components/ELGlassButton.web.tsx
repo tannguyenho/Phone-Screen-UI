@@ -9,7 +9,7 @@ import './ELGlassSurface';
 export function ELGlassButton({ label, icon, iconFilled, iconPosition = 'start', material = 'clear', tint = 'brand', size = 'md', dense, quiet, fullWidth, onPress, disabled, loading, selected, onMedia, accessibilityLabel, accessibilityHint, style }: ELGlassButtonProps) {
   const height = size === 'lg' ? 50 : 44;
   const text = type[size === 'lg' ? 'headline' : 'subheadline'];
-  const solid = selected || material === 'tinted';
+  const solid = !selected && material === 'tinted';
   const mark = loading ? <ActivityIndicator size={20} color="currentColor" /> : icon ? <ELIcon name={icon} color="currentColor" filled={iconFilled} /> : undefined;
   const look = {
     '--glass-icon': label ? '20px' : '24px',
@@ -21,10 +21,11 @@ export function ELGlassButton({ label, icon, iconFilled, iconPosition = 'start',
     lineHeight: `${text.lineHeight}px`,
     fontWeight: quiet && !selected ? 400 : 600,
     // Nền tối nhẹ sau kính, để icon trắng đọc được trên vùng sáng của ảnh.
-    ...(onMedia && !solid && { backgroundColor: `${colors['bg-media']}66` }),
+    ...(onMedia && !solid && !selected && { backgroundColor: `${colors['bg-media']}33` }),
+    ...(selected && { backgroundColor: `${colors['object-onmedia']}2E`, color: colors['object-onmedia'] }),
     ...(solid && {
-      backgroundColor: selected ? colors['bg-selected_strong'] : colors[tint === 'brand' ? 'bg-brand-primary' : 'bg-error'],
-      color: colors[selected || tint !== 'brand' ? 'object-inverse' : 'object-onbrand'],
+      backgroundColor: colors[tint === 'brand' ? 'bg-brand-primary' : 'bg-error'],
+      color: colors[tint !== 'brand' ? 'object-inverse' : 'object-onbrand'],
     }),
   } as unknown as CSSProperties;
   return (

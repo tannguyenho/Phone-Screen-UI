@@ -17,6 +17,9 @@
 - Nhãn trạng thái thì vẫn có vì là thông tin chính: Trực tiếp, Tua lại, Xem lại, Đã kết thúc, Hoãn, Đã huỷ, trạng thái tải xuống, trạng thái gói.
 - Chữ chỉ dùng 11 kiểu của Apple qua `ELText`, hai độ đậm 400 và 600.
 - Chữ và icon trên nền cam màu trắng (`object-onbrand`); trên nền đỏ dùng `object-inverse`.
+- Đầu trang chung: logo, nút chữ "Mua gói" màu cam bo tròn (kể cả khi đã có gói), tìm kiếm, ảnh đại diện. Không có chuông, thay cho phần chuông ở FR-018-11; mở Thông báo từ trang Tài khoản.
+- Hàng danh mục của Trang chủ (Đề xuất, Phim bộ, Phim lẻ…) là tab chữ trơn như app cũ, không dùng component kính, không nền. Đây là ngoại lệ của dòng Liquid Glass ở trên.
+- Giao diện trong suốt: mục đang chọn vẫn là kính trong, sáng hơn và chữ đậm hơn, không có nền trắng.
 - App chỉ có chế độ tối. Không viết nhánh màu cho chế độ sáng, không kiểm chế độ sáng.
 - Không có: xem chung, truyền lên TV, miễn phí data VinaPhone, tiếng Anh, Sport Hub, nhiều trận một màn, HBO GO. Mua gói chỉ qua Apple.
 - Luồng phát thật chưa nối: hình là ảnh đứng, thời gian do `src/stores/playback.ts` chạy.

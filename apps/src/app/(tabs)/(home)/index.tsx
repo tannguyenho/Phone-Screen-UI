@@ -22,7 +22,7 @@ export default function HomeRoute() {
     if (ready) frame.current?.to(places.current[slug] ?? 0);
   }, [ready, slug]);
   return (
-    <TPTabRoot ref={frame} mediaHeight={feed.bannerHeight} onReload={feed.reload} strip={(onMedia) => <SFCategoryStrip value={slug} onChange={change} onMedia={onMedia} />}>
+    <TPTabRoot ref={frame} mediaHeight={feed.bannerHeight} onReload={feed.reload} strip={() => <SFCategoryStrip value={slug} onChange={change} />}>
       <SFFeed feed={feed} isHome={slug === 'home'} onGoHome={() => change('home')} />
     </TPTabRoot>
   );
