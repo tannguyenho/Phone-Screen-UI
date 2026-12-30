@@ -9,7 +9,7 @@ Tab Phim truyện, tìm kiếm, bộ lọc, trang chuyên mục, trang dải n�
 - Route: `(tabs)/(movies)/movies`, `(tabs)/(home,tv,movies,sports,shorts)/search`, `filter`, `category/[id]`, `rail/[id]`, `continue-watching`, `notifications`
 - `src/features/explore/*`
 - `src/api/home.ts` (thêm hàm, giữ nguyên hàm đang có), `src/api/search.ts`, `src/api/notifications.ts`
-- `src/types/explore.ts`, `src/stores/notifications.ts` (đang có số chưa đọc, chuông ở đầu trang đọc từ đây), `src/stores/search.ts`
+- `src/types/explore.ts`, `src/stores/notifications.ts` (đang có số chưa đọc, dòng Thông báo ở trang Tài khoản đọc từ đây), `src/stores/search.ts`
 
 File khác chỉ đọc.
 
@@ -46,7 +46,7 @@ Các luồng dưới đây phải chạy được bằng `check-ui --do`.
 2. `/search` → gõ "hau due" → thấy Hậu duệ mặt trời → bấm → trang phim → quay lại vẫn còn từ khoá và kết quả.
 3. `/search` → gõ "zzzz" → câu không có kết quả và gợi ý.
 4. `/` → nút Tất cả danh mục → chọn một chuyên mục → `/category/[id]` → Mua gói → `/packages`.
-5. `/notifications` → bấm thông báo tập mới → trang phim; quay lại thì thông báo hết đậm, số trên chuông giảm một.
+5. `/notifications` → bấm thông báo tập mới → trang phim; quay lại thì thông báo hết đậm, số chưa đọc ở trang Tài khoản giảm một.
 6. `/continue-watching` → nút ba chấm → Bỏ khỏi Xem tiếp → Hoàn tác.
 
 ## Checklist của nhóm
@@ -118,7 +118,7 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 029-1 | Chuông | Không có số, một chữ số, 99+ | Chưa: chủ dự án đã bỏ chuông khỏi đầu trang | |
+| 029-1 | Dòng Thông báo ở trang Tài khoản | Không có số, một chữ số, 99+ | Chưa: mới thấy một chữ số | |
 | 029-2 | Danh sách thông báo | Đang tải, có chưa đọc và đã đọc, đã đọc hết, khách, trống, lỗi, mất mạng, đang tải thêm | Đạt | |
 | 029-3 | Mục thông báo | Đủ mười loại, có ảnh, không có ảnh, chưa đọc, đã đọc | Đạt | |
 | 029-4 | Trang chi tiết thông báo | Khuyến mãi có nút, kết quả báo cáo quảng cáo, khuyến mãi đã kết thúc | Đạt | |

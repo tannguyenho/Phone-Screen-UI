@@ -45,7 +45,7 @@ Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), ch�
 
 Các luồng dưới đây phải chạy được bằng `check-ui --do`.
 
-1. `--as free` `/packages` → 1 tháng → Mua gói VIP → bảng của Apple → xác nhận → mua xong → Xem ngay → Trang chủ; nút Mua gói ở đầu trang đổi thành vương miện.
+1. `--as free` `/packages` → 1 tháng → Mua gói VIP → bảng của Apple → xác nhận → mua xong → Xem ngay → Trang chủ; nút trên banner không còn là Xem thử.
 2. `/title/ttl_khanh-khanh-nhat-thuong` → Mua gói → `/packages?for=…` nêu tên phim → mua → Xem ngay → về phim.
 3. `--as vip` `/packages` → gói đang dùng → Quản lý gói → `/subscription` → Lịch sử → quay lại → Huỷ gia hạn.
 4. `/packages` → So sánh → chọn gói → màn mua.

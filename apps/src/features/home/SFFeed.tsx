@@ -3,6 +3,7 @@ import type { ContinueItem } from '@/api/home';
 import { ELGlassMenu } from '@/components/ELGlassMenu';
 import { showToast } from '@/components/ELGlassToast';
 import { ELSkeleton } from '@/components/ELSkeleton';
+import { MCAdBanner } from '@/components/MCAdBanner';
 import { MCContentCard } from '@/components/MCContentCard';
 import { MCEventCard } from '@/components/MCEventCard';
 import { MCLoad } from '@/components/MCLoad';
@@ -38,6 +39,7 @@ export function SFFeed({ feed, isHome, onGoHome }: { feed: Feed; isHome: boolean
               <ContinueRail items={feed.watching.data ?? []} />
               <ContentRail rail={{ id: 'my-list', title: 'Danh sách của tôi', layout: 'poster', items: feed.myList.data ?? [] }} />
               <EventRail events={feed.events.data ?? []} />
+              <MCAdBanner place="home" />
             </>
           )}
           {page.rails.map((rail) => (
