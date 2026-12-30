@@ -58,68 +58,68 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 020-1 | Thanh danh mục phụ | Ở đầu trang, khi đã cuộn, mục đang chọn ở giữa và ở cuối, hồ sơ trẻ em | | |
-| 020-2 | Nội dung của mục | Đang tải, có nội dung, trống, lỗi | | |
-| 020-3 | Bảng danh mục | Đủ bốn nhóm, danh sách dài phải cuộn; iPad hiện thành khung cạnh nút | | |
+| 020-1 | Thanh danh mục phụ | Ở đầu trang, khi đã cuộn, mục đang chọn ở giữa và ở cuối, hồ sơ trẻ em | Đạt | |
+| 020-2 | Nội dung của mục | Đang tải, có nội dung, trống, lỗi | Đạt | |
+| 020-3 | Bảng danh mục | Đủ bốn nhóm, danh sách dài phải cuộn; iPad hiện thành khung cạnh nút | Chưa: iPad hiện thành khung giữa đáy, không cạnh nút (component chung); iPhone đủ bốn nhóm và cuộn được | |
 
 ### F-021 Xem tiếp
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 021-1 | Dải Xem tiếp | Đang tải, một nội dung, nhiều nội dung, có phim bộ, có phim ngắn nhiều tập, có nội dung cần gói | | |
-| 021-2 | Thẻ Xem tiếp | Mới sang tập kế, đang xem dở, menu ba chấm đang mở | | |
-| 021-3 | Lưới Xem tất cả | Có nội dung, bỏ hết thì về trang chủ | | |
+| 021-1 | Dải Xem tiếp | Đang tải, một nội dung, nhiều nội dung, có phim bộ, có phim ngắn nhiều tập, có nội dung cần gói | Chưa: chưa có dữ liệu phim ngắn nhiều tập trong Xem tiếp; các trạng thái khác đã thấy | |
+| 021-2 | Thẻ Xem tiếp | Mới sang tập kế, đang xem dở, menu ba chấm đang mở | Chưa: menu ba chấm có chữ tối trên nền tối ở bản web không WebGL (component chung); chưa thấy trạng thái mới sang tập kế | |
+| 021-3 | Lưới Xem tất cả | Có nội dung, bỏ hết thì về trang chủ | Đạt | |
 
 ### F-022 Dải nội dung đề xuất
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 022-1 | Trang chủ | Đang tải, khách, hồ sơ mới, hồ sơ đang xem dở, hồ sơ trẻ em, mất mạng có dữ liệu, mất mạng chưa có dữ liệu, lỗi cả trang, trống | | |
-| 022-2 | Thẻ nội dung | Miễn phí, cần gói, có hai nhãn, đang xem dở, tên dài hai dòng, poster không tải được, đang tải; tên dài ở cỡ chữ lớn nhất của phần Trợ năng | | |
-| 022-3 | Dải | Đang tải, ít thẻ, đủ 20 thẻ, không tải được | | |
-| 022-4 | Lưới Xem tất cả | Đang tải, có nội dung, đang tải thêm, tải thêm bị lỗi | | |
-| 022-iPad | Bản iPad | Trên iPad, dải hiện nhiều thẻ hơn và lưới có nhiều cột hơn theo bề rộng cửa sổ, cỡ thẻ không phóng to theo màn hình. | | |
+| 022-1 | Trang chủ | Đang tải, khách, hồ sơ mới, hồ sơ đang xem dở, hồ sơ trẻ em, mất mạng có dữ liệu, mất mạng chưa có dữ liệu, lỗi cả trang, trống | Chưa: chưa thấy hồ sơ mới và mất mạng có dữ liệu cũ; các trạng thái khác đã thấy | |
+| 022-2 | Thẻ nội dung | Miễn phí, cần gói, có hai nhãn, đang xem dở, tên dài hai dòng, poster không tải được, đang tải; tên dài ở cỡ chữ lớn nhất của phần Trợ năng | Chưa: chưa thử poster không tải được; tên dài ở cỡ chữ 2 bị cắt ở hai dòng; nhãn gói bỏ theo ý chủ dự án | |
+| 022-3 | Dải | Đang tải, ít thẻ, đủ 20 thẻ, không tải được | Chưa: chưa thấy riêng một dải không tải được và dải đủ 20 thẻ | |
+| 022-4 | Lưới Xem tất cả | Đang tải, có nội dung, đang tải thêm, tải thêm bị lỗi | Chưa: dải mẫu dài nhất có 29 phim nên chưa có trang sau; tải thêm và lỗi tải thêm mới thấy ở `/filter`, cùng thành phần | |
+| 022-iPad | Bản iPad | Trên iPad, dải hiện nhiều thẻ hơn và lưới có nhiều cột hơn theo bề rộng cửa sổ, cỡ thẻ không phóng to theo màn hình. | Đạt | |
 
 ### F-025 Tìm kiếm
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 025-1 | Tìm kiếm, trước khi gõ | Có lịch sử và từ khoá hot, chưa có lịch sử, đang xoá lịch sử | | |
-| 025-2 | Tìm kiếm, đang gõ | Một ký tự, đang tải gợi ý, có gợi ý, không có gợi ý | | |
-| 025-3 | Kết quả | Đang tải, đủ các nhóm, chỉ có một nhóm, một nhóm bị lỗi, không có kết quả, mất mạng, lỗi hệ thống | | |
-| 025-4 | Lưới Xem tất cả của một nhóm | Có nội dung, đang tải thêm | | |
-| 025-iPad | Bản iPad | Trên iPad, kết quả dùng nhiều cột. Có bàn phím rời thì Return là Tìm, mũi tên chọn gợi ý. | | |
+| 025-1 | Tìm kiếm, trước khi gõ | Có lịch sử và từ khoá hot, chưa có lịch sử, đang xoá lịch sử | Đạt | |
+| 025-2 | Tìm kiếm, đang gõ | Một ký tự, đang tải gợi ý, có gợi ý, không có gợi ý | Đạt | |
+| 025-3 | Kết quả | Đang tải, đủ các nhóm, chỉ có một nhóm, một nhóm bị lỗi, không có kết quả, mất mạng, lỗi hệ thống | Chưa: chưa có từ khoá mẫu ra đủ năm nhóm cùng lúc; các trạng thái khác đã thấy | |
+| 025-4 | Lưới Xem tất cả của một nhóm | Có nội dung, đang tải thêm | Đạt | |
+| 025-iPad | Bản iPad | Trên iPad, kết quả dùng nhiều cột. Có bàn phím rời thì Return là Tìm, mũi tên chọn gợi ý. | Chưa: nhiều cột và Return đã chạy; mũi tên chọn gợi ý chưa làm, ô tìm chung chưa hỗ trợ | |
 
 ### F-026 Tìm bằng giọng nói
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 026-1 | Ô tìm kiếm | Trống có micro, có chữ có nút xoá | | |
-| 026-2 | Giải thích trước khi xin quyền | Lần đầu | | |
-| 026-3 | Màn nghe | Đang chờ nói, đang nghe và hiện chữ, không nghe rõ, mất mạng, đang có cuộc gọi, dịch vụ lỗi | | |
-| 026-4 | Hộp báo chưa có quyền | Có Mở Cài đặt và Đóng | | |
+| 026-1 | Ô tìm kiếm | Trống có micro, có chữ có nút xoá | Đạt | |
+| 026-2 | Giải thích trước khi xin quyền | Lần đầu | Đạt | |
+| 026-3 | Màn nghe | Đang chờ nói, đang nghe và hiện chữ, không nghe rõ, mất mạng, đang có cuộc gọi, dịch vụ lỗi | Đạt | |
+| 026-4 | Hộp báo chưa có quyền | Có Mở Cài đặt và Đóng | Đạt | |
 
 ### F-027 Duyệt theo thể loại, quốc gia
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 027-1 | Tab Phim truyện | Đang tải, có các dải, bộ lọc đang bật | | |
-| 027-2 | Bảng Bộ lọc | Đang tải, chưa chọn, đã chọn nhiều, không có phim nào, không tải được; iPad hiện thành khung cạnh nút | | |
-| 027-3 | Kết quả | Đang tải, có phim, một lựa chọn, nhiều lựa chọn phải vuốt ngang, đang tải thêm, tải thêm bị lỗi, trống, lỗi, mất mạng | | |
+| 027-1 | Tab Phim truyện | Đang tải, có các dải, bộ lọc đang bật | Đạt | |
+| 027-2 | Bảng Bộ lọc | Đang tải, chưa chọn, đã chọn nhiều, không có phim nào, không tải được; iPad hiện thành khung cạnh nút | Chưa: iPad hiện thành khung giữa đáy, không cạnh nút (component chung); các trạng thái khác đã thấy | |
+| 027-3 | Kết quả | Đang tải, có phim, một lựa chọn, nhiều lựa chọn phải vuốt ngang, đang tải thêm, tải thêm bị lỗi, trống, lỗi, mất mạng | Đạt | |
 
 ### F-028 Trang chuyên mục
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 028-1 | Trang chuyên mục | Đang tải, miễn phí, khách, chưa có gói, có gói thấp hơn, có gói phù hợp, hồ sơ trẻ em, trống, lỗi, mất mạng; iPad cầm ngang | | |
-| 028-2 | Câu báo chuyên mục đã ngừng | Có chuyên mục thay thế, không có | | |
+| 028-1 | Trang chuyên mục | Đang tải, miễn phí, khách, chưa có gói, có gói thấp hơn, có gói phù hợp, hồ sơ trẻ em, trống, lỗi, mất mạng; iPad cầm ngang | Chưa: chưa thấy có gói phù hợp, vì chuyên mục cần gói đều thuộc VIP Max mà bản thử chưa có người dùng VIP Max; các trạng thái khác đã thấy | |
+| 028-2 | Câu báo chuyên mục đã ngừng | Có chuyên mục thay thế, không có | Đạt | |
 
 ### F-029 Thông báo trong app
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 029-1 | Chuông | Không có số, một chữ số, 99+ | | |
-| 029-2 | Danh sách thông báo | Đang tải, có chưa đọc và đã đọc, đã đọc hết, khách, trống, lỗi, mất mạng, đang tải thêm | | |
-| 029-3 | Mục thông báo | Đủ mười loại, có ảnh, không có ảnh, chưa đọc, đã đọc | | |
-| 029-4 | Trang chi tiết thông báo | Khuyến mãi có nút, kết quả báo cáo quảng cáo, khuyến mãi đã kết thúc | | |
-| 029-iPad | Bản iPad | Trên iPad cầm ngang, danh sách nằm bên trái, trang chi tiết nằm bên phải. | | |
+| 029-1 | Chuông | Không có số, một chữ số, 99+ | Chưa: chủ dự án đã bỏ chuông khỏi đầu trang | |
+| 029-2 | Danh sách thông báo | Đang tải, có chưa đọc và đã đọc, đã đọc hết, khách, trống, lỗi, mất mạng, đang tải thêm | Đạt | |
+| 029-3 | Mục thông báo | Đủ mười loại, có ảnh, không có ảnh, chưa đọc, đã đọc | Đạt | |
+| 029-4 | Trang chi tiết thông báo | Khuyến mãi có nút, kết quả báo cáo quảng cáo, khuyến mãi đã kết thúc | Đạt | |
+| 029-iPad | Bản iPad | Trên iPad cầm ngang, danh sách nằm bên trái, trang chi tiết nằm bên phải. | Đạt | |

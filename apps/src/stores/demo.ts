@@ -2,9 +2,10 @@
 //   as   guest    khách (mặc định)          net   ok       tải được sau 0,25 giây (mặc định)
 //        free     đã đăng nhập, chưa có gói       slow     tải mất 6 giây
 //        vip      đang có Gói VIP                 error    hệ thống lỗi
+//        max      đang có Gói VIP Max
 //        expired  gói đã hết hạn                  offline  mất mạng
 //        kids     hồ sơ trẻ em                    empty    trả về danh sách rỗng
-export type Persona = 'guest' | 'free' | 'vip' | 'expired' | 'kids';
+export type Persona = 'guest' | 'free' | 'vip' | 'max' | 'expired' | 'kids';
 export type Net = 'ok' | 'slow' | 'error' | 'offline' | 'empty';
 
 const query = new URLSearchParams(typeof location === 'undefined' ? '' : location.search);

@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFNotifications as default } from '@/features/explore/SFNotifications';

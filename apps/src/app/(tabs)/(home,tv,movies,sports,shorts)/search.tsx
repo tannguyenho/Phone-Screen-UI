@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFSearch as default } from '@/features/explore/SFSearch';

@@ -3,7 +3,6 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useLayout } from '@/hooks/useLayout';
 import { space } from '@/theme';
 import { ELImage } from './ELImage';
-import { ELScrim } from './ELScrim';
 import { ELText } from './ELText';
 
 export type MCFeatureItem = {
@@ -29,13 +28,11 @@ export function MCFeatureRail({ items, accessibilityLabel }: { items: MCFeatureI
       {items.map((item) => (
         <Pressable key={item.key} onPress={item.onPress} accessibilityRole="button" accessibilityLabel={item.accessibilityLabel} style={({ pressed }) => [{ width: card }, pressed && styles.pressed]}>
           <ELImage source={item.image} ratio={16 / 9} rounded="card" />
-          <View style={styles.over}>
-            <ELScrim style={styles.scrim} />
-            <View style={styles.badges}>{item.badges}</View>
-            <View>
-              <ELText variant="headline" tone="object-onmedia" numberOfLines={2}>{item.title}</ELText>
-              {item.note && <ELText variant="footnote" tone="object-onmedia_secondary">{item.note}</ELText>}
-            </View>
+          <View style={styles.badges}>{item.badges}</View>
+          {/* Chữ nằm dưới ảnh: ảnh ngang của phim và trận thường đã có sẵn chữ. */}
+          <View style={styles.text}>
+            <ELText variant="headline" numberOfLines={2}>{item.title}</ELText>
+            {item.note && <ELText variant="footnote" tone="object-secondary">{item.note}</ELText>}
           </View>
         </Pressable>
       ))}
@@ -45,7 +42,6 @@ export function MCFeatureRail({ items, accessibilityLabel }: { items: MCFeatureI
 
 const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
-  over: { ...StyleSheet.absoluteFill, justifyContent: 'space-between', padding: space[3], borderRadius: 12, overflow: 'hidden' },
-  scrim: { top: '45%' },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: space[1] },
+  text: { paddingTop: space[2] },
+  badges: { position: 'absolute', top: space[3], left: space[3], right: space[3], flexDirection: 'row', flexWrap: 'wrap', gap: space[1] },
 });

@@ -36,7 +36,7 @@ const PEOPLE = ['Lâm Hạo', 'Tô Văn', 'Hà Minh', 'Đường Khải', 'Tạ 
 const DIRECTORS = ['Trương Lê', 'An Nguy', 'Lê Hoàng Phúc', 'Nguyễn Thanh Sơn', 'Kang Dong Su', 'Trần Bảo Định'];
 const indexOf = (t: CatalogTitle) => ALL.indexOf(t);
 /** Nhạc và hoạt hình cho bé không có đạo diễn, diễn viên. */
-const crew = (t: CatalogTitle) => {
+export const crew = (t: CatalogTitle) => {
   const at = indexOf(t);
   if (t.genres.includes('Âm nhạc')) return { directors: [], cast: [] };
   return {

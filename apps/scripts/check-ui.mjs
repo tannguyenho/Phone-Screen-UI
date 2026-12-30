@@ -6,7 +6,7 @@
 //
 // Cờ:
 //   --size  se | iphone | max | land | ipad | ipad-land | all, nhiều cỡ cách nhau dấu phẩy (mặc định iphone)
-//   --as    kịch bản người xem, ghi vào ?as= (guest, free, vip, kids, expired). Xem src/stores/demo.ts
+//   --as    kịch bản người xem, ghi vào ?as= (guest, free, vip, max, kids, expired). Xem src/stores/demo.ts
 //   --net   offline | error | slow | empty, ghi vào ?net=
 //   --text  hệ số cỡ chữ, ví dụ 1.5 (mặc định 1)
 //   --do    các bước cách nhau dấu ;  tap:<nhãn> | type:<nhãn>=<chữ> | scroll:<px> | hscroll:<nhãn>=<px>

@@ -14,7 +14,7 @@ export const sampleAccount = (persona: Persona = 'vip'): Account => ({
   id: 'acc_1',
   phone: '0912345678',
   fullName: 'Nguyễn Minh Anh',
-  plan: persona === 'free' ? null : persona === 'expired' ? { ...VIP, expiresAt: '2026-12-20T23:59:00+07:00', isExpired: true } : VIP,
+  plan: persona === 'free' ? null : persona === 'expired' ? { ...VIP, expiresAt: '2026-12-20T23:59:00+07:00', isExpired: true } : persona === 'max' ? { ...VIP, id: 'plan_vip_max', name: 'Gói VIP Max' } : VIP,
   profiles: PROFILES,
 });
 

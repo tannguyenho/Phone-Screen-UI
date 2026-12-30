@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFContinue as default } from '@/features/explore/SFContinue';
