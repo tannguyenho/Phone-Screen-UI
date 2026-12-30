@@ -1,6 +1,6 @@
 # `_EL_GlassSheet`
 
-ID: `ELGlassSheet`. Chỉ có trong code. Bảng kính trượt lên từ đáy; màn rộng thì là khung nằm giữa đáy, rộng tối đa 560.
+ID: `ELGlassSheet`. Chỉ có trong code. Bảng kính trượt lên từ đáy; màn rộng thì là khung nằm giữa màn, rộng tối đa 560.
 
 ## PROPS
 

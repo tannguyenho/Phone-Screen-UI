@@ -14,6 +14,9 @@ const LOOK: Record<NonNullable<ToastOptions['kind']>, [IconName, ObjectToken]> =
   error: ['warning', 'object-error'],
 };
 
+/** Thông báo nằm dưới đầu trang, để nút quay lại vẫn bấm được. */
+const HEADER = 60;
+
 let show: (options: ToastOptions) => void = () => {};
 
 /** Báo một việc vừa xảy ra. Lỗi cần xử lý hoặc câu hỏi thì dùng ELGlassDialog. */
@@ -40,7 +43,7 @@ export function ELGlassToastHost() {
   if (!current) return null;
   const [icon, tone] = LOOK[current.kind ?? 'success'];
   return (
-    <Animated.View pointerEvents="box-none" style={[styles.place, { top: insets.top + space[2], opacity }]}>
+    <Animated.View pointerEvents="box-none" style={[styles.place, { top: insets.top + HEADER, opacity }]}>
       <ELGlassSurface kind="panel" rounded="sheet" style={styles.box}>
         <ELIcon name={icon} tone={tone} filled />
         <View style={styles.text}>

@@ -11,5 +11,6 @@ export function showToast({ title, text, kind = 'success', actionLabel, onAction
 
 export function ELGlassToastHost() {
   const { top } = useSafeAreaInsets();
-  return <GlassToaster side="top" align="center" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} gather={false} offset={top + 8} className="mytv-toast" />;
+  // 60: nằm dưới đầu trang, để nút quay lại vẫn bấm được.
+  return <GlassToaster side="top" align="center" title="Thông báo" labels={{ less: 'Thu gọn', clear: 'Xoá hết' }} gather={false} offset={top + 60} className="mytv-toast" />;
 }

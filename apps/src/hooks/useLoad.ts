@@ -16,6 +16,8 @@ export function useLoad<T>(call: () => Promise<T>, deps: readonly unknown[]): Lo
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const run = useCallback(async () => {
     const mine = ++turn.current;
+    // Thử lại sau lỗi: hiện khung chờ ngay, để người dùng biết nút đã nhận.
+    setState((s) => (s.data ? s : { status: 'loading', data: null }));
     const slow = setTimeout(() => mine === turn.current && setState((s) => (s.data ? s : { ...s, status: 'slow' })), 5000);
     try {
       const data = await call();

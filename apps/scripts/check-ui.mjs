@@ -245,7 +245,7 @@ async function main() {
           for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await p.send('Input.dispatchMouseEvent', { type, x: pos[0], y: pos[1], button: 'left', clickCount: 1 });
           if (cmd === 'type') await p.send('Input.insertText', { text: arg.slice(eq + 1) });
           await sleep(650);
-        } else if (cmd === 'key') { for (const type of ['keyDown', 'keyUp']) await p.send('Input.dispatchKeyEvent', { type, key: arg, code: arg, windowsVirtualKeyCode: { Enter: 13, Escape: 27, Tab: 9, ArrowRight: 39, ArrowLeft: 37 }[arg] ?? 0, text: arg === 'Enter' && type === 'keyDown' ? '\r' : undefined }); await sleep(350); }
+        } else if (cmd === 'key') { for (const type of ['keyDown', 'keyUp']) await p.send('Input.dispatchKeyEvent', { type, key: arg === 'Space' ? ' ' : arg, code: arg, windowsVirtualKeyCode: { Enter: 13, Escape: 27, Tab: 9, ArrowRight: 39, ArrowLeft: 37, ' ': 32 }[arg === 'Space' ? ' ' : arg] ?? 0, text: type !== 'keyDown' ? undefined : arg === 'Enter' ? '\r' : arg === 'Space' ? ' ' : undefined }); await sleep(350); }
         else if (cmd === 'scroll') { await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: w / 2, y: h / 2, deltaX: 0, deltaY: +arg }); await sleep(700); }
         else if (cmd === 'hscroll') { const eq = arg.indexOf('='); await p.eval(`(() => { let el = window.__find(${JSON.stringify(arg.slice(0, eq))}); while (el && !(el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX))) el = el.parentElement; el && el.scrollBy(${+arg.slice(eq + 1)}, 0); })()`); await sleep(500); }
         else if (cmd === 'back') { await p.eval('history.back()'); await sleep(700); }

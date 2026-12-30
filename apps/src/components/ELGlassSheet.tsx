@@ -21,7 +21,7 @@ export type ELGlassSheetProps = {
   ref?: Ref<ScrollHandle>;
 };
 
-/** Bảng kính trượt lên từ đáy; màn rộng thì là khung nằm giữa đáy, rộng tối đa 560. */
+/** Bảng kính trượt lên từ đáy; màn rộng thì là khung nằm giữa màn, rộng tối đa 560. */
 export function ELGlassSheet({ visible, title, onClose, children, footer, onMedia, ref }: ELGlassSheetProps) {
   const { height, width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -53,16 +53,16 @@ export function ELGlassSheet({ visible, title, onClose, children, footer, onMedi
   );
 
   if (!mounted) return null;
-  const slide = still ? 0 : open.interpolate({ inputRange: [0, 1], outputRange: [height * 0.5, 0] });
   const wide = width >= 600;
+  const slide = still ? 0 : open.interpolate({ inputRange: [0, 1], outputRange: [wide ? space[10] : height * 0.5, 0] });
   return (
     <Modal transparent visible animationType="none" onRequestClose={onClose} supportedOrientations={['portrait', 'landscape']}>
       <View {...({ dataSet: { glassSkip: '' } } as object)} style={styles.root}>
         <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors['bg-overlay'], opacity: open }]}>
           <Pressable style={styles.fill} onPress={onClose} aria-hidden tabIndex={-1} />
         </Animated.View>
-        <KeyboardAvoidingView behavior="padding" pointerEvents="box-none" style={styles.dock}>
-          <Animated.View style={[styles.sheet, wide && styles.wide, { maxHeight: height - insets.top - space[4], opacity: open, transform: [{ translateY: Animated.add(drag, slide) }] }]}>
+        <KeyboardAvoidingView behavior="padding" pointerEvents="box-none" style={[styles.dock, wide && styles.middle]}>
+          <Animated.View style={[styles.sheet, wide && styles.wide, { maxHeight: height - insets.top - (wide ? insets.bottom + space[12] : space[4]), opacity: open, transform: [{ translateY: Animated.add(drag, slide) }] }]}>
             <ELGlassSurface kind="panel" rounded="sheet" onMedia={onMedia} accessibilityViewIsModal style={styles.panel}>
               <View {...pan.panHandlers} style={styles.head}>
                 <View style={styles.grabber} />
@@ -89,6 +89,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1 },
   dock: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
+  middle: { justifyContent: 'center' },
   sheet: { width: '100%', paddingHorizontal: space[2], paddingBottom: space[2] },
   wide: { maxWidth: 560 },
   panel: { flexShrink: 1, overflow: 'hidden' },

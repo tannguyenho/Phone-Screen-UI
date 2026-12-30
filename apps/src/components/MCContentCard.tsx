@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useTextScale } from '@/hooks/useTextScale';
 import { BADGE_LABEL, cardLabel } from '@/lib/access';
 import { space } from '@/theme';
 import type { ContentCard } from '@/types/content';
@@ -60,10 +61,12 @@ export function CardPicture({ card, layout = 'poster' }: { card: ContentCard; la
 
 /** Phần chữ dưới ảnh: tên tối đa hai dòng, rồi `detail` hoặc tối đa hai nhãn phụ. */
 export function CardWords({ card, detail }: { card: ContentCard; detail?: string }) {
+  // Chữ lớn: để tên xuống đủ dòng thay vì cắt (NFR-12).
+  const lines = useTextScale() >= 1.4 ? undefined : 2;
   const sub = detail ?? card.badges.slice(0, 2).map((badge) => BADGE_LABEL[badge]).join(' · ');
   return (
     <View style={styles.words}>
-      <ELText variant="footnote" weight="600" numberOfLines={2}>{card.title}</ELText>
+      <ELText variant="footnote" weight="600" numberOfLines={lines}>{card.title}</ELText>
       {sub ? <ELText variant="caption1" tone="object-secondary">{sub}</ELText> : null}
     </View>
   );
