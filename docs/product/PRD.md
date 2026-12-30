@@ -6,6 +6,7 @@ Cập nhật: 30/12/2026 · Trạng thái: **đã duyệt ngày 30/12/2026**
 
 ## Tóm tắt
 
+- Dự án thay giao diện và chỉnh trải nghiệm. Backend của MyTV đã có sẵn, app mới dùng lại; phần backend chỉ viết tài liệu.
 - App mới thay hẳn app MyTV đang có trên App Store. Chỉ phát hành khi đủ các tính năng app cũ đang có, trừ phần đã bỏ hẳn và phần để sau không chặn phát hành.
 - Bốn việc phải tốt hơn app cũ: phát ổn định, vào tài khoản dễ, gói cước rõ ràng, quảng cáo đúng người.
 - Làm cho cả iPhone và iPad, chạy từ iOS 26 trở lên, chỉ có tiếng Việt.
@@ -57,7 +58,7 @@ Chỉ số là đề xuất. Số nền ghi "cần MyTV cấp" vì chưa có s�
 - **Đợt sau, không chặn phát hành**: Nhập e-voucher, mã giới thiệu (F-070) và Quà của tôi (F-071), vì chưa quan trọng; Góp ý về phụ đề, cảnh báo (F-054) và Chat hỗ trợ (F-078), vì mới thấy trên website.
 - **Bỏ hẳn**: xem chung và kết nối TV (gồm cả đưa hình lên TV), miễn phí data VinaPhone, Sport Hub cùng phần xem nhiều trận, tiếng Anh, và các tính năng mang mã đã bỏ ở dòng dưới. Phần nào app cũ đang có thì người dùng sẽ mất khi cập nhật, nên cần báo trước.
 - **Mã đã bỏ, không dùng lại**: F-062 đến F-065 (xem chung, kết nối TV), F-075 (miễn phí data VinaPhone), F-080 (tiếng Anh), F-100 (đưa hình lên TV), F-111 và F-112 (Sport Hub, xem nhiều trận), F-085 đến F-097, F-104, F-105, F-113. Tính năng mới lấy mã từ F-114.
-- **Ngoài phạm vi**: app trên TV, website, bản Android, trang quản trị.
+- **Ngoài phạm vi**: làm mới hoặc sửa backend, app trên TV, website, bản Android, trang quản trị.
 
 ## Dùng app khi chưa đăng nhập
 
@@ -187,7 +188,7 @@ Tìm được cài đặt và chỗ cần hỗ trợ mà không phải đoán.
 - App có đăng ký tài khoản thì phải cho xoá tài khoản ngay trong app.
 - Quảng cáo theo Nghị định 342/2025/NĐ-CP: tắt được bằng một lần chạm, quảng cáo video chờ tối đa 5 giây, có chỗ báo cáo và báo lại kết quả. Vì vậy F-110 không nên bỏ dù đang ở mức Nên có.
 - Phim phải hiện nhãn độ tuổi và cảnh báo nội dung theo Thông tư 05/2023/TT-BVHTTDL (F-053).
-- Giao diện mới dùng lại dịch vụ phía sau của MyTV. `docs/api/` là hợp đồng app đề xuất, chưa đối chiếu với hệ thống thật. Những thứ app cần mà chưa ai xác nhận nằm ở [CAN-TU-MYTV.md](CAN-TU-MYTV.md).
+- Giao diện mới dùng lại backend đang có của MyTV. Backend không có thứ SRS cần thì sửa SRS theo cái đang có. `docs/api/` ghi app cần gì từ backend, chưa đối chiếu với API thật. Những thứ phải đối chiếu nằm ở [CAN-TU-MYTV.md](CAN-TU-MYTV.md).
 
 ## Rủi ro
 

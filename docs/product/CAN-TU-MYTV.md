@@ -1,6 +1,6 @@
 # Những thứ app cần từ MyTV
 
-Tài liệu đang coi những thứ dưới đây là có. Chưa ai xác nhận. Thiếu thứ nào thì các tính năng ở cột phải phải sửa lại. Hợp đồng API đề xuất nằm ở `docs/api/`.
+Backend của MyTV đã có sẵn. Tài liệu đang coi những thứ dưới đây là có trong đó, nhưng chưa ai đối chiếu. Đây là danh sách để tìm trong backend, không phải đề nghị làm mới. Không có thứ nào thì sửa SRS của các tính năng ở cột phải theo cái đang có. App gọi gì thì xem `docs/api/`.
 
 ## Phải trả lời trước khi viết code
 
@@ -69,4 +69,4 @@ Tài liệu đang coi những thứ dưới đây là có. Chưa ai xác nhận.
 
 ## Để kiểm thử
 
-Môi trường thử có các tài khoản và nội dung trong `docs/test-cases/00-cach-kiem.md`, cho trả lỗi và đổi trạng thái theo ý; máy chủ quảng cáo thử; tài khoản Sandbox của App Store.
+Môi trường thử có các tài khoản và nội dung trong `docs/test-cases/00-cach-kiem.md`; máy chủ quảng cáo thử; tài khoản Sandbox của App Store. Test case cần API trả lỗi thì dùng dữ liệu mẫu trong app.

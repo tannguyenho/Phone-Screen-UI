@@ -15,6 +15,7 @@ Cập nhật: 30/12/2026 · Trạng thái: phần có nội dung là phần đã
 | Màu brand | |
 | Biểu tượng | |
 | Nền tảng | app iOS viết bằng React Native (Expo) + TypeScript, cho iPhone và iPad, từ iOS 26 trở lên |
+| Phạm vi | Thay giao diện và chỉnh trải nghiệm. Dùng lại backend đang có của MyTV; phần backend chỉ viết tài liệu |
 | Thị trường | Việt Nam, chỉ có tiếng Việt |
 | Người dùng mục tiêu | Khách chưa đăng nhập; người đã mua gói; người xem thể thao trực tiếp; người xem phim bộ; gia đình dùng chung tài khoản |
 | Giá trị cốt lõi | Phát ổn định, vào tài khoản dễ, gói cước rõ ràng, quảng cáo đúng người |

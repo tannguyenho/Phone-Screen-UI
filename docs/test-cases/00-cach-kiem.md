@@ -54,12 +54,12 @@ Bốn gói thử, từ rẻ tới đắt: Cơ bản, Di động, VIP, VIP Max. Q
 | `KENH-MP` | Kênh miễn phí, xem lại 1 ngày, tua lại được |
 | `KENH-GOI` | Kênh cần gói, xem lại 3 ngày, có phụ đề AI |
 | `KENH-KHONG-TUA` | Kênh miễn phí, không cho tua |
-| `SU-KIEN` | Sự kiện đổi được trạng thái trên môi trường thử |
+| `SU-KIEN` | Sự kiện đổi được trạng thái, bằng dữ liệu mẫu |
 | `SHORT-BO` | Phim ngắn nhiều tập có phim gốc |
 
-## Hệ thống thử
+## Dữ liệu mẫu
 
-Cho phép: trả một mã lỗi bất kỳ ở từng API, không trả lời, trả chậm; gỡ một nội dung; đổi trạng thái sự kiện, hạn gói, hạn xem lại; đặt lại số phút xem thử. Test ghi "cho `GET /…` trả 500" nghĩa là đặt ở đây.
+Bản thử của app chạy được với dữ liệu mẫu thay cho backend, để tạo tình huống khó gặp thật: trả một mã lỗi bất kỳ ở từng API, không trả lời, trả chậm; gỡ một nội dung; đổi trạng thái sự kiện, hạn gói, hạn xem lại; đặt lại số phút xem thử. Test ghi "cho `GET /…` trả 500" nghĩa là đặt ở đây.
 
 ## Máy và mạng
 
