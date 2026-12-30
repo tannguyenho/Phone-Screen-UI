@@ -19,7 +19,7 @@ Dựng toàn bộ màn của app theo `docs/srs/` với component Liquid Glass. 
 | [10](10-ho-so.md) | Hồ sơ và mã khoá | F-013 tới F-017 | Xong | Đã kiểm | [Mở](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-11) |
 | [11](11-dang-nhap.md) | Đăng nhập | F-001 tới F-005, F-007, F-011, F-074 | Xong | Đã kiểm | [Mở](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-12) |
 
-Màn trên Figma nằm trong file [Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-13): mỗi nhóm một trang, xếp theo luồng, cỡ iPhone, bản tối. Component dùng chung nằm ở [trang Component](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-13), chia tầng `_EL_`, `_MC_`, `_SF_`, `_TP_`; màn dùng instance của các component đó.
+Màn trên Figma nằm trong file [Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-13): mỗi nhóm một trang, xếp theo luồng, cỡ iPhone, bản tối. Component dùng chung nằm ở [trang 🍀 COMPONENT](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-13), chia tầng `_EL_`, `_MC_`, `_SF_`, `_TP_`; màn dùng instance của các component đó.
 
 ## Thứ tự
 

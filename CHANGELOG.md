@@ -7,6 +7,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Nền chung của app trong `apps/`: component kính `ELGlass*` (iPhone dùng kính của iOS 26, bản web dùng Liquid Glass UI), cỡ chữ theo bộ của Apple, chỉ có chế độ tối.
 - Dựng xong và kiểm lại cả 11 nhóm màn trên bản web, chạy bằng dữ liệu mẫu. Chưa thử trên iPhone, iPad thật; các dòng còn lỗi hoặc chưa kiểm được ghi trong từng file ở `apps/docs/giao-dien-dot-1/`.
 - Bỏ F-084 khỏi tài liệu, đợt 1 còn 82 tính năng.
+- Đưa 149 màn iPhone của 11 nhóm lên file Figma Update Phone IOS, xếp theo luồng, dựng từ component Liquid Glass chia tầng `_EL_`, `_MC_`, `_SF_`, `_TP_`. Link từng nhóm nằm ở cột Figma trong `apps/docs/giao-dien-dot-1/TASKS.md`.
 
 ## 2026-12-30 · Khởi tạo repo
 
