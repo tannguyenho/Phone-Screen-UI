@@ -2,6 +2,18 @@
 
 Backend của MyTV đã có sẵn. Tài liệu đang coi những thứ dưới đây là có trong đó, nhưng chưa ai đối chiếu. Đây là danh sách để tìm trong backend, không phải đề nghị làm mới. Không có thứ nào thì sửa SRS của các tính năng ở cột phải theo cái đang có. App gọi gì thì xem `docs/api/`.
 
+## Đã xác nhận có
+
+Chủ dự án xác nhận ngày 30/12/2026. Còn phải lấy tên API và tên trường thật.
+
+| Backend đã có | Dùng cho |
+|---|---|
+| Phụ đề AI cho kênh truyền hình | F-106 |
+| Nhãn độ tuổi và cảnh báo nội dung của từng phim | F-053 |
+| Tìm theo diễn viên, đạo diễn | F-109 |
+| Báo cáo quảng cáo | F-110 |
+| Dừng từ xa máy đang xem khi quá số máy | F-074 |
+
 ## Phải trả lời trước khi viết code
 
 | Câu hỏi | Ảnh hưởng tới |
@@ -35,19 +47,19 @@ Backend của MyTV đã có sẵn. Tài liệu đang coi những thứ dưới �
 | Cần có | Dùng cho |
 |---|---|
 | Hình xem trước khi kéo thanh thời gian, điểm bắt đầu đoạn chạy chữ cuối, ngày phát hành từng tập | F-044, F-099 |
-| Nhãn độ tuổi, câu cảnh báo, lịch lặp lại cảnh báo cho mọi phim | F-053 |
+| Lịch lặp lại cảnh báo của từng phim | F-053 |
 | Phụ đề là luồng riêng, không in sẵn trong hình | F-049, F-050 |
 | Mã lỗi phát để đọc cho tổng đài | F-044 |
 | Đồng bộ vị trí xem theo hồ sơ, máy xem sau thắng | F-021, F-044 |
 | Cờ cho tải, dung lượng từng mức, giấy phép 48 giờ gia hạn không phải tải lại | F-043 |
-| Tìm không dấu, tìm theo diễn viên, đề xuất riêng theo hồ sơ | F-022, F-025, F-109 |
+| Tìm không dấu, đề xuất riêng theo hồ sơ | F-022, F-025 |
 
 ## Truyền hình và thể thao
 
 | Cần có | Dùng cho |
 |---|---|
 | Lịch phát sóng có mã ổn định cho từng chương trình | F-032, F-037 |
-| Cờ từng kênh: xem lại 0, 1 hay 3 ngày; cho tua hay không; phụ đề AI ngôn ngữ nào | F-033, F-034, F-106 |
+| Cờ từng kênh: xem lại 0, 1 hay 3 ngày; cho tua hay không; phụ đề AI có những ngôn ngữ nào | F-033, F-034, F-106 |
 | Trạng thái tín hiệu của kênh, giờ nghỉ phát | F-107 |
 | Trạng thái sự kiện theo thời gian thực: mở luồng, hết trận, hoãn, huỷ, đổi giờ | F-056 |
 | Gửi thông báo iOS tới máy đã đặt nhắc khi trận thay đổi, kể cả máy của khách | F-037, F-056 |
@@ -59,7 +71,7 @@ Backend của MyTV đã có sẵn. Tài liệu đang coi những thứ dưới �
 |---|---|
 | Quyền xem theo nội dung, theo loại máy, và gói rẻ nhất xem được | F-072 |
 | Số phút xem thử giữ theo tài khoản; phim ngắn giữ theo bộ | F-103 |
-| Biết máy nào đang xem gì, kể cả TV và website; dừng được máy đó từ xa trong 10 giây | F-074 |
+| Tên nội dung mà từng máy đang xem, kể cả TV và website; máy bị dừng từ xa ngừng phát trong 10 giây | F-074 |
 | Số máy đăng nhập và số máy xem cùng lúc của tài khoản chưa có gói | F-074 |
 | Danh sách kênh đầy đủ của từng gói | F-066 |
 | Biết Tài khoản Apple đang gắn với tài khoản MyTV nào; gắn lại được khi tài khoản cũ đã xoá | F-067 |

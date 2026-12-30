@@ -214,7 +214,7 @@ Các quy định thay đổi theo kênh hoặc theo gói thì app lấy từ h�
 Chưa ai mở app 3.1.6 để đối chiếu danh mục. Phần lớn tính năng có nguồn cho thấy đang có trên app điện thoại, trừ:
 
 - **Suy ra**: nguồn chỉ nói chung, hoặc chỉ mô tả trên website hay TV. Gồm F-010 đến F-012, F-015, F-017, F-027, F-029, F-036, F-037, F-049, F-052, F-054, F-072, F-078, F-098, F-099, F-101 đến F-103, F-107, F-108.
-- **Chưa rõ**: chưa có nguồn nào cho thấy đã có trên app điện thoại, cần đối chiếu. Gồm F-051, F-053, F-081 đến F-084, F-106, F-109, F-110.
+- **Chưa rõ**: chưa có nguồn nào cho thấy đã có trên app điện thoại, cần đối chiếu. Gồm F-051, F-053, F-081 đến F-084, F-106, F-109, F-110. Trong số này, backend đã có F-053, F-106, F-109, F-110 (chủ dự án xác nhận ngày 30/12/2026).
 
 ## Giả định
 
