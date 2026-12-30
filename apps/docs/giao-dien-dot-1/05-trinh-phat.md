@@ -27,7 +27,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Phim": trình phát ngang `39224:2855`, `38450:2446`; phụ đề `39585:1023`, `38450:2989`; danh sách tập `38450:2768`; độ sáng `38450:2802`; âm lượng `38450:2825`; tốc độ `38450:2848`; tuỳ chọn khác `38450:3052`; xem thử `38524:7072`.
 - Kênh toàn màn hình, file Figma "Truyền hình": `40417:28501`, `40417:28539`; phụ đề `40386:757`; phóng to `40549:4578`.

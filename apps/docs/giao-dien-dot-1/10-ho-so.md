@@ -21,7 +21,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Tài khoản": hồ sơ `36247:6366`, `36247:5998`, `36245:2234`.
 - Ảnh có sẵn: `.checks/figma/acc-profiles.png`, `acc-profile2.png`. Mốc chất lượng: `.checks/mau/chon-ho-so.png`.

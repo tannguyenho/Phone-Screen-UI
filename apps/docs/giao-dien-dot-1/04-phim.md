@@ -21,7 +21,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Phim": trang phim `42219:35804`, `42219:36376`, bảng mô tả `42219:36624`, kết quả theo diễn viên `42219:36065`, không còn nội dung `42219:36160`; các tập `38450:2718`, `38450:2752`; Tương tự `38450:2532`; Shorts của phim `38450:3132`; mô tả dài `38450:4103`; xem thử `38524:7072`.
 - Ảnh có sẵn: `.checks/figma/movie-detail.png`.

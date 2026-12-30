@@ -20,7 +20,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - Mua gói, file Figma "Mua gói": danh sách gói `40500:3391`, `40506:381`; chi tiết gói `40500:2684`, VIP `40791:5530`; so sánh `40501:32156`; bảng thanh toán của Apple `42452:485`; mua xong `42452:875`; bản iOS `42338:17703`.
 - Quản lý gói, file Figma "Tài khoản": `36038:4359`, `36038:4513`; lịch sử `36038:4618`, trống `36038:4695`; lý do huỷ `36343:788`; hướng dẫn huỷ `37996:15871`.

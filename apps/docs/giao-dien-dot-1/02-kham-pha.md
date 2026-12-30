@@ -21,7 +21,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - Tìm kiếm, file Figma "Tìm kiếm": chưa gõ `42012:1251`, đang gõ `42012:1055`, kết quả `42012:1094` và `42067:1483`, không có kết quả `42012:1194`.
 - Trang chủ, file Figma "Trang chủ": trang chuyên mục `40251:9706`, Danh mục `40744:10750`, Phim lẻ `40744:5624`, Phim bộ `40744:4437`, Thiếu nhi `40234:669`.

@@ -21,7 +21,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Truyền hình": trang kênh `40417:19136`, `40417:22501`, `40417:18180`; lịch phát sóng `40417:24810`, `40417:25337`; xem lại `40417:25483`, `40417:26061`, `40417:26653`; Kênh của bạn `40417:28269`; nhắc lịch `40808:4758`; mất tín hiệu `38443:4`; icon trực tiếp `40265:438`.
 - Ảnh có sẵn: `.checks/figma/tv-channel.png`, `tv-channel2.png`, `tv-kenhcuaban.png`.

@@ -15,7 +15,7 @@ import { ELText } from './ELText';
 const TABS: Record<string, string> = { '(home)': 'Trang chủ', '(tv)': 'Truyền hình', '(movies)': 'Phim truyện', '(sports)': 'Thể thao' };
 
 /** Đầu trang chung của Trang chủ, Truyền hình, Phim truyện, Thể thao (FR-018-11 tới FR-018-13). */
-export function MCAppHeader({ onMedia }: { onMedia?: boolean }) {
+export function MCAppHeader({ onMedia, calm }: { onMedia?: boolean; /** Trang đang có nút cam riêng: nút Mua gói về kính trong. */ calm?: boolean }) {
   const open = useOpen();
   const viewer = useViewer();
   const profile = useSession((s) => s.profile);
@@ -32,7 +32,7 @@ export function MCAppHeader({ onMedia }: { onMedia?: boolean }) {
         <ELImage source={wide ? 'brand/mytv-white' : 'brand/mytv-mark'} fit="contain" style={wide ? styles.logo : styles.mark} />
       </View>
       <View style={styles.gap} />
-      {viewer !== 'kids' && <ELGlassButton label={compact || member ? undefined : 'Mua gói'} icon={compact || member ? 'crown' : undefined} accessibilityLabel="Mua gói" material={member ? 'clear' : 'tinted'} onMedia={member && onMedia} dense onPress={() => open.push('/packages')} />}
+      {viewer !== 'kids' && <ELGlassButton label={compact || member ? undefined : 'Mua gói'} icon={compact || member ? 'crown' : undefined} accessibilityLabel="Mua gói" material={member || calm ? 'clear' : 'tinted'} onMedia={member && onMedia} dense onPress={() => open.push('/packages')} />}
       <ELGlassButton icon="search" accessibilityLabel="Tìm kiếm" onMedia={onMedia} onPress={() => open.push('/search')} />
       {viewer !== 'kids' && (
         <View>

@@ -22,7 +22,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Tài khoản": trang Tài khoản `36247:6366`, `36247:5998`; thông tin `36245:2234`; thiết bị `36280:185`; cài đặt `36247:6213`; hỗ trợ `39086:765`, `39092:1311`; xoá tài khoản `29910:240356`; QR `39434:67`.
 - Đăng nhập TV bằng QR, file Figma "Đăng nhập": `39268:5002`; chuyển tài khoản `36199:1890`.

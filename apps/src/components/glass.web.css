@@ -24,3 +24,5 @@
 .mytv-slide-fill { background: #ff5c53; color: #121212; }
 /* Trình duyệt tự vẽ viền và nền cho phần tử popover; kính đã có viền và nền riêng. */
 [data-glass-popup][popover] { border: 0; background: transparent; }
+/* iPhone không có con trỏ: thông báo đóng bằng vuốt hoặc tự ẩn. */
+.mytv-toast button[aria-label='Close'] { display: none; }

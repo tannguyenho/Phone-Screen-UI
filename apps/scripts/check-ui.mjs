@@ -13,6 +13,8 @@
 //           | wait:<ms> | key:<phím> | back | shot:<tên> | expect:<chữ> | absent:<chữ>
 //           | eval:<js> hoặc eval:@<file js>, in kết quả ra
 //   --out   thư mục ảnh (mặc định .checks)   --base  địa chỉ (mặc định http://localhost:8090)
+//   --glass Linux không có GPU nên mặc định tắt WebGL, kính hiện bản dự phòng bằng CSS. Cờ này vẽ kính thật
+//           bằng CPU, chậm hơn khoảng mười lần: chỉ dùng để nhìn kính ở lần chụp cuối, mỗi lệnh một route.
 //   --full  chụp thêm phần cuối trang        --quiet chỉ in lỗi
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -33,7 +35,7 @@ const opt = { text: '1', size: 'iphone', out: '.checks', base: process.env.MYTV_
 for (let i = 0; i < argv.length; i++) {
   if (argv[i].startsWith('--')) {
     const key = argv[i].slice(2);
-    if (key === 'full' || key === 'quiet') opt[key] = true;
+    if (key === 'full' || key === 'quiet' || key === 'glass') opt[key] = true;
     else opt[key] = argv[++i];
     // Git Bash đổi "/tv" thành "C:/Program Files/Git/tv": bỏ phần nó thêm vào.
   } else routes.push(argv[i].replace(/^[A-Za-z]:\/Program Files\/Git/, '') || '/');
@@ -70,6 +72,7 @@ const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome',
+  '/opt/pw-browsers/chromium',
 ].find((p) => p && fs.existsSync(p));
 
 class Page {
@@ -190,8 +193,16 @@ const AUDIT = `(() => {
 async function main() {
   await takeSlot();
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'mytv-chrome-'));
-  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', '--mute-audio', '--ignore-gpu-blocklist', '--enable-gpu', '--force-color-profile=srgb', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-  const done = () => { try { chrome.kill(); } catch { /* đã tắt */ } if (slot) try { fs.unlinkSync(slot); } catch { /* đã gỡ */ } setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* Windows còn giữ file */ } }, 300); };
+  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--hide-scrollbars', '--mute-audio', '--no-proxy-server', '--disable-background-networking', '--disable-component-update', '--ignore-gpu-blocklist', '--enable-gpu', '--force-color-profile=srgb', ...(process.platform === 'linux' ? [...(process.getuid() === 0 ? ['--no-sandbox'] : []), ...(opt.glass ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--disable-3d-apis'])] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // Sự kiện exit chỉ chạy được việc đồng bộ, nên phải chờ Chrome tắt hẳn rồi mới xoá hồ sơ tạm ở close().
+  const close = async () => {
+    const gone = chrome.exitCode !== null || chrome.signalCode ? null : new Promise((r) => chrome.once('exit', r));
+    chrome.kill();
+    await Promise.race([gone, sleep(3000)]);
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  };
+  const done = () => { try { chrome.kill(); } catch { /* đã tắt */ } if (slot) try { fs.unlinkSync(slot); } catch { /* đã gỡ */ } try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* Windows còn giữ file */ } };
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(130));
   process.on('exit', done);
   const endpoint = await new Promise((ok, no) => { let buf = ''; chrome.stderr.on('data', (d) => { buf += d; const m = buf.match(/ws:\/\/[^\s]+/); if (m) ok(m[0]); }); setTimeout(() => no(new Error('Chrome không mở được')), 15000); });
   const http = endpoint.replace('ws://', 'http://').replace(/\/devtools.*/, '');
@@ -203,7 +214,7 @@ async function main() {
     const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
     const p = new Page(ws);
     await Promise.all([p.send('Page.enable'), p.send('Runtime.enable'), p.send('Network.enable')]);
-    await p.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile });
+    await p.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: process.platform === 'linux' ? 1 : dpr, mobile });
     await p.send('Emulation.setTouchEmulationEnabled', { enabled: false });
     await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
     await p.send('Page.addScriptToEvaluateOnNewDocument', { source: `{const W=WebSocket;window.WebSocket=function(u,p){return /\\/(hot|message)\\b/.test(u)?Object.assign(new EventTarget(),{readyState:0,send(){},close(){}}):new W(u,p)};Object.assign(window.WebSocket,{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3});}window.__w=${w};window.__fontScale=${+opt.text};window.__insets={top:${top},bottom:${bottom},left:0,right:0};${FIND}` });
@@ -212,9 +223,11 @@ async function main() {
     await p.send('Page.navigate', { url });
     for (let i = 0; i < 120; i++) { await sleep(150); if (await p.eval('document.readyState === "complete" && !!document.getElementById("root")?.innerText.trim()').catch(() => false)) break; }
     await sleep(900);
-    // Chờ ảnh đang thấy tải xong, tối đa 4 giây.
-    for (let i = 0; i < 20; i++) { if (await p.eval('[...document.images].every((i) => i.complete || i.getBoundingClientRect().top > innerHeight)')) break; await sleep(200); }
-    await sleep(200);
+    // Chờ ảnh đang thấy tải xong và bố cục đứng yên hai lần đo liền, tối đa khoảng 10 giây. Máy không có GPU vẽ kính chậm.
+    const LAYOUT = `new Promise((r) => requestAnimationFrame(() => setTimeout(() => r([...document.images].every((i) => i.complete || i.getBoundingClientRect().top > innerHeight) && [...document.querySelectorAll('#root *')].filter((e) => e.childElementCount === 0 && e.getBoundingClientRect().top < innerHeight).map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(Math.round).join(); }).join('|')), 0)))`;
+    const settle = async () => { for (let i = 0, before = null; i < (opt.glass ? 25 : 8); i++) { const now = await p.eval(LAYOUT); if (now && now === before) break; before = now; await sleep(300); } };
+    await settle();
+    await sleep(300);
     const name = `${(decodeURIComponent(route).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^\//, '').replace(/[^\w-]+/g, '_') || 'home')}${opt.as ? '.' + opt.as : ''}${opt.net ? '.' + opt.net : ''}${opt.text !== '1' ? '.chu' + opt.text : ''}.${size}`;
     const notes = [];
     const shot = async (tag = '') => { const r = await p.send('Page.captureScreenshot', { format: 'png' }); const f = path.join(opt.out, `${name}${tag ? '.' + tag : ''}.png`); fs.writeFileSync(f, Buffer.from(r.data, 'base64')); return f; };
@@ -248,7 +261,7 @@ async function main() {
       await sleep(900); files.push(await shot('cuoi')); await audit('cuoi');
     }
     const url2 = await p.eval('location.pathname');
-    notes.push(...[...new Set(p.logs)].filter((l) => !/Download the React DevTools|useNativeDriver|GPU stall|pointerEvents is deprecated|"shadow\*"|textShadow/.test(l)).map((l) => 'CONSOLE ' + l));
+    notes.push(...[...new Set(p.logs)].filter((l) => !/Download the React DevTools|useNativeDriver|GPU stall|Liquid glass renderer unavailable|pointerEvents is deprecated|"shadow\*"|textShadow/.test(l)).map((l) => 'CONSOLE ' + l));
     ws.close(); await fetch(`${http}/json/close/${t.id}`).catch(() => {});
     if (notes.length) bad++;
     summary.push({ route, size, issues: notes, glass: first.glass, headings: first.h, files });
@@ -257,6 +270,7 @@ async function main() {
   const queue = routes.flatMap((r) => sizes.map((s) => [r, s]));
   await Promise.all(Array.from({ length: Math.min(3, queue.length) }, async () => { while (queue.length) { const [r, s] = queue.shift(); try { await job(r, s); } catch (e) { bad++; console.log(`HỎNG ${r} [${s}] ${e.message}`); } } }));
   console.log(`${summary.length} lượt, ${bad} lượt có lỗi`);
+  await close().catch(() => {});
   process.exit(bad ? 1 : 0);
 }
 main().catch((e) => { console.error(e.message); process.exit(2); });

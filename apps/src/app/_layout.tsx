@@ -5,6 +5,7 @@ import { ELGlassToastHost } from '@/components/ELGlassToast';
 import { MCAskHost } from '@/components/MCAskHost';
 import { MCPasscodeHost } from '@/components/MCPasscodeHost';
 import { SafeArea } from '@/components/SafeArea';
+import { SFReminders } from '@/features/tv/SFReminders';
 import { colors } from '@/theme';
 
 export const unstable_settings = { anchor: '(tabs)' };
@@ -20,6 +21,7 @@ export default function RootLayout() {
           <Stack.Screen name="login" options={{ presentation: 'modal' }} />
           <Stack.Screen name="player/[id]" options={{ animation: 'fade', gestureEnabled: false }} />
         </Stack>
+        <SFReminders />
         <MCPasscodeHost />
         <MCAskHost />
         <ELGlassToastHost />

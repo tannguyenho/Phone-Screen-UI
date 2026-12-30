@@ -20,6 +20,8 @@ export function ELGlassButton({ label, icon, iconFilled, iconPosition = 'start',
     fontSize: text.fontSize,
     lineHeight: `${text.lineHeight}px`,
     fontWeight: quiet && !selected ? 400 : 600,
+    // Nền tối nhẹ sau kính, để icon trắng đọc được trên vùng sáng của ảnh.
+    ...(onMedia && !solid && { backgroundColor: `${colors['bg-media']}66` }),
     ...(solid && {
       backgroundColor: selected ? colors['bg-selected_strong'] : colors[tint === 'brand' ? 'bg-brand-primary' : 'bg-error'],
       color: colors[selected || tint !== 'brand' ? 'object-inverse' : 'object-onbrand'],

@@ -18,7 +18,6 @@ import { usePlayback } from '@/stores/playback';
 import { space } from '@/theme';
 import type { Program } from '@/types/live';
 import { SFOnAir } from './SFOnAir';
-import { SFReminders } from './SFReminders';
 import { SFSchedule } from './SFSchedule';
 import { SFAlternatives, SFSignalCover, useSignal } from './SFSignal';
 import { SFSubtitleButton, SFSubtitleLine } from './SFSubtitles';
@@ -89,7 +88,7 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
   return (
     <View onTouchStart={touched} style={styles.page}>
       <TPStage
-        header={opened ? undefined : <MCAppHeader />}
+        header={opened ? undefined : <MCAppHeader calm={!!cover} />}
         stage={
           <MCVideoStage
             source={source}
@@ -119,7 +118,6 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
         <Pane hidden={!split && tab !== 'channels'}>{channels}</Pane>
         {!split && tab === 'schedule' && <Pane>{schedule}</Pane>}
       </TPStage>
-      <SFReminders onSchedule={() => setTab('schedule')} />
     </View>
   );
 }

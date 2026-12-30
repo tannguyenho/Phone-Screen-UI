@@ -1,3 +1,4 @@
+import { usePathname } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { findChannel } from '@/api/channels';
@@ -22,9 +23,10 @@ type Item = { id: string; title: string; detail: string; at: string; open: () =>
 const close = () => useTv.setState({ isRemindersOpen: false });
 const reopen = () => useTv.setState({ isRemindersOpen: true });
 
-/** Bảng Lời nhắc của bạn, và các dải báo của lời nhắc khi app đang mở (F-037). Đặt một lần trong trang có lịch phát sóng. */
-export function SFReminders({ onSchedule }: { onSchedule: () => void }) {
+/** Bảng Lời nhắc của bạn, và các dải báo của lời nhắc khi app đang mở (F-037). Nằm ở layout gốc nên báo được ở mọi màn. */
+export function SFReminders() {
   const open = useOpen();
+  const isOnSchedule = /^\/(tv|channel|channel-schedule)(\/|$)/.test(usePathname());
   const remind = useRemind();
   const { reminders, permission, isReminderOn, isRemindersOpen } = useTv();
   const eventIds = useLibrary((s) => s.reminders);
@@ -98,7 +100,7 @@ export function SFReminders({ onSchedule }: { onSchedule: () => void }) {
           </Pressable>
         </View>
       ))}
-      {!items.length && <MCState inline icon="bell" text="Bạn chưa đặt lời nhắc nào. Bấm hình chuông ở chương trình sắp phát để được nhắc." action={{ label: 'Mở lịch phát sóng', onPress: () => (close(), onSchedule()) }} />}
+      {!items.length && <MCState inline icon="bell" text="Bạn chưa đặt lời nhắc nào. Bấm hình chuông ở chương trình sắp phát để được nhắc." action={{ label: 'Mở lịch phát sóng', onPress: () => { close(); if (!isOnSchedule) open.push('/tv'); } }} />}
     </ELGlassSheet>
   );
 }

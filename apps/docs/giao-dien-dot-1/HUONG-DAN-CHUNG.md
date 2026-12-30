@@ -122,7 +122,7 @@ Tên và tham số phải đúng bảng này vì các nhóm gọi nhau qua nó.
 
 ## Cách chạy và kiểm
 
-Hai máy chủ xem thử đang chạy sẵn, **không chạy thêm, không tắt**: `http://localhost:8090`. Làm việc trong thư mục `apps/`.
+Máy chủ xem thử ở `http://localhost:8090`. Chưa chạy thì bật bằng `npx expo start --web --port 8090` (không đặt `CI=1`, vì khi đó file sửa không được nhận). Đang chạy thì **không chạy thêm, không tắt**. Làm việc trong thư mục `apps/`.
 
 ```
 npm run -s typecheck 2>&1 | grep -v "^ "          # chỉ quan tâm lỗi ở file của nhóm
@@ -136,8 +136,9 @@ node scripts/check-ui.mjs <route> [<route>…] --as vip --size iphone --out .che
 - `--size se|iphone|max|land|ipad|ipad-land|all`
 - `--do "tap:Nhãn; type:Nhãn=chữ; scroll:600; hscroll:Nhãn=300; wait:500; key:Escape; back; shot:tên; expect:chữ; absent:chữ; eval:<js>"`
 - `--full` chụp cả trang, `--quiet` chỉ in lỗi
+- `--glass`: trên Linux không có GPU, kính mặc định hiện bản dự phòng bằng CSS để kiểm nhanh; cờ này vẽ kính thật nhưng chậm, chỉ dùng cho lần nhìn cuối, mỗi lệnh một route
 
-Ảnh tham khảo có sẵn: `.checks/figma/` (Figma của MyTV) và `.checks/mau/` (mốc chất lượng). Ảnh dựng ra nằm ở `.checks/<nhóm>/`. Ghép nhiều ảnh thành một để xem một lần: `bash .checks/join.sh .checks/<nhóm>/xem.png ảnh1.png ảnh2.png …`, rồi đọc file ghép bằng công cụ Read.
+Ảnh tham khảo: `.checks/figma/` (Figma của MyTV) và `.checks/mau/` (mốc chất lượng). Hai thư mục này không có trong Git; máy không có thì xem Figma bằng `get_screenshot`. Ảnh dựng ra nằm ở `.checks/<nhóm>/`. Ghép nhiều ảnh thành một để xem một lần: `bash .checks/join.sh .checks/<nhóm>/xem.png ảnh1.png ảnh2.png …`, rồi đọc file ghép bằng công cụ Read.
 
 Nhiều nhóm làm cùng lúc trên một máy: mỗi lệnh `check-ui` chỉ nên có một tới ba route và chạy dưới một phút; tối đa hai lệnh song song. Báo lỗi đóng gói nhắc tới file của nhóm khác thì chờ 30 giây rồi chạy lại. Biểu tượng tia chớp ở góc ảnh là của công cụ dev, bỏ qua.
 

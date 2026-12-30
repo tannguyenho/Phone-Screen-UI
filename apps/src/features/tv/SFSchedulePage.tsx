@@ -6,7 +6,6 @@ import { MCState } from '@/components/MCState';
 import { useChrome } from '@/hooks/useChrome';
 import { useOpen } from '@/hooks/useOpen';
 import { colors, MAX_TEXT, space } from '@/theme';
-import { SFReminders } from './SFReminders';
 import { SFSchedule } from './SFSchedule';
 
 /** Lịch phát sóng đầy đủ của một kênh. Bấm một chương trình thì mở trang kênh và phát. */
@@ -24,7 +23,6 @@ export function SFSchedulePage({ channelId }: { channelId: string }) {
           <MCState icon="tv" text="Kênh này không còn trên MyTV." action={{ label: 'Chọn kênh khác', onPress: () => open.push('/tv') }} />
         )}
       </View>
-      <SFReminders onSchedule={() => {}} />
     </View>
   );
 }

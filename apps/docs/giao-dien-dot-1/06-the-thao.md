@@ -20,7 +20,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch `select:mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__get_screenshot,mcp__5f73560f-db58-4bf8-9b18-657e7974b58a__download_assets`), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
+Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Thể thao": trang chính `41907:10231`, `41913:27748`; trang trận `41911:23755`, `42296:10598`; lịch `41910:17679`, `41937:26219`; giải đấu `41911:22875`, `42296:22936`; highlight `41914:38217`; iPad `41992:6945`.
 - Ảnh có sẵn: `.checks/figma/sport-home.png`, `sport-detail.png`, `sport-lich.png`. Mốc chất lượng: `.checks/mau/the-thao.png`.
