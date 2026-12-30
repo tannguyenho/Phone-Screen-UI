@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFAgeLock as default } from '@/features/profiles/SFAgeLock';

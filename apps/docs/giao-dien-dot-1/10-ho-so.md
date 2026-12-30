@@ -56,49 +56,49 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 013-1 | Tạo hồ sơ | Mới mở, đang gõ tên, tên trùng, chưa đủ 3 thể loại, đủ 3 thể loại, bật Hồ sơ trẻ em, đang gửi, lỗi mạng hoặc hệ thống, không tải được thể loại | | |
-| 013-2 | Chọn ảnh đại diện | Đang tải, có ảnh đang chọn, không tải được | | |
-| 013-3 | Hộp hỏi khi đóng màn | Mặc định | | |
-| 013-iPad | Bản iPad | Trên iPad, màn hiện trong một khung ở giữa, bộ ảnh đại diện xếp nhiều cột hơn. Dùng bàn phím rời thì Tab chuyển phần, mũi tên chuyển ảnh và thể loại, Return là Hoàn tất. | | |
+| 013-1 | Tạo hồ sơ | Mới mở, đang gõ tên, tên trùng, chưa đủ 3 thể loại, đủ 3 thể loại, bật Hồ sơ trẻ em, đang gửi, lỗi mạng hoặc hệ thống, không tải được thể loại | Đạt | |
+| 013-2 | Chọn ảnh đại diện | Đang tải, có ảnh đang chọn, không tải được | Đạt | |
+| 013-3 | Hộp hỏi khi đóng màn | Mặc định | Đạt | |
+| 013-iPad | Bản iPad | Trên iPad, màn hiện trong một khung ở giữa, bộ ảnh đại diện xếp nhiều cột hơn. Dùng bàn phím rời thì Tab chuyển phần, mũi tên chuyển ảnh và thể loại, Return là Hoàn tất. | Chưa: mũi tên và Return trên bàn phím rời chưa làm, chưa thử Tab; khung ở giữa và bộ ảnh nhiều cột đã xem | |
 
 ### F-014 Sửa, xoá hồ sơ
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 014-1 | Quản lý hồ sơ | Đang tải, chỉ có hồ sơ mặc định, nhiều hồ sơ, đủ 4 hồ sơ, không có mạng, không tải được | | |
-| 014-2 | Sửa hồ sơ | Hồ sơ thường, hồ sơ trẻ em, hồ sơ mặc định, chưa đổi gì, có thay đổi, lỗi ở ô tên, đang lưu, lưu không được | | |
-| 014-3 | Hộp hỏi | Bỏ thay đổi, chuyển thành hồ sơ trẻ em, xoá hồ sơ, đang xoá, xoá không được | | |
-| 014-iPad | Bản iPad | Trên iPad, danh sách nằm bên trái, màn Sửa hồ sơ nằm bên phải. Chia đôi màn hình mà hẹp thì hiện từng màn như iPhone. | | |
+| 014-1 | Quản lý hồ sơ | Đang tải, chỉ có hồ sơ mặc định, nhiều hồ sơ, đủ 4 hồ sơ, không có mạng, không tải được | Đạt | |
+| 014-2 | Sửa hồ sơ | Hồ sơ thường, hồ sơ trẻ em, hồ sơ mặc định, chưa đổi gì, có thay đổi, lỗi ở ô tên, đang lưu, lưu không được | Đạt | |
+| 014-3 | Hộp hỏi | Bỏ thay đổi, chuyển thành hồ sơ trẻ em, xoá hồ sơ, đang xoá, xoá không được | Đạt | |
+| 014-iPad | Bản iPad | Trên iPad, danh sách nằm bên trái, màn Sửa hồ sơ nằm bên phải. Chia đôi màn hình mà hẹp thì hiện từng màn như iPhone. | Đạt | |
 
 ### F-015 Chọn hồ sơ đang xem
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 015-1 | Những ai đang xem? | Đang tải, hai hồ sơ, đủ 4 hồ sơ, có hồ sơ trẻ em, đang vào, không tải được, mở vì hồ sơ vừa bị xoá | | |
-| 015-2 | Hàng hồ sơ ở đầu trang Tài khoản | Một hồ sơ, nhiều hồ sơ, đang đổi, không đổi được, đang ở hồ sơ trẻ em | | |
-| 015-3 | Trang chủ | Khung chờ ngay sau khi đổi | | |
-| 015-iPad | Bản iPad | Trên iPad, màn Những ai đang xem? xếp các hồ sơ trên một hàng ở giữa; cầm dọc hoặc chia đôi màn hình thì xếp hai hàng. Dùng bàn phím rời thì mũi tên chuyển hồ sơ, Return là chọn. | | |
+| 015-1 | Những ai đang xem? | Đang tải, hai hồ sơ, đủ 4 hồ sơ, có hồ sơ trẻ em, đang vào, không tải được, mở vì hồ sơ vừa bị xoá | Đạt | |
+| 015-2 | Hàng hồ sơ ở đầu trang Tài khoản | Một hồ sơ, nhiều hồ sơ, đang đổi, không đổi được, đang ở hồ sơ trẻ em | Chưa: trang Tài khoản của nhóm 09 không có hàng hồ sơ, chỉ có nút Đổi hồ sơ mở màn đổi | |
+| 015-3 | Trang chủ | Khung chờ ngay sau khi đổi | Đạt | |
+| 015-iPad | Bản iPad | Trên iPad, màn Những ai đang xem? xếp các hồ sơ trên một hàng ở giữa; cầm dọc hoặc chia đôi màn hình thì xếp hai hàng. Dùng bàn phím rời thì mũi tên chuyển hồ sơ, Return là chọn. | Chưa: mũi tên trên bàn phím rời chưa làm; một hàng khi ngang, hai hàng khi dọc đã xem | |
 
 ### F-016 Hồ sơ trẻ em
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 016-1 | Trang chủ | Hồ sơ trẻ em, đang tải, trống, không tải được | | |
-| 016-2 | Truyền hình, Phim truyện, Tìm kiếm | Hồ sơ trẻ em có nội dung, không có kết quả | | |
-| 016-3 | Thanh đáy | Ba tab | | |
-| 016-4 | Trang Tài khoản | Hồ sơ trẻ em | | |
-| 016-5 | Màn chặn | Nội dung không dành cho trẻ em, nội dung cần gói, phần không có trong hồ sơ trẻ em | | |
-| 016-6 | Hộp hỏi đặt mã khoá | Mặc định | | |
-| 016-iPad | Bản iPad | Ảnh đại diện ở góc trang chủ có nhãn Trẻ em. Trên iPad, thanh điều hướng cũng chỉ còn ba tab, các tab còn lại dàn đều, không để chỗ trống. | | |
+| 016-1 | Trang chủ | Hồ sơ trẻ em, đang tải, trống, không tải được | Đạt | |
+| 016-2 | Truyền hình, Phim truyện, Tìm kiếm | Hồ sơ trẻ em có nội dung, không có kết quả | Chưa: chưa xem trạng thái không có kết quả ở ba màn | |
+| 016-3 | Thanh đáy | Ba tab | Đạt | |
+| 016-4 | Trang Tài khoản | Hồ sơ trẻ em | Đạt | |
+| 016-5 | Màn chặn | Nội dung không dành cho trẻ em, nội dung cần gói, phần không có trong hồ sơ trẻ em | Chưa: chưa xem màn chặn nội dung cần gói; hai màn chặn kia đã xem | |
+| 016-6 | Hộp hỏi đặt mã khoá | Mặc định | Đạt | |
+| 016-iPad | Bản iPad | Ảnh đại diện ở góc trang chủ có nhãn Trẻ em. Trên iPad, thanh điều hướng cũng chỉ còn ba tab, các tab còn lại dàn đều, không để chỗ trống. | Chưa: ảnh đại diện ở đầu trang chủ không có nhãn Trẻ em (phần dùng chung); ba tab đã xem | |
 
 ### F-017 Khoá nội dung theo độ tuổi
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 017-1 | Đặt mã khoá | Chọn mức, nhập mã, nhập lại mã, hai mã khác nhau, đang lưu, lỗi mạng hoặc hệ thống | | |
-| 017-2 | Nhập mã khoá | Bốn lý do hỏi mã, đang gõ, sai mã, đang đếm ngược, chưa lấy được thông tin khoá | | |
-| 017-3 | Khoá theo độ tuổi | Đang tắt, đang bật ở từng mức, hộp hỏi tắt khoá | | |
-| 017-4 | Đặt lại mã | Nhập mật khẩu, sai mật khẩu, đang đếm ngược, nhập OTP như F-001, đặt mã mới | | |
-| 017-5 | Thông báo của iOS | Mã khoá vừa được đặt lại | | |
-| 017-6 | Shorts | Video bị khoá | | |
-| 017-iPad | Bản iPad | Màn Nhập mã khoá hiện trên trang đang đứng, cả khi trình phát đang nằm ngang. Trên iPad, màn này là một khung ở giữa và nhận số từ bàn phím rời. VoiceOver đọc số ô đã nhập, không đọc số vừa gõ. | | |
+| 017-1 | Đặt mã khoá | Chọn mức, nhập mã, nhập lại mã, hai mã khác nhau, đang lưu, lỗi mạng hoặc hệ thống | Đạt | |
+| 017-2 | Nhập mã khoá | Bốn lý do hỏi mã, đang gõ, sai mã, đang đếm ngược, chưa lấy được thông tin khoá | Đạt | |
+| 017-3 | Khoá theo độ tuổi | Đang tắt, đang bật ở từng mức, hộp hỏi tắt khoá | Đạt | |
+| 017-4 | Đặt lại mã | Nhập mật khẩu, sai mật khẩu, đang đếm ngược, nhập OTP như F-001, đặt mã mới | Đạt | |
+| 017-5 | Thông báo của iOS | Mã khoá vừa được đặt lại | Chưa: cần máy chủ gửi thông báo đẩy | |
+| 017-6 | Shorts | Video bị khoá | Đạt | |
+| 017-iPad | Bản iPad | Màn Nhập mã khoá hiện trên trang đang đứng, cả khi trình phát đang nằm ngang. Trên iPad, màn này là một khung ở giữa và nhận số từ bàn phím rời. VoiceOver đọc số ô đã nhập, không đọc số vừa gõ. | Chưa: chưa nghe VoiceOver; khung ở giữa, trình phát nằm ngang và gõ số bằng bàn phím đã xem | |
