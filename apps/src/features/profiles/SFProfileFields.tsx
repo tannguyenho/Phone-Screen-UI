@@ -25,7 +25,7 @@ export function SFProfileFields({ form, profile }: { form: ProfileForm; profile?
       <View style={styles.face}>
         <Pressable onPress={() => setPicking(true)} accessibilityRole="button" accessibilityLabel="Đổi ảnh đại diện" style={({ pressed }) => pressed && styles.pressed}>
           <ELAvatar avatar={input.avatar} size={120} />
-          <View style={styles.pen}><ELIcon name="edit" size={20} tone="object-inverse" /></View>
+          <View style={styles.pen}><ELIcon name="edit" size={20} tone="object-onmedia" /></View>
         </Pressable>
         {avatars.status === 'error' && (
           <View style={styles.line}>
@@ -93,7 +93,7 @@ export function SFProfileSave({ form, label }: { form: ProfileForm; label: strin
 const styles = StyleSheet.create({
   form: { gap: space[6], paddingBottom: space[6] },
   face: { alignItems: 'center', gap: space[1], paddingTop: space[2] },
-  pen: { position: 'absolute', right: 0, bottom: 0, width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors['bg-inverse'] },
+  pen: { position: 'absolute', right: 0, bottom: 0, width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors['bg-media_scrim'] },
   pressed: { opacity: 0.7 },
   line: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   count: { position: 'absolute', right: 0, top: 2 },

@@ -5,6 +5,9 @@ import { InTabs } from '@/hooks/useChrome';
 import { useViewer } from '@/stores/session';
 import { emitTabReselect, type TabKey } from '@/stores/tabs';
 
+/** Mở app từ đường dẫn của trang khác rồi về tab thì vào Trang chủ, không phải tab đầu theo bảng chữ cái. */
+export const unstable_settings = { anchor: '(home)' };
+
 const ORDER: TabKey[] = ['home', 'tv', 'movies', 'sports', 'shorts'];
 
 export default function TabsLayout() {
@@ -12,6 +15,7 @@ export default function TabsLayout() {
   return (
     <InTabs value={true}>
       <Tabs
+        backBehavior="initialRoute"
         screenOptions={{ headerShown: false }}
         tabBar={({ state, emitter, navigateToTab }) => {
           const route = state.routes[state.index];

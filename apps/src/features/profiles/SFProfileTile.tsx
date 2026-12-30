@@ -31,7 +31,7 @@ export function SFProfileTile({ size, profile, note, ringed, pen, busy, disabled
         {/* Tự đặt nhãn: nhãn của ELAvatar lệch sang trái. */}
         {profile?.isKids && <View style={styles.kids}><ELBadge label="Trẻ em" kind="light" /></View>}
         {busy && <View style={[styles.wait, { width: size, height: size }]}><ActivityIndicator size="large" color={colors['object-onmedia']} /></View>}
-        {pen && <View style={styles.pen}><ELIcon name="edit" size={18} tone="object-inverse" /></View>}
+        {pen && <View style={styles.pen}><ELIcon name="edit" size={18} tone="object-onmedia" /></View>}
       </View>
       <View style={styles.text}>
         <ELText variant="headline" align="center" tone={profile ? 'object-primary' : 'object-secondary'}>{profile?.name ?? 'Tạo hồ sơ'}</ELText>
@@ -50,6 +50,6 @@ const styles = StyleSheet.create({
   add: { borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors['bg-layer-2'] },
   wait: { position: 'absolute', top: 4, left: 4, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors['bg-overlay'] },
   kids: { position: 'absolute', left: 0, right: 0, bottom: -2, flexDirection: 'row', justifyContent: 'center' },
-  pen: { position: 'absolute', top: 4, right: 4, width: 34, height: 34, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors['bg-inverse'] },
+  pen: { position: 'absolute', top: 4, right: 4, width: 34, height: 34, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors['bg-media_scrim'] },
   text: { alignSelf: 'stretch' },
 });

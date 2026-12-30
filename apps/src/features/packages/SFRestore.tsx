@@ -14,7 +14,7 @@ import { mid } from './words';
 /** Khôi phục giao dịch (FR-067-13, FR-067-14). Luôn có câu trả lời, không trừ tiền. */
 export function SFRestore() {
   return (
-    <SFGate title="Khôi phục giao dịch" invite="Đăng nhập để khôi phục giao dịch.">
+    <SFGate title="Khôi phục giao dịch" invite="Đăng nhập để khôi phục gói đã mua qua Apple vào tài khoản của bạn.">
       <TPPage title="Khôi phục giao dịch" width="form">
         <Result />
       </TPPage>

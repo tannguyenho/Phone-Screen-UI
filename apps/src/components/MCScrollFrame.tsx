@@ -88,6 +88,8 @@ export function MCScrollFrame({ bar, mediaHeight = 0, onReload, footer, onEndRea
       </View>
       {footer && (
         <View {...FLOAT} onLayout={(event) => setFootHeight(event.nativeEvent.layout.height)} style={[styles.foot, { paddingBottom: chrome.bottom }]}>
+          {/* Nội dung cuộn qua dưới nút thì tan vào nền, không lộ chữ quanh nút. */}
+          <ELScrim melt style={styles.fade} />
           {footer}
         </View>
       )}
@@ -99,5 +101,6 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors['bg-layer-1'] },
   bar: { position: 'absolute', top: 0, left: 0, right: 0 },
   scrim: { bottom: -24 },
+  fade: { top: -32 },
   foot: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 });

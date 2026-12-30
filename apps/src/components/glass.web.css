@@ -4,6 +4,8 @@
 .mytv-tabbar [role='tab'] { font-size: 11px; line-height: 15px; font-weight: 400; letter-spacing: 0; padding-inline: 0; }
 .mytv-tabbar [role='tab'][aria-selected='true'] { font-weight: 600; }
 .mytv-tabs { width: 100%; }
+/* Mục đang chọn sáng hơn thanh, như nút kính đang chọn; mặc định của thư viện là tối hơn. */
+.mytv-tabs [data-glass-highlight] { background-color: rgb(255 255 255 / 0.18) !important; }
 .mytv-tabs [role='tab'], .mytv-tabs [role='radio'] { flex: 1 1 0; height: 44px; padding-inline: 10px; font-size: 15px; line-height: 21px; }
 [data-glass-popup] { max-width: calc(100vw - 32px); }
 [data-glass-popup] [role^='menuitem'], [data-glass-popup] [role='option'] { min-height: 44px; font-size: 17px; line-height: 24px; }

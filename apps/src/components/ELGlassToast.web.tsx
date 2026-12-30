@@ -4,6 +4,8 @@ import type { ToastOptions } from './glass.types';
 import './ELGlassSurface';
 
 export function showToast({ title, text, kind = 'success', actionLabel, onAction }: ToastOptions) {
+  // Mỗi lúc một thông báo, như trên iPhone: chồng hai cái thì hàng "Xoá hết" đè lên đầu trang.
+  toast.dismiss();
   toast[kind](title, { description: text, duration: 5000, ...(actionLabel && { action: { label: actionLabel, onAction: () => onAction?.() } }) });
 }
 
