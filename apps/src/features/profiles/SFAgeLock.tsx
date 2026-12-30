@@ -87,7 +87,7 @@ function Settings() {
             <ELGlassSwitch
               key={refused}
               label="Khoá theo độ tuổi"
-              description={on ? 'Đang bật' : 'Đang tắt'}
+              description={on ? 'Đang bật' : setting ? 'Chưa bật. Chọn mức rồi đặt mã để bật.' : 'Đang tắt'}
               checked={on || setting}
               disabled={busy}
               onChange={(next) => {

@@ -44,6 +44,6 @@ export function useSave(id: string, what: 'phim' | 'video' = 'phim') {
             : { title: 'Đã lưu vào Danh sách của tôi.', actionLabel: 'Mở danh sách', onAction: () => open.push('/my-list') },
         ),
       );
-    });
+    }, id);
   return { saved, save };
 }

@@ -16,8 +16,8 @@ Dựng toàn bộ màn của app theo `docs/srs/` với component Liquid Glass. 
 | [07](07-shorts.md) | Shorts | F-059 tới F-061 | Xong | Đã kiểm |
 | [08](08-goi-cuoc.md) | Gói cước | F-066 tới F-069, F-072 | Xong | Đã kiểm |
 | [09](09-tai-khoan.md) | Tài khoản, cài đặt, hỗ trợ | F-006 tới F-010, F-012, F-076, F-077 | Xong | Đã kiểm |
-| [10](10-ho-so.md) | Hồ sơ và mã khoá | F-013 tới F-017 | Xong | |
-| [11](11-dang-nhap.md) | Đăng nhập | F-001 tới F-005, F-007, F-011, F-074 | Xong | |
+| [10](10-ho-so.md) | Hồ sơ và mã khoá | F-013 tới F-017 | Xong | Đã kiểm |
+| [11](11-dang-nhap.md) | Đăng nhập | F-001 tới F-005, F-007, F-011, F-074 | Xong | Đã kiểm |
 
 ## Thứ tự
 

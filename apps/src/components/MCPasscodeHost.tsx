@@ -1,10 +1,13 @@
-import { useState, type ReactNode } from 'react';
+import { usePathname, useRouter } from 'expo-router';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Modal, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { loadLock } from '@/api/profiles';
 import { useLayout } from '@/hooks/useLayout';
 import { clock } from '@/lib/format';
 import { tryPasscode, usePasscode, WRONG_LIMIT } from '@/stores/passcode';
+import { useSession } from '@/stores/session';
+import { useSignIn } from '@/stores/signin';
 import { colors, MAX_FORM, space } from '@/theme';
 import { ELGlassButton } from './ELGlassButton';
 import { ELGlassSurface } from './ELGlassSurface';
@@ -17,7 +20,31 @@ import { MCState } from './MCState';
 /** Màn Nhập mã khoá, nằm ở layout gốc và phủ lên mọi trang, kể cả trình phát đang nằm ngang (F-017). */
 export function MCPasscodeHost() {
   const request = usePasscode((s) => s.request);
-  return request ? <Ask key={`${request.title}${request.unknown}`} request={request} /> : null;
+  const held = useHeld();
+  if (request) return <Ask key={`${request.title}${request.unknown}`} request={request} />;
+  return held ? <View style={[StyleSheet.absoluteFill, styles.solid]} /> : null;
+}
+
+/**
+ * Máy đang phải đăng nhập lại ở hồ sơ trẻ em, hoặc chưa chọn hồ sơ, thì đường dẫn nào cũng chỉ tới đúng màn đó
+ * (FR-002-26, FR-015-03). Trả về true khi trang đang mở phải che đi trong lúc chuyển.
+ */
+function useHeld() {
+  const path = usePathname();
+  const router = useRouter();
+  const kids = useSignIn((s) => !!s.kids);
+  const account = useSession((s) => s.account);
+  const picked = useSession((s) => !!s.profile);
+  // Từ màn chọn hồ sơ còn mở được Tạo hồ sơ và Quản lý hồ sơ, trừ khi phải nhập mã trước (FR-015-13).
+  const locked = usePasscode((s) => s.beforeSelect && (!!s.code || !s.known));
+  const to = !account ? (kids && !/^\/login/.test(path) ? '/login' : null) : picked || /^\/(login\/|who-is-watching)/.test(path) || (!locked && /^\/profiles/.test(path)) ? null : '/who-is-watching';
+  useEffect(() => {
+    if (!to) return;
+    // Chờ một nhịp: xoá hồ sơ đang dùng thì trang đó tự mở màn chọn hồ sơ.
+    const timer = setTimeout(() => router.replace(to), 250);
+    return () => clearTimeout(timer);
+  }, [to, path, router]);
+  return !!to;
 }
 
 function Ask({ request }: { request: NonNullable<ReturnType<typeof usePasscode.getState>['request']> }) {

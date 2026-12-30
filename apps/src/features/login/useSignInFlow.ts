@@ -5,6 +5,7 @@ import { AuthError, HOTLINE } from '@/api/auth';
 import { ApiError } from '@/api/mock';
 import { showToast } from '@/components/ELGlassToast';
 import { cancelLogin, finishLogin } from '@/stores/login';
+import { usePasscode } from '@/stores/passcode';
 import { sampleAccount, useSession } from '@/stores/session';
 import { signinDemo, useSignIn } from '@/stores/signin';
 import type { NoteAction } from './SFNote';
@@ -41,8 +42,8 @@ export function useSignInFlow() {
       useSession.getState().signIn({ ...account, profiles });
       useSignIn.getState().set({ otp: null, kids: null });
       showToast({ title: message, kind: 'success' });
-      // Màn chọn hồ sơ đóng rồi mới gọi finishLogin().
-      if (profiles.length > 1) return router.replace({ pathname: '/who-is-watching', params: { next: '1' } });
+      // Màn chọn hồ sơ đóng rồi mới gọi finishLogin(). Hết phiên ở hồ sơ trẻ em thì một hồ sơ cũng phải chọn, để hỏi mã (FR-015-14).
+      if (profiles.length > 1 || (!isNew && usePasscode.getState().beforeSelect)) return router.replace({ pathname: '/who-is-watching', params: { next: '1' } });
       useSession.getState().selectProfile(profiles[0].id);
       close();
       // Màn đăng nhập trượt xuống xong mới làm tiếp việc vừa bấm.

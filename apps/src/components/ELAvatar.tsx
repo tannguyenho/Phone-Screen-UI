@@ -39,7 +39,7 @@ export function ELAvatar({ avatar, kids, size = 36 }: { avatar: number; kids?: b
         <Circle cx={50} cy={50} r={50} fill={`url(#${id})`} />
         <G>{face}</G>
       </Svg>
-      {kids && size >= 64 && <View style={styles.kids}><ELBadge label="Trẻ em" kind="light" /></View>}
+      {kids && <View style={[styles.kids, size < 64 && styles.tight]}><ELBadge label="Trẻ em" kind="light" /></View>}
     </View>
   );
 }
@@ -47,4 +47,6 @@ export function ELAvatar({ avatar, kids, size = 36 }: { avatar: number; kids?: b
 const styles = StyleSheet.create({
   round: { borderRadius: radius.pill },
   kids: { position: 'absolute', left: 0, right: 0, bottom: -4, alignItems: 'center' },
+  // Ảnh nhỏ ở đầu trang: nhãn rộng hơn ảnh nên được lấn ra hai bên.
+  tight: { left: -12, right: -12, bottom: -8 },
 });

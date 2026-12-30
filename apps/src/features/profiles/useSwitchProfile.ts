@@ -61,10 +61,12 @@ export function useSwitchProfile(next?: boolean) {
         if (!(failed instanceof ApiError && failed.code === 'OFFLINE' && used.includes(target.id))) throw failed;
       }
       usePlayback.getState().stop();
+      // Máy vừa hết phiên ở hồ sơ trẻ em thì vào Trang chủ, không về chỗ cũ (FR-015-08).
+      const { beforeSelect } = usePasscode.getState();
       usePasscode.setState({ beforeSelect: false });
       useProfiles.setState({ used: [...new Set([...used, target.id])], removed: false });
       session.selectProfile(target.id);
-      if (next) {
+      if (next && !beforeSelect) {
         back();
         // Màn chọn hồ sơ đóng xong mới làm tiếp việc vừa bấm.
         return void setTimeout(finishLogin, 400);
@@ -94,5 +96,5 @@ export function useSwitchProfile(next?: boolean) {
     if (profile?.isKids || (usePasscode.getState().beforeSelect && !target.isKids)) askPasscode(WHY_LEAVE, () => void enter(target));
     else void enter(target);
   };
-  return { choose, enter, busy, error };
+  return { choose, busy, error };
 }

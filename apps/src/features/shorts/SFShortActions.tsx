@@ -26,7 +26,7 @@ export function SFShortActions({ card, episode }: { card: ShortCard; episode: nu
       // Khách bấm rồi mới đăng nhập mà hồ sơ đã thích từ trước thì giữ nguyên (FR-041-07).
       if (justSignedIn && useLibrary.getState().reactions[card.id] === 'like') return;
       useLibrary.getState().react(card.id, 'like');
-    });
+    }, card.id);
   // Bảng chia sẻ mở thì video dừng, đóng thì phát tiếp (FR-059-11). Phim ngắn gửi đúng tập đang xem (FR-060-10).
   const send = async () => {
     const was = useShorts.getState().playing;

@@ -21,7 +21,7 @@ export function useProfileForm(profile: ProfileDetail | undefined, onDone: () =>
   const router = useRouter();
   const { push } = useOpen();
   const startOver = useStartOver();
-  const { enter } = useSwitchProfile();
+  const { choose } = useSwitchProfile();
   const profiles = useSession((s) => s.account?.profiles ?? NONE);
   const others = profiles.filter((p) => p.id !== profile?.id);
   const avatars = useLoad(loadAvatars, []);
@@ -66,7 +66,8 @@ export function useProfileForm(profile: ProfileDetail | undefined, onDone: () =>
   const save = (list: Profile[]) => useSession.getState().saveProfiles(list);
 
   const created = (made: ProfileDetail) => {
-    const told = () => showToast({ title: `Đã tạo hồ sơ ${made.name}.`, kind: 'success', actionLabel: 'Dùng hồ sơ này', onAction: () => void enter(made) });
+    // Thông báo còn trên màn khi máy đã sang hồ sơ trẻ em, nên nút này cũng phải qua bước hỏi mã.
+    const told = () => showToast({ title: `Đã tạo hồ sơ ${made.name}.`, kind: 'success', actionLabel: 'Dùng hồ sơ này', onAction: () => choose(made) });
     if (made.isKids && !usePasscode.getState().code) invite(told);
     else told();
   };
@@ -164,6 +165,8 @@ export function useProfileForm(profile: ProfileDetail | undefined, onDone: () =>
       setNameError(undefined);
       change({ name: letters(text).slice(0, NAME_LIMIT).join('') });
     },
+    /** Rời ô tên khi còn trống thì báo (ER-013-01). */
+    leaveName: () => setTyped(true),
     setAvatar: (avatar: number) => change({ avatar }),
     setKids,
     toggleGenre: (id: string) => {

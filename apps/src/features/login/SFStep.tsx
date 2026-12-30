@@ -7,6 +7,8 @@ import { ELText } from '@/components/ELText';
 import { TPPage } from '@/components/TPPage';
 import { useChrome } from '@/hooks/useChrome';
 import { useLayout } from '@/hooks/useLayout';
+import { SFGate } from '@/features/profiles/SFGate';
+import { useViewer } from '@/stores/session';
 import { useSignIn } from '@/stores/signin';
 import { MAX_FORM, space } from '@/theme';
 import { SFPosterWall } from './SFPosterWall';
@@ -25,12 +27,15 @@ export type SFStepProps = {
   /** Việc của nút quay lại và nút Đóng, khi màn phải hỏi trước lúc thoát. */
   onBack?: () => void;
   onLeave?: () => void;
+  /** Màn hồ sơ trẻ em cũng dùng. Các bước đăng nhập thì không: đăng nhập lại là lối ra khỏi hồ sơ trẻ em mà không qua mã. */
+  kids?: boolean;
   children: ReactNode;
 };
 
 /** Khung của mọi bước đăng nhập. iPhone: biểu mẫu từ trên xuống. iPad: một khung kính giữa màn, trên tường poster. */
-export function SFStep({ title, text, first, logo, gate, onBack, onLeave, children }: SFStepProps) {
+export function SFStep({ title, text, first, logo, gate, onBack, onLeave, kids, children }: SFStepProps) {
   const { leave } = useSignInFlow();
+  const blocked = useViewer() === 'kids' && !kids;
   const { wide, height, gutter } = useLayout();
   const { top } = useChrome();
   const locked = useSignIn((s) => !!s.kids);
@@ -38,6 +43,7 @@ export function SFStep({ title, text, first, logo, gate, onBack, onLeave, childr
   const [above, setAbove] = useState(0);
   // Tường poster dừng ngay sau logo, để tên màn và biểu mẫu nằm trên nền trơn.
   const wall = wide ? height : top + 52 + above + 64;
+  if (blocked) return <SFGate title="Đăng nhập" invite="">{null}</SFGate>;
   const body = (
     <>
       {logo && <ELImage source="brand/mytv-white" ratio={400 / 96} fit="contain" alt="MyTV" style={styles.logo} />}

@@ -26,7 +26,8 @@ export function SFWho({ next }: { next: boolean }) {
   const viewer = useViewer();
   const { account, profile, signOut } = useSession();
   const removed = useProfiles((s) => s.removed);
-  const beforeSelect = usePasscode((s) => s.beforeSelect);
+  // Chưa đặt mã thì không có gì phải giữ (FR-015-14).
+  const beforeSelect = usePasscode((s) => s.beforeSelect && (!!s.code || !s.known));
   const load = useLoad(loadProfiles, []);
   const { choose, busy, error } = useSwitchProfile(next);
   const size = useAvatarSize();

@@ -1,7 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import type { AccessAction } from '@/lib/access';
+import { findTitle, isForKids } from '@/api/catalog';
+import { ask } from '@/stores/ask';
 import { requireLogin } from '@/stores/login';
+import { useSession } from '@/stores/session';
 import type { ContentCard } from '@/types/content';
 
 let last = 0;
@@ -39,8 +42,16 @@ export function useOpen() {
         else if (action === 'downloads') push('/downloads');
         else if (action === 'login') requireLogin('Đăng nhập để xem nội dung này.', login, () => push('/player/[id]', { id }));
       },
-      /** Đã đăng nhập thì làm luôn, khách thì mời đăng nhập bằng câu `invite`. */
-      withLogin: (invite: string, then: (justSignedIn: boolean) => void) => requireLogin(invite, login, then),
+      /**
+       * Đã đăng nhập thì làm luôn, khách thì mời đăng nhập bằng câu `invite`.
+       * Có `contentId` mà khách vừa chọn hồ sơ trẻ em thì chỉ làm tiếp với phim cho trẻ em (FR-002-19).
+       */
+      withLogin: (invite: string, then: (justSignedIn: boolean) => void, contentId?: string) =>
+        requireLogin(invite, login, (justSignedIn) => {
+          const title = contentId && findTitle(contentId);
+          if (!justSignedIn || !contentId || !useSession.getState().profile?.isKids || (title && isForKids(title))) return then(justSignedIn);
+          ask({ title: 'Nội dung này không dành cho hồ sơ trẻ em.', confirmLabel: 'Đổi hồ sơ', cancelLabel: 'Về trang chủ', onConfirm: () => push('/who-is-watching'), onCancel: () => router.replace('/') });
+        }),
     };
   }, [router]);
 }

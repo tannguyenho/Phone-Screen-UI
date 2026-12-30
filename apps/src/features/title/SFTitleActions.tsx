@@ -40,7 +40,7 @@ export function SFTitleActions({ title }: { title: Title }) {
       void writeLibrary(() => choose(title.id, value), value === 'like' ? 'Cần có mạng để thích phim.' : 'Cần có mạng để ghi lựa chọn này.', 'Chưa ghi được lựa chọn của bạn.', () => {
         if (!had) showToast({ title: value === 'like' ? 'Đã thích. MyTV sẽ gợi ý thêm nội dung như thế này.' : 'Đã ghi nhận. MyTV sẽ bớt gợi ý nội dung như thế này.' });
       });
-    });
+    }, title.id);
   const download = () => useDownloads.setState({ request: { titleId: title.id, episode: null } });
 
   const likes = title.likeCount === null ? 0 : title.likeCount + (mine === 'like' ? 1 : 0);

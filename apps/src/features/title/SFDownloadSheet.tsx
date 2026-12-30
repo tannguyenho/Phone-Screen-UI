@@ -56,7 +56,7 @@ export function SFDownloadSheet({ title }: { title: Title }) {
       close();
       ask({ title: 'Tải xuống cần gói xem trọn nội dung này. Xem thử thì chưa tải được.', confirmLabel: kids ? 'Đã hiểu' : 'Xem gói', cancelLabel: kids ? undefined : 'Để sau', onConfirm: () => !kids && open.push('/packages', { for: title.id }) });
     };
-    open.withLogin('Đăng nhập để tải phim này về máy.', begin);
+    open.withLogin('Đăng nhập để tải phim này về máy.', begin, title.id);
     // Khách bấm Để sau thì hộp hỏi tự đóng; lần bấm sau là một lời gọi mới.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [request]);
@@ -163,7 +163,7 @@ function EpisodePicker({ title, chosen, onChange }: { title: Title; chosen: numb
   return (
     <View style={styles.group}>
       <View style={styles.head}>
-        <ELText variant="subheadline" weight="600" style={styles.track}>Tập</ELText>
+        <ELText variant="subheadline" weight="600" style={styles.grow}>Tập</ELText>
         <ELGlassButton label={whole ? 'Bỏ chọn' : 'Chọn cả khoảng'} dense quiet disabled={!open.length} onPress={() => onChange(whole ? chosen.filter((n) => !open.includes(n)) : [...new Set([...chosen, ...open])])} />
       </View>
       {starts.length > 1 && (
@@ -187,4 +187,5 @@ const styles = StyleSheet.create({
   number: { minWidth: 48 },
   tracks: { flexDirection: 'row', flexWrap: 'wrap', gap: space[3] },
   track: { flex: 1, minWidth: 140 },
+  grow: { flex: 1 },
 });

@@ -35,7 +35,7 @@ export function SFProfileFields({ form, profile }: { form: ProfileForm; profile?
         )}
       </View>
 
-      <View>
+      <View onBlur={form.leaveName}>
         <ELGlassInput label="Tên hồ sơ" value={input.name} onChangeText={form.setName} error={form.nameError} onSubmit={form.submit} />
         <View style={styles.count}><ELText variant="footnote" tone="object-secondary" accessibilityLabel={`${form.count} trên ${NAME_LIMIT} ký tự`}>{`${form.count}/${NAME_LIMIT}`}</ELText></View>
       </View>
@@ -44,11 +44,13 @@ export function SFProfileFields({ form, profile }: { form: ProfileForm; profile?
         <ELGlassSwitch
           key={form.refused}
           label="Hồ sơ trẻ em"
-          description={profile?.isDefault ? 'Đây là hồ sơ mặc định của tài khoản, không xoá được và không chuyển thành hồ sơ trẻ em được.' : 'Chỉ hiện nội dung cho trẻ em. Không có quảng cáo, không mua được gói.'}
+          description={profile?.isDefault ? undefined : 'Chỉ hiện nội dung cho trẻ em. Không có quảng cáo, không mua được gói.'}
           checked={input.isKids}
           onChange={form.setKids}
           disabled={profile?.isDefault}
         />
+        {/* Nằm ngoài công tắc: công tắc đang tắt làm mờ cả chữ của nó. */}
+        {profile?.isDefault && <ELText variant="footnote" tone="object-secondary" style={styles.why}>Đây là hồ sơ mặc định của tài khoản, không xoá được và không chuyển thành hồ sơ trẻ em được.</ELText>}
       </View>
 
       {!input.isKids && !form.skipped && (
@@ -98,6 +100,7 @@ const styles = StyleSheet.create({
   line: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   count: { position: 'absolute', right: 0, top: 2 },
   block: { paddingVertical: space[1], paddingHorizontal: space[4], borderRadius: radius.panel, backgroundColor: colors['bg-layer-2'] },
+  why: { paddingBottom: space[3] },
   genres: { gap: space[3] },
   head: { gap: space[1] },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },

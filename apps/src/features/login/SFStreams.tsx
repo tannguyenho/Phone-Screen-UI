@@ -45,7 +45,7 @@ export function SFStreams() {
   };
 
   return (
-    <SFStep first onLeave={back} title="Đang xem trên máy khác" text={data ? explain(data) : undefined}>
+    <SFStep first kids onLeave={back} title="Đang xem trên máy khác" text={data ? explain(data) : undefined}>
       {data ? (
         <>
           <View accessibilityRole={data.items.length > 1 ? 'radiogroup' : undefined} style={styles.list}>
