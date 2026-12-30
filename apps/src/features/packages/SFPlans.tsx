@@ -41,8 +41,8 @@ function List({ data, contentId, gone, reload }: { data: PlanList; contentId?: s
   const open = useOpen();
   const { gutter, wide } = useLayout();
   const big = useTextScale() >= 1.4;
-  const action = usePlanAction(contentId);
   const [period, setPeriod] = useState<Period>('MONTH_1');
+  const action = usePlanAction(contentId, period);
   const [picking, setPicking] = useState(false);
   const { items, content, isStale } = data;
   const relations = items.map((plan) => action(plan).relation);
@@ -57,7 +57,7 @@ function List({ data, contentId, gone, reload }: { data: PlanList; contentId?: s
       {noPrice && <SFNote text="Chưa lấy được giá từ Apple." actions={[{ label: 'Thử lại', icon: 'refresh', onPress: () => void reload() }]} />}
       {top && <SFNote kind="info" text="Bạn đang dùng gói cao nhất." actions={[{ label: 'Quản lý gói', onPress: () => open.push('/subscription') }]} />}
       {content && <ELText tone="object-secondary">{`Chọn gói để xem "${content.title}". Các gói xem được đứng đầu.`}</ELText>}
-      <ELGlassTabs options={(['DAY_7', 'MONTH_1'] as const).map((key) => ({ key, label: PERIOD[key] }))} value={period} onChange={setPeriod} accessibilityLabel="Chu kỳ" style={wide && styles.tabs} />
+      {!isStale && !noPrice && <ELGlassTabs options={(['DAY_7', 'MONTH_1'] as const).map((key) => ({ key, label: PERIOD[key] }))} value={period} onChange={setPeriod} accessibilityLabel="Chu kỳ" style={wide && styles.tabs} />}
       <View style={[styles.cards, wide && !big && styles.columns]}>
         {items.map((plan) => (
           <Card key={plan.id} plan={plan} period={period} title={content?.title} best={plan.id === best} blocked={isStale || noPrice} action={action(plan)} column={wide && !big} />

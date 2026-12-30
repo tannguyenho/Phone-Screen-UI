@@ -125,7 +125,6 @@ export function getPage(slug: string): Promise<Page> {
     rails: [
       rail('trending', 'Thịnh hành', 'poster', ['nguoi-thua-ke', 'kill-me-heal-me', 'bao-ve-phuong-thanh-chu', 'co-nang-xinh-dep', 'ong-hoang-mua-sam', 'tieng-set-trong-mua', 'hospital-playlist', 'khuc-bien-tau-anh-trang']),
       { ...rail('top10-series', 'Top 10 Phim bộ', 'ranked', from((t) => t.type === 'series').slice(0, 10)), updatedAt: fromNow(-26 * 60) },
-      { ...rail('top10-movie', 'Top 10 Phim lẻ', 'ranked', from((t) => t.type === 'movie').slice(0, 10)), updatedAt: fromNow(-26 * 60) },
       rail('editorial', 'MyTV đề xuất', 'wide', ['anh-la-ngoai-le-cua-em', 'tam-sinh-tam-the', 'bo-khong-can-con-gai', 'kings-war', 'chien-dich-hoang-kim']),
       ...(account
         ? [

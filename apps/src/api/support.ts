@@ -59,8 +59,8 @@ const GROUPS: ArticleGroup[] = [
     name: 'Gói và thanh toán',
     articles: [
       { id: 'hlp_plan_1', question: 'Xem ngày hết hạn của gói ở đâu?', steps: ['Vào Tài khoản, bấm vào tên gói.', 'Ngày hết hạn và cách gia hạn nằm ở đầu trang.'], action: go('Mở Quản lý gói', 'SUBSCRIPTION') },
-      { id: 'hlp_plan_2', question: 'Huỷ gia hạn gói mua qua Apple thế nào?', steps: ['Mở Quản lý gói, bấm Huỷ gia hạn.', 'Xác nhận trong trang gói đăng ký của Apple.', 'Gói vẫn dùng được tới hết ngày đã trả tiền.'], action: go('Mở Quản lý gói', 'SUBSCRIPTION') },
-      { id: 'hlp_plan_3', question: 'Các gói khác nhau thế nào?', steps: ['Mở trang Các gói.', 'Bấm So sánh để xem số kênh, chất lượng hình và số máy xem cùng lúc.'], action: go('Xem các gói', 'PLANS', false) },
+      { id: 'hlp_plan_2', question: 'Huỷ gia hạn gói mua qua Apple thế nào?', steps: ['Mở Quản lý gói, bấm Huỷ hoặc đổi gói.', 'Xác nhận trong trang gói đăng ký của Apple.', 'Gói vẫn dùng được tới hết ngày đã trả tiền.'], action: go('Mở Quản lý gói', 'SUBSCRIPTION') },
+      { id: 'hlp_plan_3', question: 'Các gói khác nhau thế nào?', steps: ['Mở trang Các gói.', 'Bấm So sánh các gói để xem số kênh, chất lượng hình và số máy xem cùng lúc.'], action: go('Xem các gói', 'PLANS', false) },
     ],
   },
   {
@@ -69,7 +69,7 @@ const GROUPS: ArticleGroup[] = [
     articles: [
       { id: 'hlp_play_1', question: 'Hình bị mờ hoặc hay dừng?', steps: ['Kiểm tra Wi-Fi hoặc dữ liệu di động.', 'Trong trình phát, mở Chất lượng rồi chọn Tự động.', 'Xem bằng dữ liệu di động thì kiểm tra mức tối đa trong Cài đặt.'], action: go('Mở Cài đặt', 'SETTINGS', false) },
       { id: 'hlp_play_2', question: 'Tắt tự phát tập kế ở đâu?', steps: ['Vào Tài khoản, chọn Cài đặt.', 'Ở nhóm Phát, tắt Tự phát tập kế.'], action: go('Mở Cài đặt', 'SETTINGS', false) },
-      { id: 'hlp_play_3', question: 'Bật phụ đề hoặc thuyết minh thế nào?', steps: ['Trong trình phát, bấm Phụ đề và âm thanh.', 'Chọn loại bạn muốn. Lần xem sau MyTV dùng lại lựa chọn này.'], action: null },
+      { id: 'hlp_play_3', question: 'Bật phụ đề hoặc thuyết minh thế nào?', steps: ['Trong trình phát, bấm Âm thanh và phụ đề.', 'Chọn loại bạn muốn. Lần xem sau MyTV dùng lại lựa chọn này.'], action: null },
     ],
   },
   {

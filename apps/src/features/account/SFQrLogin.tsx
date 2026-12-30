@@ -76,7 +76,7 @@ function Scan() {
       if (reason === 'DEVICE_LIMIT_REACHED') {
         setNote(null);
         setFull({ code, devices: await getDevices() });
-      } else if (reason === 'QR_EXPIRED') setNote({ text: `Mã đã hết hạn. Lấy mã mới trên ${what}.`, actions: [again] });
+      } else if (reason === 'QR_EXPIRED') setNote({ text: `Mã đã hết hạn. Lấy mã mới trên ${what}.`, actions: [{ ...again, label: 'Quét mã mới' }] });
       else setNote(commonError(error, () => void approve(code)));
     }
     setStage('asking');
@@ -117,7 +117,7 @@ function Scan() {
       if (!alive.current) return;
       if (useSession.getState().account && code.type === 'PHONE_LOGIN') {
         setStage('asking');
-        setNote({ text: 'Máy này đã đăng nhập rồi. Mã này không dùng để đăng nhập TV.', actions: [again, { label: 'Chuyển tài khoản', icon: 'switch', onPress: () => (watchSwitch(), open.login()) }] });
+        setNote({ text: 'Máy này đã đăng nhập rồi. Mã này không dùng để đăng nhập TV.', actions: [{ ...again, label: 'Quét mã khác' }, { label: 'Chuyển tài khoản', icon: 'switch', onPress: () => (watchSwitch(), open.login()) }] });
       } else if (useSession.getState().account) question(code);
       else {
         setStage('asking');

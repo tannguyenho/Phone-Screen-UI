@@ -6,6 +6,7 @@ import { useDownloads } from '@/stores/downloads';
 import { useLibrary } from '@/stores/library';
 import { usePasscode } from '@/stores/passcode';
 import { usePlayback } from '@/stores/playback';
+import { useHistory } from '@/stores/search';
 import { useSession } from '@/stores/session';
 import { useSignIn } from '@/stores/signin';
 import { useTv } from '@/stores/tv';
@@ -21,6 +22,7 @@ function clearLocal() {
   useDownloads.setState({ items: [], request: null });
   useTv.setState({ reminders: [], memory: {} });
   useLibrary.setState({ reminders: [] });
+  useHistory.setState((s) => ({ byProfile: { guest: s.byProfile.guest } }));
   usePasscode.setState({ code: null, level: null, opened: false });
 }
 

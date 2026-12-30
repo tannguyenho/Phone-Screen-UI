@@ -8,6 +8,7 @@ import { TPPage } from '@/components/TPPage';
 import { useLayout } from '@/hooks/useLayout';
 import { useTextScale } from '@/hooks/useTextScale';
 import { price } from '@/lib/format';
+import { useSession } from '@/stores/session';
 import { colors, radius, space } from '@/theme';
 import type { Plan } from '@/types/plans';
 import { SFGate } from './SFGate';
@@ -16,8 +17,9 @@ import { benefitsOf, EACH, type Benefit } from './words';
 
 const GAP = space[4];
 
-const rowsOf = (plan: Plan): Benefit[] => {
-  const prices = plan.products.flatMap((item) => (item.price === null ? [] : [`${price(item.price)} ${EACH[item.period]}`]));
+/** `fresh` là người chưa có gói: chỉ họ có giá kỳ đầu của Apple. */
+const rowsOf = (plan: Plan, fresh: boolean): Benefit[] => {
+  const prices = plan.products.flatMap((item) => (item.price === null ? [] : [fresh && item.introPrice ? `${price(item.introPrice)} tháng đầu, sau đó ${price(item.price)} ${EACH[item.period]}` : `${price(item.price)} ${EACH[item.period]}`]));
   return [...(prices.length ? [{ key: 'price', name: 'Giá', has: prices.join('\n') }] : []), ...benefitsOf(plan).map((row) => ({ ...row, has: row.cell ?? row.has }))];
 };
 
@@ -28,6 +30,7 @@ export function SFCompare({ ids, contentId }: { ids?: string[]; contentId?: stri
   const load = usePlans(contentId);
   const action = usePlanAction(contentId);
   const [x] = useState(() => new Animated.Value(0));
+  const fresh = useSession((s) => !s.account?.plan || s.account.plan.isExpired);
   const plans = (load.data?.items ?? []).filter((plan) => !ids || ids.includes(plan.id));
   const inner = width - gutter * 2;
   // iPhone cầm dọc thấy trọn hai gói, và một chút của gói thứ ba để biết còn vuốt được.
@@ -67,7 +70,7 @@ export function SFCompare({ ids, contentId }: { ids?: string[]; contentId?: stri
                 {plans.map((plan) => (
                   <View key={plan.id} style={styles.card}>
                     <ELText variant="title2" heading>{plan.name}</ELText>
-                    {rowsOf(plan).map((row) => <View key={row.key}><ELText variant="footnote" tone="object-secondary">{row.name}</ELText><Cell row={row} strong /></View>)}
+                    {rowsOf(plan, fresh).map((row) => <View key={row.key}><ELText variant="footnote" tone="object-secondary">{row.name}</ELText><Cell row={row} strong /></View>)}
                     {head(plan)}
                   </View>
                 ))}
@@ -75,8 +78,8 @@ export function SFCompare({ ids, contentId }: { ids?: string[]; contentId?: stri
             ) : (
               <Animated.ScrollView horizontal scrollEnabled={shown < plans.length} showsHorizontalScrollIndicator={false} scrollEventThrottle={16} onScroll={Animated.event([{ nativeEvent: { contentOffset: { x } } }], { useNativeDriver: true })} style={{ marginHorizontal: gutter }}>
                 <View style={[styles.table, { width: tableWidth }]}>
-                  {rowsOf(plans[0]).map(({ key, name }) => {
-                    const cells = plans.map((plan) => rowsOf(plan).find((row) => row.key === key)!);
+                  {rowsOf(plans[0], fresh).map(({ key, name }) => {
+                    const cells = plans.map((plan) => rowsOf(plan, fresh).find((row) => row.key === key)!);
                     const differs = cells.some((cell) => cell.has !== cells[0].has || cell.lacks !== cells[0].lacks);
                     return (
                       <View key={key} style={styles.line}>

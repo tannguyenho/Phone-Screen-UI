@@ -32,7 +32,7 @@ export function SFFeedback({ visible, onClose }: { visible: boolean; onClose: ()
       <View style={styles.form}>
         <ELGlassInput label="Góp ý của bạn" value={text} onChangeText={(t) => (setText(t), setState('idle'))} placeholder="Ví dụ phụ đề bị trễ" maxLength={500} error={state === 'empty' ? 'Nhập góp ý trước khi gửi.' : undefined} disabled={state === 'busy'} />
         <ELGlassCheckbox label="Kèm thông tin máy" description="Phiên bản app, bản iOS, loại máy và mã lỗi gần nhất." checked={withDevice} onChange={setWithDevice} />
-        {state === 'failed' && <SFNote text="Chưa gửi được góp ý. Kiểm tra mạng rồi bấm Gửi lại." />}
+        {state === 'failed' && <SFNote text="Chưa gửi được góp ý. Kiểm tra mạng rồi gửi lại." />}
       </View>
     </ELGlassSheet>
   );

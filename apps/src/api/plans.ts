@@ -47,19 +47,26 @@ export function endOf(period: Period, from = new Date().toISOString()) {
   return at.toISOString();
 }
 
+/** Gói thiếu gì để xem nội dung này trên máy đang cầm; null là không hỏi về nội dung nào, '' là xem được. */
+export function missingIn(plan: Pick<Plan, 'id' | 'deviceTypes'>, contentId: string | undefined, tablet: boolean): Plan['missing'] {
+  const id = contentId && (titleOfClip(contentId) ?? contentId);
+  if (!id || !sourceOf(id)) return null;
+  const need = entitlementOf(id, accessOf(id), null).requiredPlans;
+  if (need.length && !need.some((item) => item.id === plan.id)) return 'CONTENT';
+  return plan.deviceTypes.includes(tablet ? 'TABLET' : 'PHONE') ? '' : 'DEVICE_TYPE';
+}
+
 /** Các gói đang bán (API-066-01) kèm giá của App Store. Mất mạng thì trả bản lần trước, không có giá. */
 export async function getPlans(contentId: string | undefined, tablet: boolean): Promise<PlanList> {
   const id = contentId && (titleOfClip(contentId) ?? contentId);
   const source = id ? sourceOf(id) : null;
-  const need = id && source ? entitlementOf(id, accessOf(id), null).requiredPlans.map((plan) => plan.id) : [];
   const stale = demo.net === 'offline';
   const items = PLANS.map((plan): Plan => {
-    const has = !need.length || need.includes(plan.id);
     return {
       ...plan,
       channelCount: countOf(plan.id),
       products: plan.products.map((item) => (stale || state === 'noprice' ? { ...item, price: null, introPrice: null } : item)),
-      missing: !source ? null : !has ? 'CONTENT' : plan.deviceTypes.includes(tablet ? 'TABLET' : 'PHONE') ? '' : 'DEVICE_TYPE',
+      missing: missingIn(plan, contentId, tablet),
     };
   });
   // Gói xem được đứng đầu, trong mỗi phần gói rẻ trước (FR-066-03).
@@ -166,16 +173,20 @@ export async function getTransactions(cursor = 0): Promise<TransactionPage> {
     ? [{ id: 'txn_wait', transactionCode: pending.transactionCode, createdAt: pending.createdAt, planName: pending.planName, period: pending.period, price: priceOf(pending.planId, pending.period), status: pending.status === 'PENDING_APPROVAL' ? 'PENDING_APPROVAL' : 'PROCESSING', source: 'APPLE' }]
     : [];
   const past = demo.persona === 'free' || demo.persona === 'guest' ? 0 : 26;
+  const mine = useSession.getState().account?.plan;
+  // Mỗi tháng một lần, lần gần nhất khớp với kỳ của gói; gói đã hết hạn thì không có lần nào sau ngày hết hạn.
+  const latest = mine?.isExpired ? 41 : 1;
   const old = Array.from({ length: past }, (_, i): Transaction => {
     // Hai giao dịch cũ nhất mua ngoài Apple, hệ thống không giữ đủ thông tin.
     const web = i >= past - 2;
+    const max = i === 0 && !history.length ? mine?.id === 'plan_vip_max' : i % 5 === 3;
     return {
       id: `txn_${900 - i}`,
       transactionCode: `TX-${7300 - i * 37}-${900 - i}`,
-      createdAt: dayAt(-1 - i * 15, i % 2 ? '08:15' : '20:30'),
-      planName: i % 5 === 3 ? 'Gói VIP Max' : 'Gói VIP',
-      period: web ? null : i % 5 === 3 ? 'DAY_7' : 'MONTH_1',
-      price: web ? null : i % 5 === 3 ? 22_000 : 29_000,
+      createdAt: dayAt(-latest - i * 30, i % 2 ? '08:15' : '20:30'),
+      planName: max ? 'Gói VIP Max' : 'Gói VIP',
+      period: web ? null : max && i ? 'DAY_7' : 'MONTH_1',
+      price: web ? null : max ? (i ? 22_000 : 59_000) : 29_000,
       status: i === 1 ? 'REFUNDED' : i === 4 ? 'FAILED' : 'SUCCESS',
       source: web ? 'WEBSITE' : 'APPLE',
     };

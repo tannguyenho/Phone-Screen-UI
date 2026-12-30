@@ -63,7 +63,7 @@ function Confirm({ plan, list, contentId, period: wanted, paying: startPaying, r
   const [channels, setChannels] = useState(false);
 
   const product = plan.products.find((item) => item.period === period) ?? plan.products[0];
-  const intro = now ? null : product.introPrice;
+  const intro = active ? null : product.introPrice;
   const nowRank = now ? (planOf(now.id)?.rank ?? 0) : 0;
   const change = !now ? 'NEW' : plan.rank > nowRank ? 'UPGRADE' : plan.rank < nowRank ? 'DOWNGRADE' : period === usedPeriod ? 'SAME' : 'PERIOD';
   const later = change === 'DOWNGRADE' || change === 'PERIOD';
@@ -145,7 +145,7 @@ function Confirm({ plan, list, contentId, period: wanted, paying: startPaying, r
           <View accessibilityRole="radiogroup" accessibilityLabel="Chu kỳ" style={styles.periods}>
             {plan.products.map((item) => {
               const on = item.period === product.period;
-              const first = now ? null : item.introPrice;
+              const first = active ? null : item.introPrice;
               return (
                 <Pressable key={item.period} onPress={() => (setPeriod(item.period), setNote(null))} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${PERIOD[item.period]}, ${price(first ?? item.price!)}${first ? `, sau đó ${price(item.price!)} ${EACH[item.period]}` : ''}`} style={styles.period}>
                   <ELGlassSurface kind="panel" rounded="panel" style={[styles.box, on && styles.on]}>

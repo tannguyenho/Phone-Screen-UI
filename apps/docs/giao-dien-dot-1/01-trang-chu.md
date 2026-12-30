@@ -24,7 +24,7 @@ file Figma "Trang chủ": Đề xuất `40741:1507`, Phim bộ `40744:4437`, Dan
 
 ## Màn
 
-- `/`: đầu trang và thanh danh mục nằm trên banner, cuộn thì có nền mờ phía sau. Banner tan vào nền. Các dải theo thứ tự FR-022. Hai dải Top 10 có ngày cập nhật. Dải sự kiện có nút nhắc.
+- `/`: đầu trang và thanh danh mục nằm trên banner, cuộn thì có nền mờ phía sau. Banner tan vào nền. Các dải theo thứ tự FR-022. Một dải Top 10 Phim bộ có ngày cập nhật; Top 10 Phim lẻ nằm ở tab Phim truyện. Dải sự kiện có nút nhắc.
 
 ## Nối màn
 

@@ -1,6 +1,9 @@
 import Constants from 'expo-constants';
+import { useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { accountName, logout } from '@/api/account';
+import { getSubscription } from '@/api/plans';
 import { ELAvatar } from '@/components/ELAvatar';
 import { ELGlassButton } from '@/components/ELGlassButton';
 import { showToast } from '@/components/ELGlassToast';
@@ -8,7 +11,9 @@ import { ELIcon } from '@/components/ELIcon';
 import { ELText } from '@/components/ELText';
 import { MCRow, MCRowGroup } from '@/components/MCRow';
 import { TPPage } from '@/components/TPPage';
+import { SFNote } from '@/features/login/SFNote';
 import { useLayout } from '@/hooks/useLayout';
+import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
 import { fullDate, maskPhone } from '@/lib/format';
 import { ask } from '@/stores/ask';
@@ -136,11 +141,23 @@ function Guest() {
 function Plan() {
   const open = useOpen();
   const plan = useSession((s) => s.account?.plan);
+  const { data, reload } = useLoad(getSubscription, [plan]);
+  useFocusEffect(useCallback(() => void reload(), [reload]));
   if (plan && !plan.isExpired) {
+    const item = data?.items.find((x) => x.planId === plan.id);
     return (
-      <MCRowGroup>
-        <MCRow icon="crown" label={plan.name} description={`Hết hạn ngày ${fullDate(plan.expiresAt)}`} onPress={() => open.push('/subscription')} />
-      </MCRowGroup>
+      <View style={styles.group}>
+        {/* Apple chưa thu được tiền gia hạn thì báo ngay ở đây (TB-068-02). */}
+        {item?.paymentDueAt && (
+          <SFNote
+            text={`Apple chưa thu được tiền gia hạn ${plan.name.replace('Gói', 'gói')}. Cập nhật cách thanh toán trước ${fullDate(item.paymentDueAt)} để không mất gói.`}
+            actions={[{ label: 'Cập nhật thanh toán', onPress: () => open.push('/subscription/cancel') }]}
+          />
+        )}
+        <MCRowGroup>
+          <MCRow icon="crown" label={plan.name} description={item?.paymentDueAt ? 'Đang chờ thanh toán' : `${item?.autoRenew === false ? 'Dùng tới' : 'Gia hạn'} ngày ${fullDate(plan.expiresAt)}`} onPress={() => open.push('/subscription')} />
+        </MCRowGroup>
+      </View>
     );
   }
   return (
@@ -157,6 +174,7 @@ function Plan() {
 
 const styles = StyleSheet.create({
   page: { gap: space[6], paddingBottom: space[4] },
+  group: { gap: space[3] },
   who: { alignItems: 'center', gap: space[3], paddingTop: space[2] },
   names: { gap: 2 },
   middle: { alignSelf: 'center' },
