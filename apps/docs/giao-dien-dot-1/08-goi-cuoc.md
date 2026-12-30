@@ -20,6 +20,8 @@ File khác chỉ đọc.
 
 ## Figma
 
+Màn đã thiết kế lại, xếp theo luồng: [trang 08 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-9). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
+
 Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - Mua gói, file Figma "Mua gói": danh sách gói `40500:3391`, `40506:381`; chi tiết gói `40500:2684`, VIP `40791:5530`; so sánh `40501:32156`; bảng thanh toán của Apple `42452:485`; mua xong `42452:875`; bản iOS `42338:17703`.

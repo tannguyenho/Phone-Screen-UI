@@ -21,6 +21,8 @@ File khác chỉ đọc.
 
 ## Figma
 
+Màn đã thiết kế lại, xếp theo luồng: [trang 03 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-4). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
+
 Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Truyền hình": trang kênh `40417:19136`, `40417:22501`, `40417:18180`; lịch phát sóng `40417:24810`, `40417:25337`; xem lại `40417:25483`, `40417:26061`, `40417:26653`; Kênh của bạn `40417:28269`; nhắc lịch `40808:4758`; mất tín hiệu `38443:4`; icon trực tiếp `40265:438`.

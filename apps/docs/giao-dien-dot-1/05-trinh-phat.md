@@ -28,6 +28,8 @@ File khác chỉ đọc.
 
 ## Figma
 
+Màn đã thiết kế lại, xếp theo luồng: [trang 05 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-6). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
+
 Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Phim": trình phát ngang `39224:2855`, `38450:2446`; phụ đề `39585:1023`, `38450:2989`; danh sách tập `38450:2768`; độ sáng `38450:2802`; âm lượng `38450:2825`; tốc độ `38450:2848`; tuỳ chọn khác `38450:3052`; xem thử `38524:7072`.

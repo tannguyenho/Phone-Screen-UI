@@ -22,6 +22,8 @@ File khác chỉ đọc.
 
 ## Figma
 
+Màn đã thiết kế lại, xếp theo luồng: [trang 09 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-10). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
+
 Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
 - file Figma "Tài khoản": trang Tài khoản `36247:6366`, `36247:5998`; thông tin `36245:2234`; thiết bị `36280:185`; cài đặt `36247:6213`; hỗ trợ `39086:765`, `39092:1311`; xoá tài khoản `29910:240356`; QR `39434:67`.

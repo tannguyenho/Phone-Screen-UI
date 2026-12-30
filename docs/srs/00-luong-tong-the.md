@@ -2,6 +2,8 @@
 
 Trang mở đầu của bộ tài liệu: app có những màn nào, đi từ đâu tới đâu, ai xem được gì. Trang này chỉ vẽ đường đi. Luật, câu báo và lỗi nằm ở SRS của mã `F-…` ghi trong từng nút. Trang này khác SRS thì theo SRS.
 
+Màn đã vẽ theo từng luồng: file Figma, link từng nhóm ở `apps/docs/giao-dien-dot-1/TASKS.md`.
+
 ## 1. Bản đồ màn hình
 
 App có những màn nào, và từ màn này mở được màn nào?
