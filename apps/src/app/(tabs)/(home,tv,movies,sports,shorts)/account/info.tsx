@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFInfo as default } from '@/features/account/SFInfo';

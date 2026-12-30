@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFSupport as default } from '@/features/support/SFSupport';

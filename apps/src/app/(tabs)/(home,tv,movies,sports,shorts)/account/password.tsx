@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFChangePassword as default } from '@/features/account/SFChangePassword';

@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFSettings as default } from '@/features/settings/SFSettings';

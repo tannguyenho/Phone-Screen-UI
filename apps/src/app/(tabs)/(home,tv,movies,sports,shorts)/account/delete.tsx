@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFDelete as default } from '@/features/account/SFDelete';

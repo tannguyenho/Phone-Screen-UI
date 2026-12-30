@@ -63,69 +63,69 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 006-1 | Quét mã | Như F-005, thêm mã để đăng nhập điện thoại | | |
-| 006-2 | Hỏi lại trước khi đăng nhập | Cho TV, cho website, đang chờ TV, thành công, đã từ chối, không vào được, mã hết hạn | | |
-| 006-3 | Lời mời khách đăng nhập trước | Mặc định | | |
+| 006-1 | Quét mã | Như F-005, thêm mã để đăng nhập điện thoại | Đạt | |
+| 006-2 | Hỏi lại trước khi đăng nhập | Cho TV, cho website, đang chờ TV, thành công, đã từ chối, không vào được, mã hết hạn | Đạt | |
+| 006-3 | Lời mời khách đăng nhập trước | Mặc định | Đạt | |
 
 ### F-007 Quên và đổi mật khẩu
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 007-1 | Đặt mật khẩu mới | Như màn Đặt mật khẩu của F-001, bỏ ô mã giới thiệu, thêm ô Đăng xuất khỏi các thiết bị khác và lỗi trùng mật khẩu cũ | | |
-| 007-2 | Đổi mật khẩu | Trống, chưa đạt quy tắc, sẵn sàng, đang gửi, sai mật khẩu cũ, đang đếm ngược, trùng mật khẩu cũ, đã đổi xong | | |
-| 007-3 | Không có số điện thoại | Lý do và lối gọi tổng đài | | |
+| 007-1 | Đặt mật khẩu mới | Như màn Đặt mật khẩu của F-001, bỏ ô mã giới thiệu, thêm ô Đăng xuất khỏi các thiết bị khác và lỗi trùng mật khẩu cũ | Đạt | |
+| 007-2 | Đổi mật khẩu | Trống, chưa đạt quy tắc, sẵn sàng, đang gửi, sai mật khẩu cũ, đang đếm ngược, trùng mật khẩu cũ, đã đổi xong | Đạt | |
+| 007-3 | Không có số điện thoại | Lý do và lối gọi tổng đài | Đạt | |
 
 ### F-008 Thông tin tài khoản
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 008-1 | Thông tin tài khoản | Đang tải, đủ thông tin, có mục chưa cập nhật, mất mạng, không tải được | | |
-| 008-2 | Chỉnh sửa | Chưa đổi gì, có thay đổi, lỗi ở ô, đang lưu, lưu không được, hỏi lại khi rời màn | | |
+| 008-1 | Thông tin tài khoản | Đang tải, đủ thông tin, có mục chưa cập nhật, mất mạng, không tải được | Đạt | |
+| 008-2 | Chỉnh sửa | Chưa đổi gì, có thay đổi, lỗi ở ô, đang lưu, lưu không được, hỏi lại khi rời màn | Đạt | |
 
 ### F-009 Đăng xuất, chuyển tài khoản
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 009-1 | Hộp hỏi lại | Đăng xuất có nội dung tải xuống, đăng xuất không có, chuyển tài khoản có nội dung tải xuống | | |
-| 009-2 | Trang chủ sau khi rời tài khoản | Là khách, là khách và không có mạng, tài khoản mới | | |
+| 009-1 | Hộp hỏi lại | Đăng xuất có nội dung tải xuống, đăng xuất không có, chuyển tài khoản có nội dung tải xuống | Đạt | |
+| 009-2 | Trang chủ sau khi rời tài khoản | Là khách, là khách và không có mạng, tài khoản mới | Đạt | |
 
 ### F-010 Quản lý thiết bị đăng nhập
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 010-1 | Thiết bị đăng nhập | Đang tải, nhiều thiết bị, chỉ có máy này, đang gỡ, không tải được, gỡ không được, gỡ hết nhưng còn sót, quá thời hạn đăng nhập; bản mở từ lúc đăng nhập có câu giải thích ở đầu | | |
-| 010-2 | Hộp hỏi lại | Gỡ một thiết bị, gỡ hết | | |
+| 010-1 | Thiết bị đăng nhập | Đang tải, nhiều thiết bị, chỉ có máy này, đang gỡ, không tải được, gỡ không được, gỡ hết nhưng còn sót, quá thời hạn đăng nhập; bản mở từ lúc đăng nhập có câu giải thích ở đầu | Đạt | |
+| 010-2 | Hộp hỏi lại | Gỡ một thiết bị, gỡ hết | Đạt | |
 
 ### F-012 Xoá tài khoản
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 012-1 | Xoá tài khoản | Đang tải, không có gói, có gói mua qua Apple, không xoá được trong app, không tải được | | |
-| 012-2 | Xác thực | Nhập OTP theo F-001, nhập mật khẩu | | |
-| 012-3 | Hộp hỏi lần cuối | Xoá ngay, có thời gian chờ, đang xoá, không thành công, chưa rõ kết quả | | |
-| 012-4 | Đã xoá | Xoá ngay, xoá sau thời gian chờ | | |
-| 012-5 | Đăng nhập lại trong thời gian chờ | Hỏi giữ hay vẫn xoá | | |
+| 012-1 | Xoá tài khoản | Đang tải, không có gói, có gói mua qua Apple, không xoá được trong app, không tải được | Đạt | |
+| 012-2 | Xác thực | Nhập OTP theo F-001, nhập mật khẩu | Đạt | |
+| 012-3 | Hộp hỏi lần cuối | Xoá ngay, có thời gian chờ, đang xoá, không thành công, chưa rõ kết quả | Đạt | |
+| 012-4 | Đã xoá | Xoá ngay, xoá sau thời gian chờ | Đạt | |
+| 012-5 | Đăng nhập lại trong thời gian chờ | Hỏi giữ hay vẫn xoá | Đạt | |
 
 ### F-076 Cài đặt ứng dụng
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 076-1 | Cài đặt | Khách, đã đăng nhập, hồ sơ thường khi mất mạng | | |
-| 076-2 | Nhóm Phát | Giá trị mặc định, đã đổi | | |
-| 076-3 | Nhóm Tải xuống | Có bản tải, chưa có bản tải, đang xoá, xoá không hết | | |
-| 076-4 | Nhóm Thông báo | Đã cho quyền, chưa hỏi quyền, quyền đang tắt | | |
-| 076-5 | Khoá theo độ tuổi | Đang tắt, đang khoá từ một mức | | |
-| 076-6 | Phiên bản | Bản mới nhất, có bản mới | | |
-| 076-7 | Hộp hỏi | Xoá tất cả bản tải, xoá lịch sử xem, xoá bộ nhớ đệm | | |
-| 076-iPad | Bản iPad | Trên iPad, danh sách nhóm nằm bên trái, các mục của nhóm nằm bên phải. Chia đôi màn hình mà hẹp thì hiện một cột như iPhone. | | |
+| 076-1 | Cài đặt | Khách, đã đăng nhập, hồ sơ thường khi mất mạng | Đạt | |
+| 076-2 | Nhóm Phát | Giá trị mặc định, đã đổi | Đạt | |
+| 076-3 | Nhóm Tải xuống | Có bản tải, chưa có bản tải, đang xoá, xoá không hết | Đạt | |
+| 076-4 | Nhóm Thông báo | Đã cho quyền, chưa hỏi quyền, quyền đang tắt | Đạt | |
+| 076-5 | Khoá theo độ tuổi | Đang tắt, đang khoá từ một mức | Đạt | |
+| 076-6 | Phiên bản | Bản mới nhất, có bản mới | Đạt | |
+| 076-7 | Hộp hỏi | Xoá tất cả bản tải, xoá lịch sử xem, xoá bộ nhớ đệm | Đạt | |
+| 076-iPad | Bản iPad | Trên iPad, danh sách nhóm nằm bên trái, các mục của nhóm nằm bên phải. Chia đôi màn hình mà hẹp thì hiện một cột như iPhone. | Chưa: chưa xem bản chia đôi màn hình hẹp trên iPad (hai cột đã xem) | |
 
 ### F-077 Hỗ trợ dịch vụ
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 077-1 | Hỗ trợ dịch vụ | Đang tải, có mạng, mất mạng, bản lưu sẵn vì hệ thống lỗi, tổng đài ngoài giờ | | |
-| 077-2 | Câu hỏi thường gặp | Các nhóm, một câu đang mở có nút dẫn đường, đang tìm có kết quả, không có kết quả | | |
-| 077-3 | Gọi tổng đài | iPhone, máy không gọi được | | |
-| 077-4 | Thông tin máy | Đã đăng nhập có mã lỗi, khách, chưa có mã lỗi, đã sao chép | | |
-| 077-5 | Văn bản | Đang tải, đã mở, không mở được | | |
-| 077-iPad | Bản iPad | Trên iPad, các mục nằm bên trái, nội dung đang đọc nằm bên phải với bề rộng dòng chữ vừa mắt. Nút Gọi tổng đài và số tổng đài phóng theo cỡ chữ của iOS, không bị cắt. | | |
+| 077-1 | Hỗ trợ dịch vụ | Đang tải, có mạng, mất mạng, bản lưu sẵn vì hệ thống lỗi, tổng đài ngoài giờ | Đạt | |
+| 077-2 | Câu hỏi thường gặp | Các nhóm, một câu đang mở có nút dẫn đường, đang tìm có kết quả, không có kết quả | Đạt | |
+| 077-3 | Gọi tổng đài | iPhone, máy không gọi được | Đạt | |
+| 077-4 | Thông tin máy | Đã đăng nhập có mã lỗi, khách, chưa có mã lỗi, đã sao chép | Đạt | |
+| 077-5 | Văn bản | Đang tải, đã mở, không mở được | Đạt | |
+| 077-iPad | Bản iPad | Trên iPad, các mục nằm bên trái, nội dung đang đọc nằm bên phải với bề rộng dòng chữ vừa mắt. Nút Gọi tổng đài và số tổng đài phóng theo cỡ chữ của iOS, không bị cắt. | Đạt | |
