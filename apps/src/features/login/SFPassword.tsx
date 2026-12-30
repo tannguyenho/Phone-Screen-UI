@@ -48,7 +48,7 @@ export function SFPassword() {
   };
 
   return (
-    <SFStep title="Nhập mật khẩu">
+    <SFStep gate title="Nhập mật khẩu">
       <View style={styles.form}>
         <SFIdentity value={identity} />
         <ELGlassInput

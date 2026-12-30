@@ -12,19 +12,21 @@
 // OTP: 123456 đúng, 000000 hết hạn, mã khác là sai, sai 5 lần thì mã hỏng. Mã giới thiệu đúng: MYTV2026.
 //
 // ?state= mở những trạng thái không gõ ra được:
-//   /login             google-linked, google-cancel, google-error, captcha-failed, kids-expired, kids-removed
+//   /login             captcha (đòi captcha ngay ở màn Nhập tài khoản), google-linked, google-cancel, google-error, captcha-failed, kids-expired, kids-removed
 //   /login/otp         otp-ready (hết giờ chờ), otp-old (mã cũ đã hết hạn)
+//   /login/set-password?for=forgot  late (quá hạn xác thực lúc bấm Hoàn tất)
 //   /login/carrier     off, other, unknown, new
 //   /login/qr          denied, camera, expired, invalid, offline-once; mã tự hiện: short (sống 4 giây)
-//   /login/devices     two (phải gỡ hai máy), failed, late; ?for=stream: one, noplan, failed
-import { demo } from '@/stores/demo';
+//   /login/devices     two (phải gỡ hai máy), failed, late; ?for=stream: noplan, failed; tên gói và số máy theo tài khoản (?as=vip, max, free)
+import { useSession } from '@/stores/session';
 import { signinDemo } from '@/stores/signin';
 import type { ActiveStreams, AuthErrorCode, ConsentTerms, Identity, LoginDevices, MobileNumber, Otp, OtpPurpose, PasswordRule, Provider } from '@/types/auth';
 import { ApiError, respond } from './mock';
+import { planOf } from './plans';
 import { fromNow } from './when';
 
 /** Số tổng đài mẫu, như docs/api/K-cai-dat-ho-tro.md. */
-export const HOTLINE = '00000000';
+export const HOTLINE = '18001091';
 
 export class AuthError extends Error {
   constructor(
@@ -49,8 +51,16 @@ export function toPhone(text: string) {
 /** Chuỗi trông như số điện thoại nhưng sai dạng thì không coi là tên tài khoản. */
 const looksLikePhone = (text: string) => /^\+?[\d\s.]+$/.test(text);
 
-export async function identify(identity: string): Promise<Identity> {
+type CaptchaAnswer = { code: string; typed: string };
+
+function checkCaptcha(needed: boolean, captcha?: CaptchaAnswer) {
+  if (needed && !captcha) throw new AuthError('CAPTCHA_REQUIRED');
+  if (captcha && captcha.code !== captcha.typed) throw new AuthError('CAPTCHA_INVALID');
+}
+
+export async function identify(identity: string, captcha?: CaptchaAnswer): Promise<Identity> {
   await respond(null);
+  checkCaptcha(signinDemo.state.startsWith('captcha'), captcha);
   const phone = toPhone(identity);
   if (!phone) {
     if (looksLikePhone(identity) || !['minhanh', 'khongso'].includes(identity)) throw new AuthError('ACCOUNT_NOT_FOUND');
@@ -68,11 +78,10 @@ export async function loadCaptcha(): Promise<string> {
 }
 
 const wrong: Record<string, number> = {};
-export async function login(identity: string, password: string, captcha?: { code: string; typed: string }) {
+export async function login(identity: string, password: string, captcha?: CaptchaAnswer) {
   await respond(null);
   const id = toPhone(identity) ?? identity;
-  if (id.endsWith('5') && !captcha) throw new AuthError('CAPTCHA_REQUIRED');
-  if (captcha && captcha.code !== captcha.typed) throw new AuthError('CAPTCHA_INVALID');
+  checkCaptcha(id.endsWith('5'), captcha);
   if (password.length < 6 || password === 'saimatkhau') {
     wrong[id] = (wrong[id] ?? 0) + 1;
     if (wrong[id] < 5) throw new AuthError('WRONG_PASSWORD');
@@ -158,16 +167,22 @@ export const PASSWORD_RULES: PasswordRule[] = [
 let late = true;
 export async function register(phone: string, referral: string) {
   await respond(null);
-  if (mark(phone) === '9' && late) {
+  // Mở thẳng màn Đặt mật khẩu thì số đang dùng là số mẫu, không theo kịch bản nào của số mới.
+  const script = isNew(phone) ? mark(phone) : '';
+  if (script === '9' && late) {
     late = false;
     throw new AuthError('VERIFICATION_EXPIRED');
   }
-  if (mark(phone) === '8') throw new AuthError('PHONE_ALREADY_REGISTERED');
+  if (script === '8') throw new AuthError('PHONE_ALREADY_REGISTERED');
   if (referral && referral.toUpperCase() !== 'MYTV2026') throw new AuthError('REFERRAL_INVALID');
 }
 
 export async function resetPassword(identity: string, password: string, signOutOthers: boolean) {
   await respond(null);
+  if (signinDemo.state === 'late' && late) {
+    late = false;
+    throw new AuthError('VERIFICATION_EXPIRED');
+  }
   if (password === 'matkhaucu1') throw new AuthError('PASSWORD_SAME_AS_OLD');
   wrong[identity] = 0;
   if (!signOutOthers && identity.endsWith('1')) throw new AuthError('DEVICE_LIMIT_REACHED');
@@ -228,13 +243,17 @@ export async function removeLoginDevice() {
 
 /** Các máy đang xem bằng cùng tài khoản khi đã đủ số máy của gói (F-074). */
 export async function loadStreams(): Promise<ActiveStreams> {
+  const { account, profile } = useSession.getState();
+  const held = signinDemo.state === 'noplan' || account?.plan?.isExpired ? null : account?.plan;
+  const plan = held && planOf(held.id);
+  // Chưa có gói cũng có số máy xem thử cùng lúc (FR-074-11).
+  const streamLimit = plan?.streamLimit ?? 2;
   const items: ActiveStreams['items'] = [
     { id: 'str_1', deviceName: 'TV phòng khách', deviceType: 'TV', contentTitle: 'Bảy kiếp may mắn', startedAt: fromNow(-48) },
     { id: 'str_2', deviceName: 'iPad của Bé Na', deviceType: 'TABLET', contentTitle: 'Vua sư tử', startedAt: fromNow(-15) },
   ];
-  if (signinDemo.state === 'one') return respond({ planName: 'Gói VIP', streamLimit: 1, canUpgrade: true, items: items.slice(0, 1) });
-  if (signinDemo.state === 'noplan') return respond({ planName: null, streamLimit: 2, canUpgrade: true, items });
-  return respond({ planName: 'Gói VIP Max', streamLimit: 2, canUpgrade: demo.persona !== 'kids', items });
+  // Hồ sơ trẻ em không thấy nút Nâng cấp gói (FR-074-07).
+  return respond({ planName: plan?.name ?? null, streamLimit, canUpgrade: !profile?.isKids && held?.id !== 'plan_vip_max', items: items.slice(0, streamLimit) });
 }
 
 let stops = 0;

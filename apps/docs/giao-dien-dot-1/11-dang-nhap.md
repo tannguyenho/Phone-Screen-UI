@@ -62,58 +62,58 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 001-1 | Thoả thuận sử dụng dịch vụ | Chưa đồng ý, đã đồng ý đủ, đang tải nội dung, không tải được | | |
-| 001-2 | Nhập OTP | Trống, đang nhập, đang gửi, mã sai, mã hết hạn, sai quá số lần, đang đếm ngược, gửi lại được, không gửi được tin, hết lượt xin mã | | |
-| 001-3 | Đặt mật khẩu | Trống, chưa đạt quy tắc, hai ô chưa khớp, sẵn sàng, đang gửi, mã giới thiệu sai, hỏi lại khi thoát, quá hạn xác thực | | |
+| 001-1 | Thoả thuận sử dụng dịch vụ | Chưa đồng ý, đã đồng ý đủ, đang tải nội dung, không tải được | Đạt | |
+| 001-2 | Nhập OTP | Trống, đang nhập, đang gửi, mã sai, mã hết hạn, sai quá số lần, đang đếm ngược, gửi lại được, không gửi được tin, hết lượt xin mã | Đạt | |
+| 001-3 | Đặt mật khẩu | Trống, chưa đạt quy tắc, hai ô chưa khớp, sẵn sàng, đang gửi, mã giới thiệu sai, hỏi lại khi thoát, quá hạn xác thực | Đạt | |
 
 ### F-002 Đăng nhập bằng tài khoản MyTV
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 002-1 | Nhập tài khoản | Trống, đã nhập nhưng chưa đồng ý điều khoản, sẵn sàng, đang gửi, lỗi ở ô, lỗi mạng hoặc hệ thống, có captcha | | |
-| 002-2 | Nhập mật khẩu | Trống, đã nhập, đang hiện mật khẩu, đang gửi, sai mật khẩu, đang đếm ngược, lỗi mạng hoặc hệ thống, có captcha | | |
-| 002-3 | Nhập tài khoản và Nhập mật khẩu, máy vừa ở hồ sơ trẻ em | Phiên hết hạn, thiết bị bị gỡ, mở lại khi mất mạng; không có nút đóng | | |
-| 002-iPad | Bản iPad | Trên iPad, hai màn hiện trong một khung ở giữa, không kéo giãn hết chiều ngang. Dùng bàn phím rời thì Tab chuyển ô, Return là Tiếp tục hoặc Đăng nhập. | | |
+| 002-1 | Nhập tài khoản | Trống, đã nhập nhưng chưa đồng ý điều khoản, sẵn sàng, đang gửi, lỗi ở ô, lỗi mạng hoặc hệ thống, có captcha | Đạt | |
+| 002-2 | Nhập mật khẩu | Trống, đã nhập, đang hiện mật khẩu, đang gửi, sai mật khẩu, đang đếm ngược, lỗi mạng hoặc hệ thống, có captcha | Đạt | |
+| 002-3 | Nhập tài khoản và Nhập mật khẩu, máy vừa ở hồ sơ trẻ em | Phiên hết hạn, thiết bị bị gỡ, mở lại khi mất mạng; không có nút đóng | Đạt | |
+| 002-iPad | Bản iPad | Trên iPad, hai màn hiện trong một khung ở giữa, không kéo giãn hết chiều ngang. Dùng bàn phím rời thì Tab chuyển ô, Return là Tiếp tục hoặc Đăng nhập. | Đạt | |
 
 ### F-003 Đăng nhập bằng Google, Apple
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 003-1 | Nhập tài khoản | Nhắc tích ô đồng ý, đang chờ Google hoặc Apple, Google hoặc Apple báo lỗi | | |
-| 003-2 | Liên kết tài khoản | Trống, đã nhập, đang gửi, số sai dạng, số đã liên kết với tài khoản khác | | |
+| 003-1 | Nhập tài khoản | Nhắc tích ô đồng ý, đang chờ Google hoặc Apple, Google hoặc Apple báo lỗi | Đạt | |
+| 003-2 | Liên kết tài khoản | Trống, đã nhập, đang gửi, số sai dạng, số đã liên kết với tài khoản khác | Đạt | |
 
 ### F-004 Đăng nhập nhanh bằng 4G/5G
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 004-1 | Nhập tài khoản | Có và không có nút 4G/5G, đang nhận số, nhắc bật dữ liệu di động, không phải VinaPhone, không nhận ra số | | |
+| 004-1 | Nhập tài khoản | Có và không có nút 4G/5G, đang nhận số, nhắc bật dữ liệu di động, không phải VinaPhone, không nhận ra số | Đạt | |
 
 ### F-005 Đăng nhập điện thoại bằng mã QR trên TV
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 005-1 | Quét mã | Giải thích trước khi xin quyền, đang quét, đã nhận mã và đang xử lý, mã hết hạn, mã lạ, chưa có quyền camera, không mở được camera, mất mạng | | |
+| 005-1 | Quét mã | Giải thích trước khi xin quyền, đang quét, đã nhận mã và đang xử lý, mã hết hạn, mã lạ, chưa có quyền camera, không mở được camera, mất mạng | Đạt | |
 
 ### F-007 Quên và đổi mật khẩu
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 007-1 | Đặt mật khẩu mới | Như màn Đặt mật khẩu của F-001, bỏ ô mã giới thiệu, thêm ô Đăng xuất khỏi các thiết bị khác và lỗi trùng mật khẩu cũ | | |
-| 007-2 | Đổi mật khẩu | Trống, chưa đạt quy tắc, sẵn sàng, đang gửi, sai mật khẩu cũ, đang đếm ngược, trùng mật khẩu cũ, đã đổi xong | | |
-| 007-3 | Không có số điện thoại | Lý do và lối gọi tổng đài | | |
+| 007-1 | Đặt mật khẩu mới | Như màn Đặt mật khẩu của F-001, bỏ ô mã giới thiệu, thêm ô Đăng xuất khỏi các thiết bị khác và lỗi trùng mật khẩu cũ | Đạt | |
+| 007-2 | Đổi mật khẩu | Trống, chưa đạt quy tắc, sẵn sàng, đang gửi, sai mật khẩu cũ, đang đếm ngược, trùng mật khẩu cũ, đã đổi xong | Chưa: màn này ở `/account/password` của nhóm 09, nhóm 11 không kiểm | |
+| 007-3 | Không có số điện thoại | Lý do và lối gọi tổng đài | Đạt | |
 
 ### F-011 Dùng app không cần đăng nhập
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 011-1 | Lời mời đăng nhập | Mỗi việc ở FR-011-03 một câu riêng; nội dung T16, T18; Danh sách của tôi và Tải xuống; khôi phục giao dịch; phần miễn phí vừa hết; hiện trên trang thường và trên trình phát | | |
-| 011-2 | Trang Tài khoản | Khi là khách | | |
-| 011-3 | Thẻ nội dung | Miễn phí, không miễn phí | | |
+| 011-1 | Lời mời đăng nhập | Mỗi việc ở FR-011-03 một câu riêng; nội dung T16, T18; Danh sách của tôi và Tải xuống; khôi phục giao dịch; phần miễn phí vừa hết; hiện trên trang thường và trên trình phát | Chưa: không nơi nào có câu "Phần miễn phí đã hết…"; Khôi phục giao dịch sai câu TB-011-10; nhãn T16 vẫn ghi 18 tuổi (`usePlayGate`); lời mời trên trình phát chưa kiểm. Các câu còn lại đúng | |
+| 011-2 | Trang Tài khoản | Khi là khách | Đạt | |
+| 011-3 | Thẻ nội dung | Miễn phí, không miễn phí | Đạt | |
 
 ### F-074 Giới hạn thiết bị
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 074-1 | Đang xem trên máy khác | Một máy, nhiều máy, có và không có Nâng cấp gói, chưa có gói, đang dừng máy kia, không dừng được, không tải được danh sách; dọc và ngang | | |
-| 074-2 | Trình phát | Bị dừng từ máy khác | | |
-| 074-iPad | Bản iPad | Trên iPad, danh sách máy nằm trong một khung giữa hình. | | |
+| 074-1 | Đang xem trên máy khác | Một máy, nhiều máy, có và không có Nâng cấp gói, chưa có gói, đang dừng máy kia, không dừng được, không tải được danh sách; dọc và ngang | Đạt | |
+| 074-2 | Trình phát | Bị dừng từ máy khác | Chưa: trình phát (nhóm 05) chưa có hộp "Đã dừng vì tài khoản vừa bắt đầu xem trên…", và chưa mở màn `/login/devices?for=stream` | |
+| 074-iPad | Bản iPad | Trên iPad, danh sách máy nằm trong một khung giữa hình. | Đạt | |

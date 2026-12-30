@@ -20,6 +20,8 @@ export type SFStepProps = {
   first?: boolean;
   /** Màn mở đầu: logo trên tường poster. */
   logo?: boolean;
+  /** Máy đang ở hồ sơ trẻ em thì màn này không có nút Đóng (FR-002-25). */
+  gate?: boolean;
   /** Việc của nút quay lại và nút Đóng, khi màn phải hỏi trước lúc thoát. */
   onBack?: () => void;
   onLeave?: () => void;
@@ -27,7 +29,7 @@ export type SFStepProps = {
 };
 
 /** Khung của mọi bước đăng nhập. iPhone: biểu mẫu từ trên xuống. iPad: một khung kính giữa màn, trên tường poster. */
-export function SFStep({ title, text, first, logo, onBack, onLeave, children }: SFStepProps) {
+export function SFStep({ title, text, first, logo, gate, onBack, onLeave, children }: SFStepProps) {
   const { leave } = useSignInFlow();
   const { wide, height, gutter } = useLayout();
   const { top } = useChrome();
@@ -51,7 +53,7 @@ export function SFStep({ title, text, first, logo, onBack, onLeave, children }: 
       closes={first}
       locked={logo && locked}
       onBack={first ? (onLeave ?? leave) : onBack}
-      right={!first && <ELGlassButton icon="close" accessibilityLabel="Đóng" onPress={onLeave ?? leave} />}
+      right={!first && !(gate && locked) && <ELGlassButton icon="close" accessibilityLabel="Đóng" onPress={onLeave ?? leave} />}
       mediaHeight={backdrop ? wall : 0}
       ambient={backdrop ? undefined : 'brand/mytv-mark'}
     >

@@ -49,7 +49,7 @@ export function SFCarrier() {
       {number ? (
         <>
           <View accessible accessibilityLabel={`Số có đuôi ${number.phoneLast3}`} style={styles.number}>
-            <ELIcon name="cellular" tone="object-success" filled />
+            <ELIcon name="cellular" tone="object-success" />
             <ELText variant="title3">••• ••• {number.phoneLast3}</ELText>
           </View>
           <View style={styles.actions}>

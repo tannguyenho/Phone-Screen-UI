@@ -51,12 +51,12 @@ export function SFOtp({ purpose }: { purpose: OtpPurpose }) {
           const { retryAt } = failed as { retryAt: string };
           const today = date(retryAt) === date(new Date().toISOString());
           setNote({ text: `Bạn đã xin mã nhiều lần. Xin lại được lúc\u00a0${today ? time(retryAt) : timeOnDate(retryAt)}.`, actions: [call] });
-        } else if (reason === 'OTP_SEND_FAILED') setNote({ text: 'Chưa gửi được mã tới số này.', actions: [{ label: 'Thử lại', icon: 'refresh', onPress: () => send() }, ...(purpose === 'forgot' ? [] : [{ label: 'Sửa số', icon: 'edit' as const, onPress: back }])] });
+        } else if (reason === 'OTP_SEND_FAILED') setNote({ text: 'Chưa gửi được mã tới số này.', actions: [{ label: 'Thử lại', icon: 'refresh', onPress: () => send() }] });
         else setNote(commonError(failed, () => send(again)));
       }
       setBusy(null);
     },
-    [identity, purpose, set, router, back],
+    [identity, purpose, set, router],
   );
 
   // Quay lại màn khi mã còn hạn thì dùng tiếp mã đó, không xin mã mới (FR-001-07, FR-001-19).

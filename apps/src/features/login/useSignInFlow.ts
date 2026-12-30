@@ -9,7 +9,9 @@ import { sampleAccount, useSession } from '@/stores/session';
 import { signinDemo, useSignIn } from '@/stores/signin';
 import type { NoteAction } from './SFNote';
 
-export const callHotline = () => void Linking.openURL(`tel:${HOTLINE}`);
+/** Máy không gọi được (iPad) thì hiện số để gọi bằng máy khác, như trang Hỗ trợ (FR-077-08). */
+export const callHotline = () =>
+  void Linking.openURL(`tel:${HOTLINE}`).catch(() => showToast({ title: `Máy này không gọi điện được. Dùng điện thoại khác gọi tới số ${HOTLINE.replace(/(\d{4})(\d{4})/, '$1\u00a0$2')}.`, kind: 'info' }));
 
 /** Hai lối ra của cả luồng: đóng giữa chừng, và đăng nhập xong. */
 export function useSignInFlow() {

@@ -1,4 +1,4 @@
-import { useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { ELField } from '@/components/ELField';
 import { ELText } from '@/components/ELText';
@@ -10,6 +10,10 @@ const LENGTH = 6;
 export function SFCodeInput({ value, onChange, disabled, error }: { value: string; onChange: (code: string) => void; disabled?: boolean; error?: string }) {
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = useState(false);
+  // Ô bị khoá lúc gửi thì bàn phím đóng; mở lại để nhập tiếp ngay.
+  useEffect(() => {
+    if (!disabled) input.current?.focus();
+  }, [disabled]);
   return (
     <ELField error={error}>
       <Pressable accessible={false} tabIndex={-1} onPress={() => input.current?.focus()} style={[styles.row, disabled && styles.off]}>
@@ -26,7 +30,6 @@ export function SFCodeInput({ value, onChange, disabled, error }: { value: strin
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           editable={!disabled}
-          autoFocus
           caretHidden
           inputMode="numeric"
           textContentType="oneTimeCode"

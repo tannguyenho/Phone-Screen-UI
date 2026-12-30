@@ -12,6 +12,7 @@ import { useSession } from '@/stores/session';
 import { useSignIn } from '@/stores/signin';
 import { space } from '@/theme';
 import type { Provider } from '@/types/auth';
+import { SFCaptcha, type Captcha } from './SFCaptcha';
 import { SFNote, type Note } from './SFNote';
 import { SFStep } from './SFStep';
 import { SFTerms } from './SFTerms';
@@ -35,7 +36,11 @@ export function SFAccount({ phone }: { phone?: string }) {
   const [fieldError, setFieldError] = useState<string>();
   const [remind, setRemind] = useState(false);
   const [note, setNote] = useState<Note | null>(null);
+  const [captcha, setCaptcha] = useState<Captcha | null>(null);
+  const [captchaError, setCaptchaError] = useState<string>();
+  const [turn, setTurn] = useState(0);
   const typed = text.trim();
+  const filled = !!typed && (!captcha || captcha.typed.length === 4);
 
   // Vuốt xuống để đóng thì cũng như bấm Đóng: việc vừa bấm không chạy nữa (FR-002-18).
   useEffect(() => () => void (useSession.getState().account || cancelLogin()), []);
@@ -49,16 +54,22 @@ export function SFAccount({ phone }: { phone?: string }) {
   };
 
   const next = async () => {
-    if (!typed || busy || !agreed()) return;
+    if (!filled || busy || !agreed()) return;
     setBusy('next');
     setNote(null);
+    setCaptchaError(undefined);
     const id = toPhone(typed) ?? typed;
     try {
-      const { exists } = await identify(id);
+      const { exists } = await identify(id, captcha ?? undefined);
+      setCaptcha(null);
       set({ identity: id });
       push(exists ? '/login/password' : '/login/register');
     } catch (error) {
-      if (codeOf(error) === 'ACCOUNT_NOT_FOUND') setFieldError('Không tìm thấy tài khoản. Kiểm tra lại số điện thoại hoặc tên tài khoản.');
+      const code = codeOf(error);
+      if (captcha) setTurn((n) => n + 1);
+      if (code === 'CAPTCHA_REQUIRED') setCaptcha({ code: '', typed: '' });
+      else if (code === 'CAPTCHA_INVALID') setCaptchaError('Mã chưa đúng. Nhập mã mới.');
+      else if (code === 'ACCOUNT_NOT_FOUND') setFieldError('Không tìm thấy tài khoản. Kiểm tra lại số điện thoại hoặc tên tài khoản.');
       else setNote(commonError(error, next));
     }
     setBusy(null);
@@ -103,16 +114,20 @@ export function SFAccount({ phone }: { phone?: string }) {
           error={fieldError}
           onSubmit={next}
         />
-        <SFTerms
-          checked={terms}
-          onChange={(checked) => {
-            set({ terms: checked });
-            setRemind(false);
-          }}
-          error={remind ? 'Bạn cần đồng ý với điều khoản để tiếp tục.' : undefined}
-        />
+        {captcha && <SFCaptcha turn={turn} value={captcha} onChange={setCaptcha} onRenew={() => setTurn(turn + 1)} error={captchaError} onSubmit={next} />}
+        {/* Máy của trẻ em đã đồng ý từ trước; trang điều khoản có thanh tab nên là lối thoát khỏi màn này. */}
+        {!kids && (
+          <SFTerms
+            checked={terms}
+            onChange={(checked) => {
+              set({ terms: checked });
+              setRemind(false);
+            }}
+            error={remind ? 'Bạn cần đồng ý với điều khoản để tiếp tục.' : undefined}
+          />
+        )}
         {note && <SFNote {...note} />}
-        <ELGlassButton label="Tiếp tục" material="tinted" size="lg" fullWidth disabled={!typed || !terms} loading={busy === 'next'} onPress={next} />
+        <ELGlassButton label="Tiếp tục" material="tinted" size="lg" fullWidth disabled={!filled || !terms} loading={busy === 'next'} onPress={next} />
       </View>
       <View style={styles.others}>
         <ELText variant="footnote" tone="object-secondary" align="center">Cách khác</ELText>
