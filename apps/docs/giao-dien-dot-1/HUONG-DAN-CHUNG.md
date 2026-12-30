@@ -139,7 +139,7 @@ node scripts/check-ui.mjs <route> [<route>…] --as vip --size iphone --out .che
 - `--size se|iphone|max|land|ipad|ipad-land|all`
 - `--do "tap:Nhãn; type:Nhãn=chữ; scroll:600; hscroll:Nhãn=300; wait:500; key:Escape; back; shot:tên; expect:chữ; absent:chữ; eval:<js>"`
 - `--full` chụp cả trang, `--quiet` chỉ in lỗi
-- `--glass`: trên Linux không có GPU, kính mặc định hiện bản dự phòng bằng CSS để kiểm nhanh; cờ này vẽ kính thật nhưng chậm, chỉ dùng cho lần nhìn cuối, mỗi lệnh một route
+- `--glass`: trên Linux không có GPU, kính mặc định hiện bản dự phòng bằng CSS để kiểm nhanh; cờ này vẽ kính thật nhưng chậm, chỉ dùng cho lần nhìn cuối, mỗi lệnh một route. Ở bản dự phòng, chữ của trang lộ qua bảng trượt; kính thật làm mờ, không phải lỗi
 
 Ảnh tham khảo: `.checks/figma/` (Figma của MyTV) và `.checks/mau/` (mốc chất lượng). Hai thư mục này không có trong Git; máy không có thì xem Figma bằng `get_screenshot`. Ảnh dựng ra nằm ở `.checks/<nhóm>/`. Ghép nhiều ảnh thành một để xem một lần: `bash .checks/join.sh .checks/<nhóm>/xem.png ảnh1.png ảnh2.png …`, rồi đọc file ghép bằng công cụ Read.
 
