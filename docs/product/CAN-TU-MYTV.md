@@ -4,7 +4,7 @@ Backend của MyTV đã có sẵn. Tài liệu đang coi những thứ dưới �
 
 ## Đã xác nhận có
 
-Chủ dự án xác nhận ngày 30/12/2026. Còn phải lấy tên API và tên trường thật.
+Chủ dự án xác nhận ngày 30/12/2026. Tên API và tên trường để sau, xem [quy ước chung](../api/00-quy-uoc-chung.md).
 
 | Backend đã có | Dùng cho |
 |---|---|

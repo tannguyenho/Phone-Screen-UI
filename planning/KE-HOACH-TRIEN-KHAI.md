@@ -61,7 +61,7 @@ Giai đoạn nào cũng theo bảy bước này. Mỗi tính năng là một iss
 2. **Design** trên Builder Studio, đủ mọi trạng thái ở mục Trạng thái màn hình của SRS, cho cả iPhone và iPad.
 3. **Duyệt design** với chủ dự án.
 4. **Component**: viết lại bằng React Native theo `design/.rules/CONNECT-CODE-RULE.md`.
-5. **Nối dữ liệu** qua `apps/src/api/`: dựng màn với dữ liệu mẫu trước, rồi nối API đang có của MyTV.
+5. **Nối dữ liệu** qua `apps/src/api/`: dựng màn với dữ liệu mẫu trước, rồi nối API đang có của MyTV. Lúc này mới đối chiếu tên API, tên trường và sửa lại `docs/api/`.
 6. **Kiểm**: chạy test case của tính năng trên iPhone và iPad thật. Hết lỗi P0 và P1 mới sang bước sau.
 7. **Nghiệm thu** trên bản TestFlight, tích từng tiêu chí `AC-…`.
 
@@ -81,8 +81,7 @@ Gỡ những thứ có thể làm hỏng cả dự án, trước khi viết màn
 **Quyết định và đầu vào**
 
 - [ ] MyTV trả lời các câu ở mục Phải trả lời trước khi viết code của [CAN-TU-MYTV.md](../docs/product/CAN-TU-MYTV.md).
-- [ ] Có tài liệu và quyền gọi API đang có của MyTV, trên môi trường thử.
-- [ ] Đối chiếu `docs/api/` với API đó. Khác tên thì sửa tài liệu API; không có thì sửa SRS theo cái đang có.
+- [ ] Có một phim thử có bảo vệ bản quyền của MyTV, và quyền lấy giấy phép để phát.
 - [ ] Đối chiếu danh mục tính năng với app 3.1.6 đang chạy, trên iPhone và iPad. Sót tính năng nào thì bổ sung tài liệu.
 - [ ] Người am hiểu pháp lý xem ba việc: nhãn độ tuổi khi thu nhỏ, quảng cáo, dữ liệu cá nhân và xoá tài khoản.
 - [ ] Có tài khoản Apple Developer, App Store Connect, tài khoản Sandbox, chứng chỉ FairPlay.
@@ -105,7 +104,7 @@ Gỡ những thứ có thể làm hỏng cả dự án, trước khi viết màn
 - [ ] Design token và các component nền: nút, ô nhập, hộp hỏi, dải báo, thẻ nội dung, khung chờ, màn lỗi, màn trống, màn mất mạng.
 - [ ] Khung ghi sự kiện đo và lỗi văng app.
 
-**Xong khi**: bản thử phát được một phim có bảo vệ bản quyền của MyTV trên iPhone thật; mọi API của Giai đoạn 1 có kết quả đối chiếu; các ADR kỹ thuật đã duyệt. Thiếu một trong ba thì chưa sang Giai đoạn 1.
+**Xong khi**: bản thử phát được một phim có bảo vệ bản quyền của MyTV trên iPhone thật; các ADR kỹ thuật đã duyệt. Thiếu một trong hai thì chưa sang Giai đoạn 1.
 
 ## Giai đoạn 1: Mở app là xem
 
@@ -252,8 +251,8 @@ Thông tin và báo cáo quảng cáo (F-110) cũng đang ở mức Nên có, nh
 
 | Rủi ro | Nhận ra khi | Làm gì |
 |---|---|---|
-| Chậm có tài liệu hoặc quyền gọi API | Cuối Giai đoạn 0 còn API chưa đối chiếu | Dựng giao diện với dữ liệu mẫu, tối đa một giai đoạn. Quá mức đó thì dừng, vì ghép muộn sẽ phải sửa lại |
-| Backend đang có không đủ cho một yêu cầu | Lúc đối chiếu API | Sửa SRS theo cái đang có. Nếu mất hẳn một tính năng Phải có thì hỏi chủ dự án |
+| Chậm có tài liệu hoặc quyền gọi API | Màn hình đã dựng xong mà chưa có API để nối | Dựng giao diện với dữ liệu mẫu, tối đa một giai đoạn. Quá mức đó thì dừng, vì ghép muộn sẽ phải sửa lại |
+| Backend đang có không đủ cho một yêu cầu | Lúc nối dữ liệu | Sửa SRS theo cái đang có. Nếu mất hẳn một tính năng Phải có thì hỏi chủ dự án |
 | Không thư viện React Native nào đủ cho trình phát | Bản thử ở Giai đoạn 0 không đạt | Viết riêng phần phát bằng Swift, ghi ADR, xếp lại khối lượng Giai đoạn 1 và 4 |
 | iPad bị làm sau | Design duyệt mà thiếu bản iPad | Không nhận design thiếu iPad ở bước 3 |
 | Giật do luồng phát, không do app | NFR-04 không đạt, nhật ký chỉ ra luồng | Đưa số đo cho đội vận hành MyTV, tách hai loại lỗi trong báo cáo |

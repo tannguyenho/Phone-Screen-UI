@@ -1,6 +1,10 @@
 # API: quy ước chung
 
-Tài liệu này ghi **app cần gì từ backend**, viết theo thông lệ của app OTT. Backend của MyTV đã có sẵn; các API dưới đây chưa đối chiếu với API thật và không phải đề bài để làm mới. Khi có tài liệu của MyTV thì sửa đường dẫn, tên trường theo API thật. Backend không có thứ gì thì sửa SRS theo cái đang có. Trong app, chỉ `apps/src/api/` gọi các API này.
+Tài liệu này ghi **app cần gì từ backend**, viết theo thông lệ của app OTT. Backend của MyTV đã có sẵn, tài liệu này không phải đề bài để làm mới.
+
+**Đường dẫn, tên API và tên trường ở đây là tên tạm.** Việc đối chiếu với API thật để sau: nối dữ liệu cho tính năng nào thì rà và sửa tên của tính năng đó. Trước lúc đó cứ dùng tên tạm. Backend không có thứ gì thì sửa SRS theo cái đang có.
+
+Trong app, chỉ `apps/src/api/` gọi các API này.
 
 ## Cách gọi
 
