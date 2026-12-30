@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFSubscription as default } from '@/features/packages/SFSubscription';

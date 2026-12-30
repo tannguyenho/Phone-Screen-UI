@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFHistory as default } from '@/features/packages/SFHistory';

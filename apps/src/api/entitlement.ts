@@ -26,7 +26,7 @@ export function entitlementOf(contentId: string, access: Access, ageRating: AgeR
   };
   if (profile?.isKids && ageRating && ageRating !== 'P' && ageRating !== 'K') return { ...right, state: 'PROFILE_RESTRICTED' };
   if (!account) return { ...right, state: paid || ageRating === 'T16' || ageRating === 'T18' ? 'LOGIN_REQUIRED' : 'PLAYABLE' };
-  if (!paid || (active && !onlyMax)) return right;
+  if (!paid || right.requiredPlans.some((plan) => plan.id === active?.id)) return right;
   if (active) return { ...right, state: 'PLAN_REQUIRED', isUpgrade: true };
   return { ...right, state: 'TRIAL_AVAILABLE', trialRemainingSec: 900 };
 }

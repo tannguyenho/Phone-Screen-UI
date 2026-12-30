@@ -61,44 +61,44 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 066-1 | Các gói | Đang tải, khách, chưa có gói, đang có gói, đang dùng gói cao nhất, mở từ một nội dung, gói có quảng cáo, gói không quảng cáo kèm câu về quảng cáo của đài, chưa có giá, mất mạng, không tải được | | |
-| 066-2 | Chi tiết gói | Đủ thông tin, danh sách kênh, đang tìm kênh, kênh có ở gói khác, không gói nào có, danh sách kênh không tải được | | |
-| 066-3 | So sánh | Đang chọn (1, 2, 3 gói), bảng 2 gói, bảng 3 gói | | |
-| 066-iPad | Bản iPad | Trên iPad, các thẻ gói xếp nhiều cột. Chữ lớn của iOS thì bảng so sánh xếp thành từng gói, không cắt chữ. | | |
+| 066-1 | Các gói | Đang tải, khách, chưa có gói, đang có gói, đang dùng gói cao nhất, mở từ một nội dung, gói có quảng cáo, gói không quảng cáo kèm câu về quảng cáo của đài, chưa có giá, mất mạng, không tải được | Đạt | |
+| 066-2 | Chi tiết gói | Đủ thông tin, danh sách kênh, đang tìm kênh, kênh có ở gói khác, không gói nào có, danh sách kênh không tải được | Đạt | |
+| 066-3 | So sánh | Đang chọn (1, 2, 3 gói), bảng 2 gói, bảng 3 gói | Đạt | |
+| 066-iPad | Bản iPad | Trên iPad, các thẻ gói xếp nhiều cột. Chữ lớn của iOS thì bảng so sánh xếp thành từng gói, không cắt chữ. | Đạt | |
 
 ### F-067 Mua gói qua Apple
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 067-1 | Xác nhận mua | 7 ngày, 1 tháng, chỉ có một chu kỳ, mua mới, nâng gói, hạ gói, đổi chu kỳ, mở từ một nội dung, gói không có nội dung đó, đang có gói ngoài Apple, Tài khoản Apple giữ gói của tài khoản khác, Tài khoản Apple còn gói của tài khoản MyTV đã xoá, đang chờ Apple, lỗi, mất mạng | | |
-| 067-2 | Kết quả | Thành công, chờ duyệt, đã trả tiền đang ghi nhận, ghi nhận quá 10 phút | | |
-| 067-3 | Khôi phục giao dịch | Đang kiểm, được, không có gói, không kiểm được | | |
-| 067-iPad | Bản iPad | Trên iPad, màn Xác nhận mua nằm trong một khung ở giữa. Mở từ trình phát ngang thì hiện ngay ở chiều ngang. | | |
+| 067-1 | Xác nhận mua | 7 ngày, 1 tháng, chỉ có một chu kỳ, mua mới, nâng gói, hạ gói, đổi chu kỳ, mở từ một nội dung, gói không có nội dung đó, đang có gói ngoài Apple, Tài khoản Apple giữ gói của tài khoản khác, Tài khoản Apple còn gói của tài khoản MyTV đã xoá, đang chờ Apple, lỗi, mất mạng | Đạt | |
+| 067-2 | Kết quả | Thành công, chờ duyệt, đã trả tiền đang ghi nhận, ghi nhận quá 10 phút | Đạt | |
+| 067-3 | Khôi phục giao dịch | Đang kiểm, được, không có gói, không kiểm được | Đạt | |
+| 067-iPad | Bản iPad | Trên iPad, màn Xác nhận mua nằm trong một khung ở giữa. Mở từ trình phát ngang thì hiện ngay ở chiều ngang. | Đạt | |
 
 ### F-068 Quản lý gói và lịch sử giao dịch
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 068-1 | Trang Tài khoản, mục Quản lý gói | Chưa có gói, đang dùng, sắp hết hạn, đang chờ thanh toán | | |
-| 068-2 | Quản lý gói | Đang tải, đang dùng, đã tắt gia hạn, đang chờ thanh toán, hết hạn, đã hoàn tiền, chưa có gói, chờ duyệt, đang ghi nhận, sắp đổi gói, gói mua ngoài Apple, nhiều gói, mất mạng, không tải được | | |
-| 068-3 | Lịch sử giao dịch | Chưa có, nhiều giao dịch, đang tải thêm, không tải được | | |
-| 068-4 | Chi tiết giao dịch | Năm trạng thái ở FR-068-11, có và không có đủ thông tin | | |
-| 068-iPad | Bản iPad | Trên iPad cầm ngang, gói ở một bên, lịch sử giao dịch ở bên kia. | | |
+| 068-1 | Trang Tài khoản, mục Quản lý gói | Chưa có gói, đang dùng, sắp hết hạn, đang chờ thanh toán | Chưa: trang Tài khoản thuộc nhóm 09, nhóm 08 chưa kiểm | |
+| 068-2 | Quản lý gói | Đang tải, đang dùng, đã tắt gia hạn, đang chờ thanh toán, hết hạn, đã hoàn tiền, chưa có gói, chờ duyệt, đang ghi nhận, sắp đổi gói, gói mua ngoài Apple, nhiều gói, mất mạng, không tải được | Đạt | |
+| 068-3 | Lịch sử giao dịch | Chưa có, nhiều giao dịch, đang tải thêm, không tải được | Đạt | |
+| 068-4 | Chi tiết giao dịch | Năm trạng thái ở FR-068-11, có và không có đủ thông tin | Đạt | |
+| 068-iPad | Bản iPad | Trên iPad cầm ngang, gói ở một bên, lịch sử giao dịch ở bên kia. | Đạt | |
 
 ### F-069 Huỷ gia hạn
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 069-1 | Quản lý gói | Có nút Huỷ hoặc đổi gói, đang cập nhật sau khi đóng phần của Apple, đã tắt gia hạn, chưa cập nhật được | | |
-| 069-2 | Cách huỷ gói này | Mua qua website, mua qua cửa hàng ứng dụng khác, theo hợp đồng | | |
-| 069-iPad | Bản iPad | Phần Gói đăng ký là giao diện của Apple, không phải vẽ. | | |
+| 069-1 | Quản lý gói | Có nút Huỷ hoặc đổi gói, đang cập nhật sau khi đóng phần của Apple, đã tắt gia hạn, chưa cập nhật được | Đạt | |
+| 069-2 | Cách huỷ gói này | Mua qua website, mua qua cửa hàng ứng dụng khác, theo hợp đồng | Đạt | |
+| 069-iPad | Bản iPad | Phần Gói đăng ký là giao diện của Apple, không phải vẽ. | Chưa: bản web chỉ có bảng mô phỏng, phần thật của Apple cần StoreKit | |
 
 ### F-072 Nội dung cần gói
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 072-1 | Trang nội dung, nút chính | Đang kiểm quyền xem, Xem ngay, Xem tiếp, Xem ngay Tập 1, Xem tiếp Tập 5, Đăng nhập để xem, Xem thử 15 phút, Xem thử còn 8 phút, Mua gói VIP, Nâng cấp gói (còn và hết phút xem thử), Cần gói để xem, gói hết hạn mà còn bản tải, hồ sơ trẻ em, không kiểm được | | |
-| 072-2 | Trang sự kiện chưa diễn ra | Mua gói VIP (chưa có gói, khách), Nâng cấp gói, đã có gói, sự kiện miễn phí | | |
-| 072-3 | Màn quyền xem trên trình phát | Còn phút xem thử, hết phút, gói thiếu nội dung, gói không dùng được trên máy này; dọc và ngang | | |
-| 072-4 | Thẻ nội dung | Miễn phí, Cần gói, Có tập miễn phí, không nhãn | | |
-| 072-5 | Hộp giới thiệu gói theo mức chất lượng | Mặc định, hồ sơ trẻ em | | |
+| 072-1 | Trang nội dung, nút chính | Đang kiểm quyền xem, Xem ngay, Xem tiếp, Xem ngay Tập 1, Xem tiếp Tập 5, Đăng nhập để xem, Xem thử 15 phút, Xem thử còn 8 phút, Mua gói VIP, Nâng cấp gói (còn và hết phút xem thử), Cần gói để xem, gói hết hạn mà còn bản tải, hồ sơ trẻ em, không kiểm được | Chưa: thuộc trang của nhóm khác, nhóm 08 chưa kiểm | |
+| 072-2 | Trang sự kiện chưa diễn ra | Mua gói VIP (chưa có gói, khách), Nâng cấp gói, đã có gói, sự kiện miễn phí | Chưa: thuộc trang của nhóm khác, nhóm 08 chưa kiểm | |
+| 072-3 | Màn quyền xem trên trình phát | Còn phút xem thử, hết phút, gói thiếu nội dung, gói không dùng được trên máy này; dọc và ngang | Chưa: thuộc trang của nhóm khác, nhóm 08 chưa kiểm | |
+| 072-4 | Thẻ nội dung | Miễn phí, Cần gói, Có tập miễn phí, không nhãn | Chưa: thẻ không còn nhãn theo quyết định của chủ dự án, nhóm 08 chưa kiểm | |
+| 072-5 | Hộp giới thiệu gói theo mức chất lượng | Mặc định, hồ sơ trẻ em | Chưa: thuộc trang của nhóm khác, nhóm 08 chưa kiểm | |

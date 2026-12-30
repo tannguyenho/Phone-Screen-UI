@@ -1,1 +1,1 @@
-export { default } from '@/components/TPSoon';
+export { SFRestore as default } from '@/features/packages/SFRestore';

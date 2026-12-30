@@ -9,8 +9,10 @@ import { useSession } from '@/stores/session';
 export function useFeed(slug: string) {
   const { width, height, wide, landscape } = useLayout();
   const who = useSession((s) => s.profile?.id ?? (s.account ? 'member' : 'guest'));
+  // Mua hoặc đổi gói thì nút trên banner đổi theo (FR-072-14).
+  const plan = useSession((s) => (s.account?.plan && !s.account.plan.isExpired ? s.account.plan.id : null));
   const saved = useLibrary((s) => s.myList.length);
-  const page = useLoad(() => getPage(slug), [slug, who]);
+  const page = useLoad(() => getPage(slug), [slug, who, plan]);
   const watching = useLoad(getContinueWatching, [who]);
   const myList = useLoad(getMyList, [who, saved]);
   const events = useLoad(getLiveEvents, [who]);
