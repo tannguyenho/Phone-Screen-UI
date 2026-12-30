@@ -17,6 +17,7 @@ import { ask } from '@/stores/ask';
 import { useLibrary } from '@/stores/library';
 import { useClock, useTv } from '@/stores/tv';
 import { colors, radius, space } from '@/theme';
+import { useShortsStop } from './useShortsStop';
 
 type Item = { id: string; title: string; detail: string; at: string; open: () => void; drop: () => void };
 
@@ -25,6 +26,7 @@ const reopen = () => useTv.setState({ isRemindersOpen: true });
 
 /** Bảng Lời nhắc của bạn, và các dải báo của lời nhắc khi app đang mở (F-037). Nằm ở layout gốc nên báo được ở mọi màn. */
 export function SFReminders() {
+  useShortsStop();
   const open = useOpen();
   const isOnSchedule = /^\/(tv|channel|channel-schedule)(\/|$)/.test(usePathname());
   const remind = useRemind();

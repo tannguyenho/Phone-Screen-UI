@@ -57,6 +57,10 @@ export function SFShortPage({ frame, card, episode, isCurrent, focused, inFeed, 
   const [dragging, setDragging] = useState(false);
   // Rời màn lúc đang dừng thì quay lại vẫn dừng (FR-059-11).
   const plays = useRef(!waits);
+  // Mở bằng đường dẫn mà phải bấm Xem thử, Nhập mã hay Đăng nhập thì cú bấm đó đã là lệnh phát.
+  useEffect(() => {
+    if (block) plays.current = true;
+  }, [block]);
 
   const active = isCurrent && focused && !block && !card.isGone;
   useEffect(() => {

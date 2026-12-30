@@ -42,7 +42,7 @@ const ROWS: Row[] = [
   ['fan-the-thao', 'Fan Thể Thao', 'Thể thao', 'sport/champions-korea', loop('Bình luận cùng khán giả|Trận cầu kinh điển|Phố bóng đá', [60, 120, 45])],
   ['spotv', 'SPOTV', 'Thể thao', 'wide/sea-games-31', loop('Giải xe máy địa hình|Bơi lội quốc tế|Võ thuật tổng hợp', [90, 75, 120]), PAID],
   ['spotv2', 'SPOTV2', 'Thể thao', 'sport/all-lck', '', PAID],
-  ['kplussport', 'K+SPORT', 'Thể thao', 'sport/viet-nam-bo-dao-nha', loop('Bóng đá Anh: vòng 19|Trước giờ bóng lăn|Bóng đá Pháp: vòng 15', [120, 30, 105]), { ...PAID, logoUrl: null }],
+  ['kplussport', 'K+SPORT', 'Thể thao', 'sport/world-cup-truc-tiep', loop('Bóng đá Anh: vòng 19|Trước giờ bóng lăn|Bóng đá Pháp: vòng 15', [120, 30, 105]), { ...PAID, logoUrl: null }],
   ['vtv7', 'VTV7', 'VTV,Thiếu nhi', 'wide/nhac-thieu-nhi', loop('Nhạc thiếu nhi chọn lọc|Học toán thật vui|Thế giới diệu kỳ|Kể chuyện bé nghe', [30, 25, 45, 20]), { logoUrl: null, ageRating: 'P', isForKids: true, subtitles: ['vi'] }],
   ['thieu-nhi', 'Kênh Thiếu nhi', 'Thiếu nhi', 'wide/cocomelon', loop('Vui học cùng bé|CoComelon|Hoạt hình vui nhộn|Kể chuyện cổ tích', [30, 20, 60]), { logoUrl: null, ageRating: 'P', isForKids: true, catchupDays: 0, timeshiftSec: 0 }],
   ['hanoi1', 'Hà Nội 1', 'Địa phương', 'wide/nha-ba-nu', loop('Hà Nội hôm nay|Phim truyện: Phố cũ|Nét Hà Thành|Bản tin Thủ đô', [45, 60, 30, 50]), { logoUrl: null, catchupDays: 0 }],

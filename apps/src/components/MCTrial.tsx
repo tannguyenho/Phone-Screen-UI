@@ -20,11 +20,11 @@ export function useTrialStrip(source: PlaySource): { text: string; actions: Stri
   const kids = useViewer() === 'kids';
   const left = source.trialSec;
   if (!left) return null;
-  const { isUpgrade, currentPlan } = rightOf(source);
+  const { isUpgrade, currentPlan, isSoldInApp } = rightOf(source);
   const minutes = Math.ceil(left / 60);
   return {
     text: left <= 60 ? `Còn ${clock(left)} xem thử.` : isUpgrade && currentPlan ? `${currentPlan.name} không có nội dung này. Xem thử còn ${minutes} phút.` : `Đang xem thử, còn ${minutes} phút.`,
-    actions: kids ? [] : [{ label: isUpgrade ? 'Nâng cấp gói' : 'Mua gói', onPress: () => open.access('buy', source.id) }],
+    actions: kids || !isSoldInApp ? [] : [{ label: isUpgrade ? 'Nâng cấp gói' : 'Mua gói', onPress: () => open.access('buy', source.id) }],
   };
 }
 
@@ -47,13 +47,13 @@ export function MCTrialEnd({ source, onClose }: { source: PlaySource; onClose: (
   const right = { ...rightOf(source), state: 'PLAN_REQUIRED' as const, trialRemainingSec: 0, expiredPlan: null };
   // Vừa hết giờ thì nói xem tiếp từ đâu; mở lại nội dung đã hết phút thì câu của Màn quyền xem (TB-072-02).
   const { primary } = accessButtons(right, viewer, null);
-  const said = usePlayback.getState().position > 0 ? `Hết 15 phút xem thử. ${primary.label} để xem tiếp ${source.kind === 'live' ? 'trực tiếp' : 'từ chỗ này'}.` : accessMessage(right);
+  const said = right.isSoldInApp && usePlayback.getState().position > 0 ? `Hết 15 phút xem thử. ${primary.label} để xem tiếp ${source.kind === 'live' ? 'trực tiếp' : 'từ chỗ này'}.` : accessMessage(right);
   return (
     <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.box}>
       <ELText variant="headline" align="center" tone="object-onmedia" style={styles.text}>{said}</ELText>
       <View style={styles.row}>
-        <ELGlassButton label={primary.label} material="tinted" dense onPress={() => open.access('buy', source.id, primary.planId)} />
-        <ELGlassButton label="Xem các gói khác" dense onMedia onPress={() => open.access('buy', source.id)} />
+        <ELGlassButton label={primary.label} material="tinted" dense onPress={() => open.access(primary.action, source.id, primary.planId)} />
+        {right.isSoldInApp && <ELGlassButton label="Xem các gói khác" dense onMedia onPress={() => open.access('buy', source.id)} />}
         <ELGlassButton label="Đóng" dense onMedia onPress={onClose} />
       </View>
     </View>

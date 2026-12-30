@@ -60,7 +60,7 @@ export function CardPicture({ card, layout = 'poster' }: { card: ContentCard; la
 
 /** Phần chữ dưới ảnh: tên tối đa hai dòng, rồi `detail` hoặc tối đa hai nhãn phụ. */
 export function CardWords({ card, detail }: { card: ContentCard; detail?: string }) {
-  const sub = detail ?? card.badges.map((badge) => BADGE_LABEL[badge]).join(' · ');
+  const sub = detail ?? card.badges.slice(0, 2).map((badge) => BADGE_LABEL[badge]).join(' · ');
   return (
     <View style={styles.words}>
       <ELText variant="footnote" weight="600" numberOfLines={2}>{card.title}</ELText>

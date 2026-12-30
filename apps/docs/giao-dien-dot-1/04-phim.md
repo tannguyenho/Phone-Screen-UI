@@ -61,82 +61,82 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 038-1 | Trang phim, phim bộ | Đang tải, chưa xem, đang xem dở, đã xem hết các tập đang có, đang phát và đã cuộn xuống, không còn trên MyTV, lỗi, mất mạng | | |
-| 038-2 | Trang phim, phim lẻ | Chưa xem, đang xem dở, đang phát | | |
-| 038-3 | Trang phim, phim sắp phát hành | Có trailer, không có trailer, chưa có ngày | | |
-| 038-4 | Nút chính | Mọi trường hợp ở F-072 | | |
-| 038-5 | Bảng mô tả đầy đủ | Khi chưa phát, khi đang phát | | |
-| 038-iPad | Bản iPad | Trên iPad vẽ thêm bản cầm dọc và bản cầm ngang hai cột. Chỗ đặt banner quảng cáo theo F-073. | | |
+| 038-1 | Trang phim, phim bộ | Đang tải, chưa xem, đang xem dở, đã xem hết các tập đang có, đang phát và đã cuộn xuống, không còn trên MyTV, lỗi, mất mạng | Đạt | |
+| 038-2 | Trang phim, phim lẻ | Chưa xem, đang xem dở, đang phát | Đạt | |
+| 038-3 | Trang phim, phim sắp phát hành | Có trailer, không có trailer, chưa có ngày | Đạt | |
+| 038-4 | Nút chính | Mọi trường hợp ở F-072 | Đạt | |
+| 038-5 | Bảng mô tả đầy đủ | Khi chưa phát, khi đang phát | Đạt | |
+| 038-iPad | Bản iPad | Trên iPad vẽ thêm bản cầm dọc và bản cầm ngang hai cột. Chỗ đặt banner quảng cáo theo F-073. | Đạt | |
 
 ### F-039 Danh sách tập
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 039-1 | Tab Các tập | Đang tải, dưới 30 tập, có hàng khoảng, trên 100 tập có ô Tới tập, lỗi, mất mạng | | |
-| 039-2 | Một tập | Chưa xem, xem dở, đã xem, đang phát, cần gói, chưa phát hành, tóm tắt thu gọn, tóm tắt mở hết, không có tên và tóm tắt | | |
-| 039-iPad | Bản iPad | Trên iPad cầm ngang, danh sách nằm ở cột phải của trang phim và cuộn riêng. | | |
+| 039-1 | Tab Các tập | Đang tải, dưới 30 tập, có hàng khoảng, trên 100 tập có ô Tới tập, lỗi, mất mạng | Đạt | |
+| 039-2 | Một tập | Chưa xem, xem dở, đã xem, đang phát, cần gói, chưa phát hành, tóm tắt thu gọn, tóm tắt mở hết, không có tên và tóm tắt | Đạt | |
+| 039-iPad | Bản iPad | Trên iPad cầm ngang, danh sách nằm ở cột phải của trang phim và cuộn riêng. | Đạt | |
 
 ### F-040 Nội dung liên quan
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 040-1 | Tab Trailer và Best cut | Đang tải, có nội dung, có đoạn đang phát, lỗi, mất mạng | | |
-| 040-2 | Tab Tương tự | Đang tải, có nội dung, lỗi, mất mạng | | |
-| 040-3 | Tab Shorts | Đang tải, có nội dung, lỗi, mất mạng | | |
-| 040-4 | Đầu trang phim | Đang phát trailer, vừa hết trailer | | |
+| 040-1 | Tab Trailer và Best cut | Đang tải, có nội dung, có đoạn đang phát, lỗi, mất mạng | Đạt | |
+| 040-2 | Tab Tương tự | Đang tải, có nội dung, lỗi, mất mạng | Đạt | |
+| 040-3 | Tab Shorts | Đang tải, có nội dung, lỗi, mất mạng | Đạt | |
+| 040-4 | Đầu trang phim | Đang phát trailer, vừa hết trailer | Đạt | |
 
 ### F-041 Thích, không thích
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 041-1 | Hai nút Thích, Không thích | Chưa chọn, đã thích, đã không thích, số 0, số rút gọn, không lấy được số | | |
+| 041-1 | Hai nút Thích, Không thích | Chưa chọn, đã thích, đã không thích, số 0, số rút gọn, không lấy được số | Đạt | |
 
 ### F-042 Danh sách của tôi
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 042-1 | Nút lưu | Chưa lưu, đã lưu | | |
-| 042-2 | Danh sách của tôi | Đang tải, trống, có bộ lọc, không có bộ lọc, đang chọn nhiều mục, có mục không còn, có phim sắp phát hành, lỗi, mất mạng | | |
-| 042-3 | Dải Danh sách của tôi trên trang chủ | Có mục, ẩn khi trống | | |
-| 042-iPad | Bản iPad | Trên iPad, số cột của lưới tăng theo bề rộng. | | |
+| 042-1 | Nút lưu | Chưa lưu, đã lưu | Đạt | |
+| 042-2 | Danh sách của tôi | Đang tải, trống, có bộ lọc, không có bộ lọc, đang chọn nhiều mục, có mục không còn, có phim sắp phát hành, lỗi, mất mạng | Đạt | |
+| 042-3 | Dải Danh sách của tôi trên trang chủ | Có mục, ẩn khi trống | Đạt | |
+| 042-iPad | Bản iPad | Trên iPad, số cột của lưới tăng theo bề rộng. | Đạt | |
 
 ### F-043 Tải xuống xem offline
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 043-1 | Nút tải ở trang phim và ở từng tập | Chưa tải, đang chờ, đang tải có phần trăm, đã tạm dừng, đã tải, sắp hết hạn, đã hết hạn, chưa tải được | | |
-| 043-2 | Bảng Tải xuống | Phim lẻ, phim bộ có phần chọn tập, đang tính dung lượng, không đủ chỗ | | |
-| 043-3 | Trang Tải xuống | Trống khi có mạng, trống khi không có mạng, có hàng chờ, chỉ có bản đã tải, nhiều tập của một phim, đang chọn để xoá, cần đăng nhập lại | | |
-| 043-4 | Một bản tải trong trang Tải xuống | Đang chờ, đang chờ mạng, đang chờ Wi-Fi, đang tải, đã tạm dừng, hết chỗ, lỗi, đã tải, xem dở, sắp hết hạn, đã hết hạn | | |
-| 043-5 | Khi bấm bản đã hết hạn | Có mạng, không có mạng, gói hết hạn, không còn được phép tải | | |
-| 043-6 | Màn báo mất mạng | Có bản tải, không có bản tải | | |
-| 043-iPad | Bản iPad | Mã lỗi trong bảng lỗi là ví dụ, app hiện mã hệ thống trả về. Trên iPad, bảng Tải xuống hiện trong một khung ở giữa; trang Tải xuống dùng nhiều cột khi đủ rộng. | | |
+| 043-1 | Nút tải ở trang phim và ở từng tập | Chưa tải, đang chờ, đang tải có phần trăm, đã tạm dừng, đã tải, sắp hết hạn, đã hết hạn, chưa tải được | Đạt | |
+| 043-2 | Bảng Tải xuống | Phim lẻ, phim bộ có phần chọn tập, đang tính dung lượng, không đủ chỗ | Đạt | |
+| 043-3 | Trang Tải xuống | Trống khi có mạng, trống khi không có mạng, có hàng chờ, chỉ có bản đã tải, nhiều tập của một phim, đang chọn để xoá, cần đăng nhập lại | Đạt | |
+| 043-4 | Một bản tải trong trang Tải xuống | Đang chờ, đang chờ mạng, đang chờ Wi-Fi, đang tải, đã tạm dừng, hết chỗ, lỗi, đã tải, xem dở, sắp hết hạn, đã hết hạn | Đạt | |
+| 043-5 | Khi bấm bản đã hết hạn | Có mạng, không có mạng, gói hết hạn, không còn được phép tải | Đạt | |
+| 043-6 | Màn báo mất mạng | Có bản tải, không có bản tải | Đạt | |
+| 043-iPad | Bản iPad | Mã lỗi trong bảng lỗi là ví dụ, app hiện mã hệ thống trả về. Trên iPad, bảng Tải xuống hiện trong một khung ở giữa; trang Tải xuống dùng nhiều cột khi đủ rộng. | Đạt | |
 
 ### F-081 Nhãn Thuyết minh AI, Đa ngôn ngữ
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 081-1 | Poster | Không có nhãn, một nhãn, hai nhãn, có cả ba nhưng chỉ hiện hai | | |
-| 081-2 | Trang phim | Không có nhãn, một nhãn, đủ các nhãn xuống hai dòng, cỡ chữ lớn nhất của iOS | | |
+| 081-1 | Poster | Không có nhãn, một nhãn, hai nhãn, có cả ba nhưng chỉ hiện hai | Đạt | |
+| 081-2 | Trang phim | Không có nhãn, một nhãn, đủ các nhãn xuống hai dòng, cỡ chữ lớn nhất của iOS | Đạt | |
 
 ### F-082 Biểu tượng Full HD và 4K
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 082-1 | Biểu tượng chất lượng | Full HD, 4K; trên poster và trong trang phim; cỡ chữ thường và cỡ chữ lớn nhất | | |
-| 082-2 | Trang phim | Có câu báo gói không có mức cao nhất | | |
+| 082-1 | Biểu tượng chất lượng | Full HD, 4K; trên poster và trong trang phim; cỡ chữ thường và cỡ chữ lớn nhất | Đạt | |
+| 082-2 | Trang phim | Có câu báo gói không có mức cao nhất | Đạt | |
 
 ### F-108 Bộ sưu tập
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 108-1 | Tab Bộ sưu tập | Đang tải, một bộ, nhiều bộ, có phim chưa phát hành, lỗi, mất mạng | | |
-| 108-2 | Thẻ phim trong bộ | Đang mở, chưa xem, xem dở, đã xem | | |
-| 108-iPad | Bản iPad | Trên iPad cầm ngang, tab nằm ở cột phải của trang phim. | | |
+| 108-1 | Tab Bộ sưu tập | Đang tải, một bộ, nhiều bộ, có phim chưa phát hành, lỗi, mất mạng | Đạt | |
+| 108-2 | Thẻ phim trong bộ | Đang mở, chưa xem, xem dở, đã xem | Đạt | |
+| 108-iPad | Bản iPad | Trên iPad cầm ngang, tab nằm ở cột phải của trang phim. | Đạt | |
 
 ### F-109 Tìm theo diễn viên, đạo diễn
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 109-1 | Phần thông tin trong trang phim | Một đạo diễn, nhiều diễn viên, trên 5 diễn viên, không có tên nào | | |
-| 109-2 | Trang kết quả mở từ một tên | Theo F-025, ô tìm có sẵn tên | | |
+| 109-1 | Phần thông tin trong trang phim | Một đạo diễn, nhiều diễn viên, trên 5 diễn viên, không có tên nào | Đạt | |
+| 109-2 | Trang kết quả mở từ một tên | Theo F-025, ô tìm có sẵn tên | Chưa: `/person/[name]` là trang riêng theo file task, không phải trang tìm có sẵn tên theo F-025; tải lỗi, mất mạng, có kết quả đều đã thấy | |

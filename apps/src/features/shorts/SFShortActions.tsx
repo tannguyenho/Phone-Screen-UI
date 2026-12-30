@@ -1,50 +1,37 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { ELGlassButton } from '@/components/ELGlassButton';
-import { showToast } from '@/components/ELGlassToast';
 import type { IconName } from '@/components/ELIcon';
 import { ELText } from '@/components/ELText';
 import { share } from '@/hooks/share';
 import { useOpen } from '@/hooks/useOpen';
+import { useSave } from '@/hooks/useSave';
+import { compact } from '@/lib/format';
 import { useLibrary } from '@/stores/library';
 import { useSession } from '@/stores/session';
 import { useShorts } from '@/stores/shorts';
 import { space } from '@/theme';
 import type { ShortCard } from '@/types/shorts';
 
-/** 999, 1,2K, 123K, 1,5M: làm tròn xuống (FR-041-02). */
-function count(n: number) {
-  if (n < 1000) return String(n);
-  const value = n / (n < 1e6 ? 1000 : 1e6);
-  return `${String(value < 100 ? Math.floor(value * 10) / 10 : Math.floor(value)).replace('.', ',')}${n < 1e6 ? 'K' : 'M'}`;
-}
-
 /** Cột nút bên phải: thích, lưu, chia sẻ, âm thanh (FR-059-08 tới FR-059-10). Video vẫn phát khi bấm. */
 export function SFShortActions({ card, episode }: { card: ShortCard; episode: number | null }) {
   const open = useOpen();
   const signedIn = useSession((s) => !!s.account);
-  const saved = useLibrary((s) => signedIn && s.myList.includes(card.id));
   const liked = useLibrary((s) => signedIn && s.reactions[card.id] === 'like');
   const muted = useShorts((s) => s.muted);
   const what = card.type === 'short' ? 'video' : 'phim';
+  const { saved, save } = useSave(card.id, what);
 
   const like = () =>
-    open.withLogin(`Đăng nhập để MyTV ghi nhớ bạn thích hay không thích ${what} này.`, () => {
+    open.withLogin(`Đăng nhập để MyTV ghi nhớ bạn thích hay không thích ${what} này.`, (justSignedIn) => {
       // Khách bấm rồi mới đăng nhập mà hồ sơ đã thích từ trước thì giữ nguyên (FR-041-07).
-      if (!signedIn && useLibrary.getState().reactions[card.id] === 'like') return;
+      if (justSignedIn && useLibrary.getState().reactions[card.id] === 'like') return;
       useLibrary.getState().react(card.id, 'like');
-    });
-  const save = () =>
-    open.withLogin(`Đăng nhập để lưu ${what} này vào danh sách của bạn.`, () => {
-      const { myList, toggle } = useLibrary.getState();
-      if (!signedIn && myList.includes(card.id)) return;
-      if (toggle('myList', card.id)) showToast({ title: 'Đã lưu vào Danh sách của tôi.', actionLabel: 'Mở danh sách', onAction: () => open.push('/my-list') });
-      else showToast({ title: 'Đã bỏ khỏi Danh sách của tôi.', actionLabel: 'Hoàn tác', onAction: () => useLibrary.setState({ myList }) });
     });
   // Bảng chia sẻ mở thì video dừng, đóng thì phát tiếp (FR-059-11). Phim ngắn gửi đúng tập đang xem (FR-060-10).
   const send = async () => {
     const was = useShorts.getState().playing;
     useShorts.setState({ playing: false });
-    await share(card.title, episode ? `/short-series/${card.id}?episode=${episode}` : `/shorts?id=${card.id}`);
+    await share(card.title, episode ? `/short-series/${card.id}?episode=${episode}` : `/short/${card.id}`);
     if (was) useShorts.setState({ playing: true });
   };
   const mute = () => {
@@ -54,7 +41,7 @@ export function SFShortActions({ card, episode }: { card: ShortCard; episode: nu
   const likes = card.likeCount + (liked ? 1 : 0);
   return (
     <View style={styles.column}>
-      <Action icon="like" label={likes ? count(likes) : 'Thích'} name={`Thích ${card.title}, ${count(likes)} lượt thích`} active={liked} onPress={like} />
+      <Action icon="like" label={likes ? compact(likes) : 'Thích'} name={`Thích ${card.title}, ${compact(likes)} lượt thích`} active={liked} onPress={like} />
       <Action icon={saved ? 'check' : 'plus'} label={saved ? 'Đã lưu' : 'Lưu'} name={saved ? `Bỏ ${card.title} khỏi Danh sách của tôi` : `Lưu ${card.title} vào Danh sách của tôi`} onPress={save} />
       <Action icon="share" label="Chia sẻ" name={`Chia sẻ ${card.title}`} onPress={() => void send()} />
       <Action icon={muted ? 'mute' : 'volume'} label={muted ? 'Đang tắt' : 'Tiếng'} name={muted ? 'Bật tiếng' : 'Tắt tiếng'} onPress={mute} />

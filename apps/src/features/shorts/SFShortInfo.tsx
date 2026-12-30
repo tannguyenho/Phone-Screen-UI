@@ -73,9 +73,9 @@ function Source({ source }: { source: ShortSource }) {
   return (
     <ELGlassSurface onMedia interactive rounded="sheet" style={styles.source}>
       <Pressable onPress={go} accessibilityRole="button" accessibilityLabel={`${VERB[source.type]} ${source.title}`} style={({ pressed }) => [styles.link, pressed && styles.dim]}>
-        <ELIcon name={source.type === 'event' ? 'sport' : source.type === 'show' ? 'tv' : 'film'} size={20} tone="object-onmedia" />
+        <View style={styles.icon}><ELIcon name={source.type === 'event' ? 'sport' : source.type === 'show' ? 'tv' : 'film'} size={20} tone="object-onmedia" /></View>
         <ELText variant="subheadline" weight="600" tone="object-onmedia" numberOfLines={wraps ? undefined : 1} style={styles.shrink}>{`${VERB[source.type]} · ${source.title}`}</ELText>
-        <ELIcon name="forward" size={16} tone="object-onmedia" />
+        <View style={styles.icon}><ELIcon name="forward" size={16} tone="object-onmedia" /></View>
       </Pressable>
     </ELGlassSurface>
   );
@@ -88,5 +88,7 @@ const styles = StyleSheet.create({
   source: { maxWidth: '100%', backgroundColor: `${colors['bg-media']}66` },
   link: { flexDirection: 'row', alignItems: 'center', gap: space[2], minHeight: HIT, paddingVertical: space[2], paddingHorizontal: space[3] },
   shrink: { flexShrink: 1 },
+  // Tên dài xuống dòng thì icon vẫn giữ cỡ.
+  icon: { flexShrink: 0 },
   dim: { opacity: 0.6 },
 });

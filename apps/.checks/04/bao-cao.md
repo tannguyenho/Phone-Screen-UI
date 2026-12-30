@@ -14,7 +14,16 @@ Dữ liệu mẫu: `src/types/title.ts`, `src/api/titles.ts`, `src/api/downloads
 
 ## Kết quả kiểm
 
-@@KET_QUA@@
+- `npm run -s typecheck`: không lỗi. `node scripts/check-code.mjs features/title features/library features/shorts features/home api/titles api/downloads api/library components hooks stores`: còn đúng 1 lỗi `CHUA_DUNG_MAN` ở `src/components/TPSoon.tsx`, là khung tạm có sẵn, không thuộc nhóm.
+- `check-ui --as vip`, bốn cỡ iphone, se, ipad, ipad-land: `/title/{hau-due-mat-troi, bo-gia, sap-chieu, nha-ba-nu, phim-dai}`, `/person/Lâm Hạo`, `/my-list`, `/downloads`: 32 lượt, 0 lỗi. Sau lần sửa cuối chạy lại bốn màn chính: 16 lượt, 0 lỗi.
+- `--text 1.5` ở iphone: 8 lượt, 0 lỗi. `--text 2`: 3 lượt, 0 lỗi.
+- `--net slow, error, offline, empty` và `--as guest, free, kids, expired, max`: không lỗi. Trạng thái lỗi và mất mạng của từng phần trong trang phim chụp bằng cách đổi `__demo.net` khi trang đã mở.
+- Bảy luồng Nối màn chạy được bằng `--do`. Luồng 1 bắt đầu từ thẻ ở dải Danh sách của tôi: thẻ ở dải Xem tiếp mở thẳng trình phát.
+- Short mở từ trang phim (đang phát) và từ tìm kiếm, quay lại về đúng trang, đúng chỗ cuộn, phim phát tiếp đúng giây.
+- Khách bấm Lưu rồi đăng nhập: phim có sẵn vẫn Đã lưu, phim chưa có thì được thêm. Thử ở trang phim, banner trang chủ; Thích ở trang phim; Lưu kênh ở trang kênh. Nút ở Shorts dùng chung mã, chưa thử riêng.
+- Cảnh báo độ tuổi không còn đè nút tua ở iphone, se, và chữ 1.5 (iphone).
+- Banner quảng cáo với `?ad=1`: khách, tài khoản miễn phí thấy; vip, trẻ em không thấy.
+- Checklist: 33 dòng Đạt, 1 dòng Chưa (109-2).
 
 ## Quyết định tự đưa ra
 
@@ -29,21 +38,30 @@ Dữ liệu mẫu: `src/types/title.ts`, `src/api/titles.ts`, `src/api/downloads
 - "Cần đăng nhập lại" của 043-3 dùng chung màn mời đăng nhập của khách.
 - Cỡ chữ từ 1,4 trở lên thì lưới thẻ bớt cột (iPhone còn hai cột) để tên phim không bị cắt.
 
-## Lỗi ở phần dùng chung và cách sửa đề nghị
+- Trang một cột trên iPhone không tự cuộn xuống tập đang xem; cột phải iPad và bảng trong trình phát thì có.
+- Khách đăng nhập xong hoặc đổi hồ sơ khi đang ở trang phim: trang tải lại ngầm để có chỗ xem dở của hồ sơ.
+- `/shorts?id=` vẫn chạy cho đường dẫn cũ; đường dẫn chia sẻ mới là `/short/[id]`.
 
-1. `src/components/MCVideoStage.tsx` dòng 85 và 204: khi chưa đo xong, khung hình cao theo bề rộng cả cửa sổ. Trên iPad cầm ngang khung cao 664 thay vì 385 rồi mới co lại, chụp được ở `.checks/04/them/title_ttl_tenet.vip.ipad-land.png`. Đề nghị: khi không toàn màn hình thì để khung tự tính bằng `aspectRatio: 16 / 9`, chỉ dùng số đo cho phần chạm.
-2. `src/hooks/useLayout.ts`: `big` đọc `fontScale` của cửa sổ, trên web luôn bằng 1 nên bản xem thử không bao giờ bớt cột; ngưỡng 1,6 cũng cao, ở 1,5 tên phim trong `MCGrid` bị cắt. Đề nghị: dùng `useTextScale()` và hạ ngưỡng xuống 1,4. Sửa xong thì bỏ được `src/features/library/useCardWidth.ts`.
-3. `src/components/TPStage.tsx`, `ELGlassSheet`: không nhận `ref` cuộn. Vì vậy Tới tập và mở bảng tập ở đúng tập đang xem chỉ cuộn được trên web, và chưa nhớ được vị trí cuộn của từng phần. Đề nghị: thêm `ref` kiểu `ScrollHandle` như `MCScrollFrame`.
-4. `src/components/ELImage.tsx`: ảnh dọc đặt vào khung ngang bị cắt ở giữa, mất mặt nhân vật (Bố già, Bùa yêu, Tấm lòng của biển). Đề nghị: thêm ảnh ngang cho các phim này, hoặc cho `ELImage` nhận vị trí ảnh và lệch lên trên.
-5. `src/components/MCLoad.tsx`: câu mất mạng cố định, khác câu "Không có kết nối mạng." của ER-039-02, ER-040-02, ER-108-02. Trang phim tự xử lý câu này. Đề nghị: thêm prop `offlineText`.
-6. `src/components/MCPageHeader.tsx`: tiêu đề xuống hai dòng thì nút phải nằm theo đỉnh, nút quay lại nằm giữa (thấy ở `/my-list` với `--text 1.5`). Nguyên nhân là nút có chữ tự căn `flex-start`. Đề nghị: bọc `right` trong một `View` ở `MCPageHeader`.
-7. Toast: nút hành động đo được 100x35 khi đang chạy hiệu ứng vào, nên `check-ui` báo `VUNG_CHAM` nếu chụp đúng lúc đó.
-8. `ELGlassSheet`: nền kính mỏng, nút cam của trang phim ở phía sau hiện thành vệt cam dưới ô chọn trong bảng. Đề nghị: tăng độ đậm của nền bảng.
-9. `sourceOf` (nhóm 05): mở thẳng `/player` thì không nhận ra phim mẫu riêng của nhóm 04 và các đoạn trailer.
+## Phần dùng chung đã sửa
+
+- `MCVideoStage`: hạ nút giữa ở khung hẹp để không bị dòng cảnh báo độ tuổi đè.
+- `useScrollHandle`, `TPStage`, `ELGlassSheet`, `MCSidePanel`, `MCEpisodeList`: cuộn tới tập bằng ref (`Reveal`), không còn dùng `scrollIntoView` của web.
+- `useOpen`, `stores/login`: `withLogin` báo cho hàm gọi lại biết khách vừa đăng nhập xong. `useSave` (mới) dùng ở trang phim, banner, Shorts; `MCChannelList` sửa cùng cách.
+- `MCLoad`: mất mạng mà hồ sơ có bản tải thì dùng câu TB-043-09.
+- `MCContentCard`, `api/catalog`: tối đa hai nhãn, đúng thứ tự FR-081-02.
+- `lib/format`: thêm `compact`. `stores/downloads`: đổi Chỉ tải bằng Wi-Fi thì hàng chờ dừng hoặc tải tiếp (chưa thử riêng phần hàng chờ).
+- `features/shorts/SFShorts`: mở lại một Short thì bắt đầu từ đúng video đó.
+
+## Lỗi còn lại ở phần dùng chung
+
+1. Toast: nút hành động đo được 100x35 khi đang chạy hiệu ứng vào, `check-ui` có thể báo `VUNG_CHAM`.
+2. `ELGlassSheet`: nền kính mỏng, bản xem thử thấy nút cam phía sau.
+3. `sourceOf` (nhóm 05): mở thẳng `/player` không nhận ra phim mẫu riêng của nhóm 04 và các đoạn trailer.
+4. Dữ liệu mẫu `api/search` và `api/shorts` đặt tên khác nhau cho cùng một Short: bấm "Hậu trường Hậu duệ mặt trời" thì mở video tên "Lần gặp đầu tiên".
 
 ## Việc chưa xong
 
-- Banner quảng cáo ở trang phim (F-073): chưa có component dùng chung.
-- Tự gia hạn bản tải khi mở app (FR-043-10) và lỗi mất mạng khi bấm Thích, Lưu: cần lớp mạng thật.
+- 109-2: chờ quyết định giữ trang riêng hay mở trang tìm có sẵn tên theo F-025.
+- Tự gia hạn bản tải khi mở app (FR-043-10) cần lớp mạng thật.
 - Ảnh của mọi tập đang dùng chung ảnh phim.
-- Chưa đo hiệu năng danh sách 30 tập có nút kính trên máy thật. Mọi kiểm tra ở trên chạy trên web.
+- Chưa thử trên iPhone, iPad thật; mọi kiểm tra chạy trên web, kể cả phần cuộn tới tập. Chưa so lại với Figma trong lượt này.

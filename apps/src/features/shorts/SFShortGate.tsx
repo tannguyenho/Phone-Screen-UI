@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { entitlementOf } from '@/api/entitlement';
+import { entitlementOf, recheck } from '@/api/entitlement';
 import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELText } from '@/components/ELText';
 import { useOpen } from '@/hooks/useOpen';
@@ -36,6 +36,7 @@ export function SFShortGate({ block, card, access, onClose }: { block: NonNullab
   const viewer = useViewer();
   const left = useShorts((s) => s.trial[card.id]);
   const [shut, setShut] = useState(false);
+  const [, redraw] = useState(0);
   const What = card.type === 'short' ? 'Video' : 'Phim';
 
   if (block === 'age') {
@@ -51,7 +52,8 @@ export function SFShortGate({ block, card, access, onClose }: { block: NonNullab
   const isOver = left === 0;
   const now = isOver ? { ...right, state: 'PLAN_REQUIRED' as const, trialRemainingSec: 0, expiredPlan: null } : right;
   const { primary, secondary } = accessButtons(now, viewer, null);
-  const press = () => (primary.action === 'trial' ? useShorts.setState((s) => ({ trial: { ...s.trial, [card.id]: right.trialRemainingSec ?? 0 }, untouched: 0 })) : open.access(primary.action, card.id, primary.planId));
+  const retry = () => (recheck(), redraw((n) => n + 1));
+  const press = () => (primary.action === 'retry' ? retry() : primary.action === 'trial' ? useShorts.setState((s) => ({ trial: { ...s.trial, [card.id]: right.trialRemainingSec ?? 0 }, untouched: 0 })) : open.access(primary.action, card.id, primary.planId));
   const close = isOver ? (shut ? undefined : () => setShut(true)) : onClose;
   return (
     <Panel
@@ -59,7 +61,7 @@ export function SFShortGate({ block, card, access, onClose }: { block: NonNullab
       buttons={
         <>
           <ELGlassButton label={primary.label} dense material="tinted" onPress={press} />
-          {isOver && !shut && <ELGlassButton label="Xem các gói khác" dense onMedia onPress={() => open.access('buy', card.id)} />}
+          {isOver && !shut && right.isSoldInApp && <ELGlassButton label="Xem các gói khác" dense onMedia onPress={() => open.access('buy', card.id)} />}
           {secondary && <ELGlassButton label={secondary.label} dense onMedia onPress={() => open.access(secondary.action, card.id, secondary.planId)} />}
           {close && <ELGlassButton label="Đóng" dense onMedia onPress={close} />}
         </>

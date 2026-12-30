@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { recheck } from '@/api/entitlement';
 import type { ContinueItem } from '@/api/home';
 import { ELGlassMenu } from '@/components/ELGlassMenu';
 import { showToast } from '@/components/ELGlassToast';
@@ -33,7 +34,7 @@ export function SFFeed({ feed, isHome, onGoHome }: { feed: Feed; isHome: boolean
     >
       {(page) => (
         <View style={styles.page}>
-          {page.banner.length > 0 && <SFBanner items={page.banner} height={feed.bannerHeight} />}
+          {page.banner.length > 0 && <SFBanner items={page.banner} height={feed.bannerHeight} onRecheck={() => (recheck(), void feed.page.reload())} />}
           {isHome && (
             <>
               <ContinueRail items={feed.watching.data ?? []} />

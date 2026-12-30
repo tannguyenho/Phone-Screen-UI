@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import type { AgeRating } from '@/types/content';
 import { demo } from './demo';
 import { useSession } from './session';
+import { useSettings } from './settings';
 
 // Bản tải trên máy của hồ sơ đang xem (F-043). Tiến độ chạy giả bằng đồng hồ ở cuối file, tới khi nối việc tải thật.
 
@@ -146,6 +147,13 @@ export function useMyDownloads(): Download[] {
   useEffect(() => void (running = true), []);
   return kids ? items.filter((item) => item.ageRating === 'P' || item.ageRating === 'K') : items;
 }
+
+// Bật lại Chỉ tải bằng Wi-Fi lúc đang dùng dữ liệu di động thì hàng chờ dừng ở phần đã tải; tắt đi thì tải tiếp (FR-076-04).
+useSettings.subscribe(({ downloadWifiOnly }, before) => {
+  if (downloadWifiOnly === before.downloadWifiOnly || useDownloads.getState().onWifi) return;
+  const from = downloadWifiOnly ? ['loading', 'queued'] : ['wait-wifi'];
+  useDownloads.setState((s) => ({ items: s.items.map((x) => (from.includes(x.state) ? { ...x, state: downloadWifiOnly ? 'wait-wifi' : 'queued' } : x)) }));
+});
 
 const MB_PER_SECOND = 40;
 // Tải lần lượt theo thứ tự bấm: xong một bản thì bản đang chờ kế tiếp chạy (FR-043-05). Mất mạng thì cả hàng chờ mạng.

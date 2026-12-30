@@ -11,7 +11,6 @@ import { MCContentCard } from '@/components/MCContentCard';
 import { MCEpisodeList } from '@/components/MCEpisodeList';
 import { MCLoad } from '@/components/MCLoad';
 import { MCSectionTitle } from '@/components/MCSectionTitle';
-import { MCState } from '@/components/MCState';
 import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
@@ -28,16 +27,23 @@ export function SFTitleSections({ title, episode, clipId, onEpisode, onClip }: {
   const { height } = useLayout();
   const [chosen, setChosen] = useState<TitleSection | null>(null);
   const section = chosen && title.sections.includes(chosen) ? chosen : title.sections[0];
+  // Phần đã mở thì giữ lại, về lại là thấy ngay, kể cả khi vừa mất mạng (ER-040-02).
+  const [seen, setSeen] = useState([section]);
+  if (!seen.includes(section)) setSeen([...seen, section]);
   const { id } = title;
   return (
     // Đã đổi phần thì giữ đủ chiều cao, để trang không nhảy lên khi phần mới ngắn hơn hoặc còn đang tải.
     <View style={[styles.box, chosen && { minHeight: height * 0.75 }]}>
       <MCChipRow items={title.sections.map((key) => ({ key, label: NAME[key] }))} value={section} onChange={setChosen} accessibilityLabel="Các phần của trang phim" />
-      {section === 'episodes' && <MCEpisodeList titleId={id} current={episode} onSelect={onEpisode} />}
-      {section === 'collection' && <Collections id={id} />}
-      {section === 'clips' && <Clips id={id} playing={clipId} onClip={onClip} />}
-      {section === 'related' && <Cards key="related" call={() => getRelated(id)} id={id} />}
-      {section === 'shorts' && <Cards key="shorts" call={() => getShorts(id)} id={id} />}
+      {seen.map((key) => (
+        <View key={key} style={key !== section && styles.hidden}>
+          {key === 'episodes' && <MCEpisodeList titleId={id} current={episode} onSelect={onEpisode} />}
+          {key === 'collection' && <Collections id={id} />}
+          {key === 'clips' && <Clips id={id} playing={clipId} onClip={onClip} />}
+          {key === 'related' && <Cards call={() => getRelated(id)} id={id} />}
+          {key === 'shorts' && <Cards call={() => getShorts(id)} id={id} />}
+        </View>
+      ))}
     </View>
   );
 }
@@ -45,8 +51,7 @@ export function SFTitleSections({ title, episode, clipId, onEpisode, onClip }: {
 /** Tải một phần. Phim đang phát không dừng khi phần này lỗi hay mất mạng. */
 function Section<T>({ call, id, errorText, skeleton, children }: { call: () => Promise<T[]>; id: string; errorText: string; skeleton: ReactNode; children: (items: T[]) => ReactNode }) {
   const load = useLoad(call, [id]);
-  if (load.status === 'offline') return <MCState inline icon="offline" text="Không có kết nối mạng." action={{ label: 'Thử lại', onPress: () => void load.reload() }} />;
-  return <MCLoad load={load} inline errorText={errorText} skeleton={skeleton}>{children}</MCLoad>;
+  return <MCLoad load={load} inline errorText={errorText} offlineText="Không có kết nối mạng." skeleton={skeleton}>{children}</MCLoad>;
 }
 
 /** Lưới chia theo bề rộng của cột chứa nó: trên iPad cầm ngang, phần này nằm ở cột phải. */
@@ -59,7 +64,7 @@ function Grid({ wide, children }: { wide?: boolean; children: (width: number) =>
   const width = column - gutter * 2;
   const count = wide ? (width >= 700 ? 3 : 2) : width >= 700 ? 5 : width >= 480 ? 4 : big ? 2 : 3;
   return (
-    <View onLayout={(event) => setColumn(event.nativeEvent.layout.width)} style={[styles.grid, { paddingHorizontal: gutter }]}>
+    <View onLayout={({ nativeEvent: { layout: { width: now } } }) => now && setColumn(now)} style={[styles.grid, { paddingHorizontal: gutter }]}>
       {children(Math.floor((width - space[3] * (count - 1)) / count))}
     </View>
   );
@@ -123,11 +128,11 @@ function Collections({ id }: { id: string }) {
 }
 
 /** Một phim trong bộ, đánh số theo thứ tự nên xem (F-108). */
-function Part({ item: { card, order, isCurrent, isCompleted, releaseAt } }: { item: CollectionItem }) {
+function Part({ item: { card, order, isCurrent, isUpcoming, isCompleted, releaseAt } }: { item: CollectionItem }) {
   const open = useOpen();
   const { progress } = card;
   const left = progress && Math.max(1, Math.ceil((progress.durationSec - progress.positionSec) / 60));
-  const state = isCurrent ? 'Đang mở' : releaseAt ? `Phát hành ngày ${date(releaseAt)}` : left ? `Còn ${left} phút` : isCompleted ? 'Đã xem' : null;
+  const state = isCurrent ? 'Đang mở' : isUpcoming ? (releaseAt ? `Phát hành ngày ${date(releaseAt)}` : 'Sắp phát hành') : left ? `Còn ${left} phút` : isCompleted ? 'Đã xem' : null;
   const body = (
     <>
       <ELText variant="title3" tone="object-secondary" align="center" style={styles.order}>{order}</ELText>
@@ -156,7 +161,8 @@ function Part({ item: { card, order, isCurrent, isCompleted, releaseAt } }: { it
 }
 
 const styles = StyleSheet.create({
-  box: { gap: space[3] },
+  box: { gap: space[3], paddingTop: space[2] },
+  hidden: { display: 'none' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space[3], rowGap: space[5] },
   dim: { opacity: 0.6 },
   mark: { position: 'absolute', left: space[2], top: space[2], width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors['bg-media_scrim'] },

@@ -5,7 +5,7 @@ export type AgeRating = 'P' | 'K' | 'T13' | 'T16' | 'T18';
 export type Access = 'FREE' | 'PLAN' | 'MIXED';
 export type ContentBadge = 'AI_DUB' | 'MULTI_LANGUAGE' | 'FHD' | 'UHD';
 
-export type EntitlementState = 'PLAYABLE' | 'LOGIN_REQUIRED' | 'TRIAL_AVAILABLE' | 'PLAN_REQUIRED' | 'PROFILE_RESTRICTED' | 'UPCOMING' | 'UNAVAILABLE';
+export type EntitlementState = 'PLAYABLE' | 'LOGIN_REQUIRED' | 'TRIAL_AVAILABLE' | 'PLAN_REQUIRED' | 'PROFILE_RESTRICTED' | 'UPCOMING' | 'UNAVAILABLE' | 'UNCHECKED';
 
 export type PlanRef = { id: string; name: string };
 
@@ -17,6 +17,8 @@ export type Entitlement = {
   isUpgrade: boolean;
   access: Access;
   currentPlan: PlanRef | null;
+  /** Gói đang dùng thiếu gì: không có nội dung này, hoặc không xem được trên loại máy đang dùng. */
+  missing: 'CONTENT' | 'DEVICE_TYPE' | null;
   expiredPlan: (PlanRef & { expiredAt: string }) | null;
   isSoldInApp: boolean;
 };

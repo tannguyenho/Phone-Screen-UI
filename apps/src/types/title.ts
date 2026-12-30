@@ -54,7 +54,7 @@ export type Episode = {
 
 export type Clip = { id: string; kind: 'TRAILER' | 'BEST_CUT'; name: string; imageUrl: string; durationSec: number; ageRating: AgeRating };
 
-export type CollectionItem = { order: number; isCurrent: boolean; releaseAt: string | null; isCompleted: boolean; card: ContentCard };
+export type CollectionItem = { order: number; isCurrent: boolean; isUpcoming: boolean; releaseAt: string | null; isCompleted: boolean; card: ContentCard };
 export type Collection = { id: string; name: string; items: CollectionItem[] };
 
 export type Person = { name: string; roles: string[]; items: ContentCard[] };

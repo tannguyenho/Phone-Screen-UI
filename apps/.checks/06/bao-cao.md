@@ -20,7 +20,12 @@ File mới ngoài danh sách trong `06-the-thao.md`: `src/api/sports.ts` (dữ l
 
 ## Kiểm đã chạy
 
-KET_QUA
+- `npm run typecheck`: không lỗi. `check-code` cho `features/sports`, `api/sports`, `api/events`, `api/entitlement`, `lib/access`, `MCTrial`, `MCAccessPanel`, `useOpen`, route Thể thao: ĐẠT.
+- `check-ui`: mọi route của nhóm ở iphone; các màn chính ở se, ipad, ipad-land và chữ 1.5. Lần chạy cuối không còn lỗi, trừ các lượt sai do nhãn trong bước `--do` (đã chạy lại đúng nhãn).
+- Trang sự kiện với guest, free, vip, max, expired, kids: đã xem ảnh từng loại.
+- Sáu luồng Nối màn: chạy đủ bằng `--do`, đạt.
+- Kịch bản quyền xem (bản web): `?right=fail` (ER-072-01, Thử lại), `?right=unsold` (ER-072-03, Gọi tổng đài), `?right=device` (TB-072-04). Đã xem cả ở trang phim và highlight.
+- Chưa kiểm: kính thật (`--glass`), máy iPhone thật, so với Figma (không có mã file trong tài liệu được giao).
 
 ## Quyết định tự đưa ra
 
@@ -33,23 +38,28 @@ KET_QUA
 7. Trận hoãn ghi "Giờ cũ là …" trong Thông tin trận, để không hiểu nhầm là giờ mới.
 8. Thẻ và danh sách highlight chỉ ghi "AI cắt · ngày"; tên giải nằm ở trang highlight.
 9. Hàng ngày của Lịch là `DayStrip` riêng trong `SFSchedule`, vì `MCChipRow` không đưa mục đang chọn vào tầm nhìn ở lần vẽ đầu.
-10. Bảng đếm ngược và câu báo trên khung hình có thêm nền `bg-media_scrim` sau lớp kính, để đọc được cả khi kính chưa vẽ xong.
+10. Bỏ nền `bg-media_scrim` của bảng đếm ngược và câu báo, vì mặt kính `panel` đã có nền tối riêng.
+11. Hàng giải ở `/sports` dùng `MCTextTabs` thay `MCChipRow` ghi trong tài liệu, theo quyết định tab danh mục là chữ thường.
+12. Người có gói nhưng gói thiếu nội dung được xem thử 15 phút rồi mới phải nâng cấp (FR-072-06, AC-072-08). Trước đây bị khoá ngay. Đổi cho mọi nội dung trong app.
+13. Khách mở sự kiện cần gói chưa diễn ra thấy Mua gói; bấm thì mời đăng nhập trước.
+14. Người cần nâng cấp trước giờ thấy cả TB-072-03 (hoặc 04) và TB-072-06.
+15. Trận V.League đổi sang ảnh `league/afc`, vì ảnh cũ là lịch SEA Games. Thêm trận mẫu `evt_het-han`.
+
+## File dùng chung đã sửa
+
+`types/content.ts` (trạng thái `UNCHECKED`, trường `missing`), `useOpen` (hành động `support`, `downloads`), `MCAccessPanel` (Thử lại), `MCTrial` (nội dung không bán trong app thì không mời mua). Giữ nguyên props.
 
 ## Lỗi ở phần dùng chung và cách sửa đề nghị
 
 | Chỗ | Lỗi | Cách sửa |
 |---|---|---|
-| `ELGlassButton.web` | Nhận `onMedia` nhưng không dùng. Trên ảnh nền sáng, trước khi kính vẽ xong, nút Quay lại gần như mất | Khi `onMedia` và không `solid`: `backgroundColor: colors['bg-media_scrim']` |
-| `ELGlassSurface.web` | `kind="panel"` có `onMedia` cũng không có nền dự phòng | Như trên |
-| `MCChipRow` | Chỉ cuộn khi `value` đổi sau lúc đo; mở màn với mục chọn ở xa thì không thấy mục đó | Trong `onLayout` của mục đang chọn, lần đầu gọi `scrollTo` không hoạt ảnh |
-| `usePlayGate` | Câu mời đăng nhập viết cứng "phim này" cho mọi nội dung | Thêm `invite?: string` vào `Options` |
-| `useOpen.content` | Thẻ `clip` mở `/player/[id]` mà chưa `start` nguồn, highlight mở từ nơi khác không có hình | Đổi `clip` sang `/highlights` kèm `id` |
-| `MCSectionTitle` | Có `onPress` thì tên phần mất vai trò tiêu đề, VoiceOver không nhảy theo tiêu đề được | Để chữ là `heading`, chỉ "Xem tất cả" là nút |
-| `/sports`, `TPTabRoot` | `check-ui` báo "tiêu đề:0": tab không có tên trang cho VoiceOver | Thêm tiêu đề ẩn mang tên tab |
-| `MCVideoStage` | Luồng trực tiếp hỏng vẫn báo "Mã lỗi: 103" | Nhận câu thay thế theo loại nội dung |
-| `check-ui` | `tap` và `expect` không chờ màn mới tải xong; máy bận thì báo thiếu chữ dù màn đúng | Thử lại trong vài giây trước khi báo lỗi |
-| Ảnh mẫu | `sport/u17-chau-a` có chữ của ứng dụng đối thủ; `channel/on-sports-plus` có mảnh thừa ở góc | Thay ảnh, cắt lại logo |
+| `SFShortGate` | Nút Thử lại của ER-072-01 chưa có tác dụng, hết xem thử vẫn hiện "Xem các gói khác" khi nội dung không bán trong app (đọc code, chưa chạy) | Gọi `recheck()` khi `action === 'retry'`; ẩn nút khi `!isSoldInApp` |
+| `SFBanner` | `retry` cũng chưa được xử lý (đọc code, chưa chạy) | Như trên |
+| Ảnh mẫu | `sport/u17-chau-a` có chữ của ứng dụng khác (ghi từ lượt trước); `sport/viet-nam-bo-dao-nha` có logo đơn vị khác ở góc | Thay ảnh |
 
 ## Việc chưa xong
 
-CHUA_XONG
+- 056-6: thông báo đẩy của iOS.
+- Trận tự chuyển từ sắp diễn ra sang trực tiếp: dữ liệu mẫu đứng yên, chỉ có trạng thái chờ.
+- ER-055-04, ER-057-04 chưa dựng.
+- Tắt Tự phát tập kế trong Cài đặt rồi mở highlight: chưa thử; trạng thái không đếm ngược mới thấy qua nút Huỷ.

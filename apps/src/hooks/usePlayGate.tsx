@@ -26,7 +26,7 @@ export function usePlayGate() {
     const What = what[0].toUpperCase() + what.slice(1);
     const right = entitlementOf(source.id, access, age);
     if (right.state === 'LOGIN_REQUIRED') {
-      const invite = access === 'PLAN' ? `Đăng nhập để xem ${what} này. ${What} này cần gói.` : `${What} này dành cho người từ 18 tuổi. Đăng nhập để xem.`;
+      const invite = access === 'PLAN' ? `Đăng nhập để xem ${what} này. ${What} này cần gói.` : `${What} này dành cho người từ ${age?.slice(1)} tuổi. Đăng nhập để xem.`;
       // Vừa đăng nhập xong mà chưa có gói thì vào xem thử luôn (FR-002-20).
       return open.withLogin(invite, () => play(source, access, { at, trial: true }));
     }

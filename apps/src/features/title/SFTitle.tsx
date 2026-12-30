@@ -5,6 +5,7 @@ import { clipSource, episodeAccess, getRelated, getTitle, resumeAt, titleSource 
 import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELSkeleton } from '@/components/ELSkeleton';
 import { ELText } from '@/components/ELText';
+import { MCAdBanner } from '@/components/MCAdBanner';
 import { MCGrid, MCGridSkeleton } from '@/components/MCGrid';
 import { MCLoad } from '@/components/MCLoad';
 import { MCPlayOptions } from '@/components/MCPlayOptions';
@@ -17,7 +18,7 @@ import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
 import { usePlayGate } from '@/hooks/usePlayGate';
 import { usePlayback, type PlaySource } from '@/stores/playback';
-import { useViewer } from '@/stores/session';
+import { useSession, useViewer } from '@/stores/session';
 import { colors, space } from '@/theme';
 import type { Clip, Title } from '@/types/title';
 import { SFDownloadSheet } from './SFDownloadSheet';
@@ -29,6 +30,14 @@ export function SFTitle({ id, episode }: { id: string; episode?: number }) {
   const open = useOpen();
   const kids = useViewer() === 'kids';
   const load = useLoad(() => getTitle(id, episode), [id, episode]);
+  // Khách đăng nhập xong hoặc đổi hồ sơ: lấy lại chỗ xem dở của hồ sơ đó, trang vẫn đứng yên.
+  const profile = useSession((s) => s.profile?.id);
+  const shown = useRef(profile);
+  const { reload } = load;
+  useEffect(() => {
+    if (shown.current !== profile) void reload();
+    shown.current = profile;
+  }, [profile, reload]);
   const title = load.data;
   if (!title) {
     if (load.status === 'loading' || load.status === 'slow') return <Waiting slow={load.status === 'slow'} />;
@@ -46,11 +55,12 @@ export function SFTitle({ id, episode }: { id: string; episode?: number }) {
       </TPPage>
     );
   }
-  return <Screen title={title} reload={load.reload} />;
+  return <Screen title={title} reload={reload} />;
 }
 
 function Screen({ title, reload }: { title: Title; reload: () => Promise<void> }) {
   const open = useOpen();
+  const profile = useSession((s) => s.profile?.id);
   const gate = usePlayGate();
   const now = usePlayback((s) => s.now);
   const ended = usePlayback((s) => s.ended);
@@ -137,10 +147,11 @@ function Screen({ title, reload }: { title: Title; reload: () => Promise<void> }
             onFullscreen={enlarge}
           />
         }
-        side={title.sections.length > 0 && <SFTitleSections title={title} episode={episode} clipId={clip && now?.id === clip.id ? clip.id : null} onEpisode={(wanted) => play(wanted)} onClip={playClip} />}
+        side={title.sections.length > 0 && <SFTitleSections key={profile} title={title} episode={episode} clipId={clip && now?.id === clip.id ? clip.id : null} onEpisode={(wanted) => play(wanted)} onClip={playClip} />}
         onReload={reload}
       >
         <SFTitleInfo title={title} playing={mine} episode={episode} onPlay={(trial) => play(episode, trial)} onTrailer={title.trailer ? () => playClip(title.trailer!) : undefined} onFullscreen={enlarge} />
+        <MCAdBanner place="title" />
       </TPStage>
       <SFDownloadSheet title={title} />
     </>

@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { catchupOf, findChannel } from '@/api/channels';
@@ -7,6 +7,8 @@ import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELGlassTabs } from '@/components/ELGlassTabs';
 import { MCAppHeader } from '@/components/MCAppHeader';
 import { MCChannelList } from '@/components/MCChannelList';
+import { MCAlternatives, MCSignalCover, useChannelSignal } from '@/components/MCChannelSignal';
+import { MCSubtitleButton, MCSubtitleLine } from '@/components/MCChannelSubtitles';
 import { MCPlayOptions } from '@/components/MCPlayOptions';
 import { WHY } from '@/components/MCProgramList';
 import { MCState } from '@/components/MCState';
@@ -15,12 +17,11 @@ import { TPStage } from '@/components/TPStage';
 import { useLayout } from '@/hooks/useLayout';
 import { useOpen } from '@/hooks/useOpen';
 import { usePlayback } from '@/stores/playback';
+import { useSettings } from '@/stores/settings';
 import { space } from '@/theme';
 import type { Program } from '@/types/live';
 import { SFOnAir } from './SFOnAir';
 import { SFSchedule } from './SFSchedule';
-import { SFAlternatives, SFSignalCover, useSignal } from './SFSignal';
-import { SFSubtitleButton, SFSubtitleLine } from './SFSubtitles';
 import { useTvPlayer } from './useTvPlayer';
 
 type Tab = 'channels' | 'schedule';
@@ -42,9 +43,12 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
   const [tab, setTab] = useState<Tab>('channels');
   const [link, setLink] = useState(() => readLink(opened));
   const { channel, source, isOn, watch, cover, touched } = useTvPlayer(opened?.channelId, link.program);
+  const isFocused = useIsFocused();
   const isLive = isOn && source.kind === 'live';
-  const signal = useSignal(isLive ? channel.id : null);
+  const signal = useChannelSignal(isLive && isFocused ? channel.id : null);
   const problem = usePlayback((s) => s.problem);
+  // Màn hết phút xem thử có nút cam riêng.
+  const isTrialOver = isOn && source.trialSec === 0;
 
   const first = useRef(opened?.autoPlay && !link.why ? () => watch(channel, link.program) : null);
   useEffect(() => {
@@ -52,12 +56,22 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
     first.current = null;
   }, []);
 
-  // Rời trang thì kênh dừng, trừ khi vừa mở toàn màn hình của chính kênh đó.
+  // Rời trang lúc kênh đang phát thì kênh tự thu nhỏ, quay lại là hình về đúng chỗ (FR-031-12, FR-031-13). Mở toàn màn hình thì không tính là rời.
   const isLeavingToPlayer = useRef(false);
+  const isShrunk = useRef(false);
   useFocusEffect(
     useCallback(() => {
       isLeavingToPlayer.current = false;
-      return () => void (isLeavingToPlayer.current || usePlayback.getState().stop());
+      if (isShrunk.current) usePlayback.setState({ pip: false });
+      isShrunk.current = false;
+      return () => {
+        const s = usePlayback.getState();
+        // Bấm Thu nhỏ từ trước thì cửa sổ nhỏ giữ nguyên. Người xem tự bấm dừng thì giữ chỗ dừng (FR-034-08).
+        if (isLeavingToPlayer.current || s.pip || (s.now && !s.playing && !s.problem)) return;
+        if (!s.now || s.problem || !useSettings.getState().autoPip) return s.stop();
+        isShrunk.current = true;
+        usePlayback.setState({ pip: true, advert: null });
+      };
     }, []),
   );
   const fullscreen = () => {
@@ -71,7 +85,7 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
     (isOn && problem === 'offline' ? (
       <MCState inline onMedia icon="offline" text="Mất kết nối mạng." action={{ label: 'Thử lại', onPress: usePlayback.getState().retry }} secondary={{ label: 'Mở Tải xuống', onPress: () => open.push('/downloads') }} />
     ) : signal.signal ? (
-      <SFSignalCover {...signal} onChannel={(next) => watch(next)} />
+      <MCSignalCover {...signal} onChannel={(next) => watch(next)} />
     ) : !isOn && link.why ? (
       <MCState inline onMedia icon="history" text={link.why} action={{ label: 'Xem kênh trực tiếp', onPress: () => (setLink({}), watch(channel)) }} />
     ) : undefined);
@@ -88,7 +102,7 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
   return (
     <View onTouchStart={touched} style={styles.page}>
       <TPStage
-        header={opened ? undefined : <MCAppHeader calm={!!cover} />}
+        header={opened ? undefined : <MCAppHeader calm={!!cover || isTrialOver} />}
         stage={
           <MCVideoStage
             source={source}
@@ -97,11 +111,11 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
             lead={opened && <ELGlassButton icon="back" onMedia accessibilityLabel="Quay lại" onPress={open.back} />}
             tools={
               <View style={styles.tools}>
-                <SFSubtitleButton channel={channel} />
+                <MCSubtitleButton channel={channel} />
                 <MCPlayOptions source={source} sharePath={`/channel/${channel.id}`} />
               </View>
             }
-            label={isOn && <SFSubtitleLine channel={channel} source={source} />}
+            label={isOn && <MCSubtitleLine channel={channel} source={source} />}
             cover={message}
             onFullscreen={fullscreen}
           />
@@ -109,7 +123,7 @@ export function SFChannelPage({ opened }: SFChannelPageProps) {
         pinned={
           <>
             <SFOnAir channel={channel} source={source} isOn={isOn} signal={signal.signal} onLive={goLive} />
-            {!wide && signal.signal && signal.others && <View style={{ paddingHorizontal: gutter, paddingBottom: space[2] }}><SFAlternatives others={signal.others} onChannel={(next) => watch(next)} /></View>}
+            {!wide && signal.signal && signal.others && <View style={{ paddingHorizontal: gutter, paddingBottom: space[2] }}><MCAlternatives others={signal.others} onChannel={(next) => watch(next)} /></View>}
             {!split && <View style={[styles.tabs, { paddingHorizontal: gutter }]}><ELGlassTabs options={TABS} value={tab} onChange={setTab} accessibilityLabel="Danh sách kênh hoặc lịch phát sóng" style={styles.tabsBox} /></View>}
           </>
         }

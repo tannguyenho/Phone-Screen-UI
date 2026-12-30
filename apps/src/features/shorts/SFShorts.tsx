@@ -36,8 +36,10 @@ function Feed({ id }: { id?: string }) {
   const key = id ?? category;
   const epoch = useShorts((s) => s.epoch);
   const page = useShorts((s) => s.feeds[key]);
-  const at = useShorts((s) => s.at[key]);
+  const at = useShorts((s) => s.at[key]) ?? id;
   const load = useLoad(() => useShorts.getState().open(key), [key, epoch]);
+  // Mở lại đúng video này lần sau thì bắt đầu từ nó, không từ chỗ đã lướt tới (FR-040-06).
+  useEffect(() => (id ? () => useShorts.setState((s) => ({ at: { ...s.at, [id]: undefined } })) : undefined), [id]);
   const items = page?.items ?? [];
   const index = at === END ? items.length : Math.max(0, items.findIndex((item) => item.id === at));
 
@@ -60,8 +62,8 @@ function Feed({ id }: { id?: string }) {
   }, [index, key]);
   useFocusEffect(useCallback(() => (id ? undefined : onTabReselect(press)), [id, press]));
 
-  // Hướng dẫn một lần cho cả máy (TB-059-01).
-  const ready = focused && items.length > 0;
+  // Hướng dẫn một lần cho cả máy, ở lần đầu mở tab Shorts (TB-059-01).
+  const ready = focused && !id && items.length > 0;
   useEffect(() => {
     if (!ready || useShorts.getState().guided) return;
     useShorts.setState({ guided: true });

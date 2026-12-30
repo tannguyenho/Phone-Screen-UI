@@ -119,7 +119,7 @@ const setsOf = (id: string): Collection[] =>
       name,
       items: keys.map((k) => find(`ttl_${k}`)!).filter(visible).map((t, at) => {
         const { episode, progress } = targetOf(t);
-        return { order: at + 1, isCurrent: t.id === id, releaseAt: UPCOMING[t.id]?.releaseAt ?? null, isCompleted: isDone(t, episode), card: card(t, progress) };
+        return { order: at + 1, isCurrent: t.id === id, isUpcoming: t.id in UPCOMING, releaseAt: UPCOMING[t.id]?.releaseAt ?? null, isCompleted: isDone(t, episode), card: card(t, progress) };
       }),
     }))
     .filter((set) => set.items.length >= 2);

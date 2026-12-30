@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { saveLibrary } from '@/api/library';
 import { getSavedTitles } from '@/api/titles';
 import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELGlassMenu } from '@/components/ELGlassMenu';
@@ -22,7 +23,6 @@ import { space } from '@/theme';
 import type { SavedItem } from '@/types/title';
 import { SFInvite } from './SFInvite';
 import { SFPickMark } from './SFPickMark';
-import { useCardWidth } from './useCardWidth';
 
 const FILTERS = [{ key: 'all', label: 'Tất cả' }, { key: 'series', label: 'Phim bộ' }, { key: 'movie', label: 'Phim lẻ' }] as const;
 type Filter = (typeof FILTERS)[number]['key'];
@@ -36,8 +36,8 @@ export function SFMyList() {
 
 function List() {
   const open = useOpen();
-  const { gutter } = useLayout();
-  const width = useCardWidth();
+  const { gutter, cell } = useLayout();
+  const width = cell();
   const ids = useLibrary((s) => s.myList);
   const load = useLoad(() => getSavedTitles(useLibrary.getState().myList), []);
   const [filter, setFilter] = useState<Filter>('all');
@@ -51,11 +51,21 @@ function List() {
   if (sort === 'oldest') shown.reverse();
   if (sort === 'name') shown.sort((a, b) => a.card.title.localeCompare(b.card.title, 'vi'));
 
-  const drop = (gone: string[], then?: () => void) => useLibrary.setState((s) => (then?.(), { myList: s.myList.filter((id) => !gone.includes(id)) }));
+  const drop = (gone: string[]) => useLibrary.setState((s) => ({ myList: s.myList.filter((id) => !gone.includes(id)) }));
+  const clear = async (gone: string[]) => {
+    try {
+      await saveLibrary();
+      drop(gone);
+      setPicked(null);
+      showToast({ title: `Đã xoá ${gone.length} mục.` });
+    } catch {
+      showToast({ kind: 'error', title: 'Chưa xoá được. Các mục vẫn còn trong danh sách.', actionLabel: 'Thử lại', onAction: () => void clear(gone) });
+    }
+  };
   const removePicked = () =>
-    ask({ title: `Xoá ${picked!.length} mục khỏi Danh sách của tôi?`, confirmLabel: 'Xoá', cancelLabel: 'Huỷ', confirmKind: 'destructive', onConfirm: () => (drop(picked!), setPicked(null), showToast({ title: `Đã xoá ${picked!.length} mục.` })) });
+    ask({ title: `Xoá ${picked!.length} mục khỏi Danh sách của tôi?`, confirmLabel: 'Xoá', cancelLabel: 'Huỷ', confirmKind: 'destructive', onConfirm: () => void clear(picked!) });
   const press = ({ card, isAvailable }: SavedItem) => {
-    if (picked) return setPicked(picked.includes(card.id) ? picked.filter((id) => id !== card.id) : [...picked, card.id]);
+    if (picked) return setPicked((now) => (now!.includes(card.id) ? now!.filter((id) => id !== card.id) : [...now!, card.id]));
     if (isAvailable) return open.content(card);
     ask({ title: 'Nội dung này không còn trên MyTV. Xoá khỏi danh sách?', confirmLabel: 'Xoá', cancelLabel: 'Huỷ', confirmKind: 'destructive', onConfirm: () => drop([card.id]) });
   };

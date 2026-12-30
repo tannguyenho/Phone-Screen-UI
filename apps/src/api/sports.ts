@@ -32,9 +32,10 @@ const HIGHLIGHTS: Clip[] = [
   ...cuts('evt_hn-hp', [['', '', 74, { isAiCut: true }], ['', '', 58, { isAiCut: true }]]),
   ...cuts('evt_live', [['', '', 66, { isAiCut: true, access: 'PLAN' }]]),
   ...cuts('evt_het', [['', '', 95, { isAiCut: true }], ['', '', 82, { isAiCut: true }], ['', '', 260]]),
-  ...cuts('evt_vn-pt', [['Pha mở tỷ số sau quả phạt góc', 'sport/viet-nam-bo-dao-nha', 71], ['Toàn cảnh trận Việt Nam gặp Bồ Đào Nha', 'sport/viet-nam-bo-dao-nha', 245, { access: 'PLAN' }]]),
+  ...cuts('evt_vn-pt', [['Pha mở tỷ số sau quả phạt góc', 'sport/world-cup-truc-tiep', 71], ['Toàn cảnh trận Việt Nam gặp Bồ Đào Nha', 'sport/world-cup-truc-tiep', 245, { access: 'PLAN' }]]),
   ...cuts('evt_u22-final', [['Bàn mở tỷ số từ pha phản công ở phút 21', 'wide/u22-viet-nam-u22-indonesia', 64, { isAiCut: true }], ['Hai bàn thắng trong ba phút cuối hiệp một', 'sport/chung-ket-sea-games', 88, { isAiCut: true }], ['Khoảnh khắc nhận huy chương vàng', 'sport/sea-games-31', 132]]),
-  ...cuts('evt_chi-hl', [['Ba bàn thắng của trận Hà Nội gặp Nam Định', 'wide/lich-bong-da-nam', 156], ['Những pha va chạm mạnh trên sân Hàng Đẫy', 'wide/lich-bong-da-nam', 92, { ageRating: 'T16' }]]),
+  ...cuts('evt_chi-hl', [['Ba bàn thắng của trận Hà Nội gặp Nam Định', 'league/afc', 156], ['Những pha va chạm mạnh trên sân Hàng Đẫy', 'league/afc', 92, { ageRating: 'T16' }]]),
+  ...cuts('evt_het-han', [['Bốn bàn thắng trên sân Lạch Tray', 'league/afc', 118]]),
 ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 const NEWS: Clip[] = (
@@ -89,7 +90,7 @@ export function getSports(competitionId: string | null): Promise<SportsPage> {
       live: shown.filter((item) => item.status === 'LIVE' && mine(item)),
       upcoming: soon().filter(mine),
       highlights: HIGHLIGHTS.filter(mine).slice(0, 8),
-      replays: shown.filter((item) => item.replay.state === 'READY' && mine(item)).reverse(),
+      replays: shown.filter((item) => item.replay.state === 'READY' && item.replay.expiresAt! > fromNow(0) && mine(item)).reverse(),
       programs: PROGRAMS.filter(mine),
       news: isDropped('news') ? null : NEWS.filter(mine).slice(0, 6),
     },

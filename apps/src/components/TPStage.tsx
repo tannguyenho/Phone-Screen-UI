@@ -2,7 +2,7 @@ import type { ReactNode, Ref } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useChrome } from '@/hooks/useChrome';
 import { useLayout } from '@/hooks/useLayout';
-import { useScrollHandle, type ScrollHandle } from '@/hooks/useScrollHandle';
+import { Reveal, useScrollHandle, type ScrollHandle } from '@/hooks/useScrollHandle';
 import { colors, space } from '@/theme';
 
 export type TPStageProps = {
@@ -25,22 +25,7 @@ export type TPStageProps = {
 export function TPStage({ header, stage, pinned, children, side, onReload, ref }: TPStageProps) {
   const chrome = useChrome();
   const { wide, landscape, width } = useLayout();
-  const { list, y } = useScrollHandle(ref);
   const split = wide && landscape && !!side;
-  const scroll = (content: ReactNode, key: string) => (
-    <ScrollView
-      key={key}
-      ref={key === 'main' ? list : undefined}
-      scrollEventThrottle={32}
-      onScroll={key === 'main' ? ({ nativeEvent }) => void (y.current = nativeEvent.contentOffset.y) : undefined}
-      keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ flexGrow: 1, paddingTop: space[2], paddingBottom: chrome.bottom }}
-      refreshControl={onReload ? <RefreshControl refreshing={false} onRefresh={() => void onReload()} tintColor={colors['object-secondary']} /> : undefined}
-      style={styles.fill}
-    >
-      {content}
-    </ScrollView>
-  );
   return (
     <View style={[styles.page, { paddingTop: chrome.top }]}>
       {/* Vùng tai thỏ cùng màu với khung hình khi hình nằm sát mép trên. */}
@@ -51,18 +36,37 @@ export function TPStage({ header, stage, pinned, children, side, onReload, ref }
           <View style={{ width: Math.round(width * 0.58) }}>
             {stage}
             {pinned}
-            {scroll(children, 'main')}
+            <Scroll ref={ref} onReload={onReload}>{children}</Scroll>
           </View>
-          {scroll(side, 'side')}
+          <Scroll onReload={onReload}>{side}</Scroll>
         </View>
       ) : (
         <>
           {stage}
           {pinned}
-          {scroll(<>{children}{side}</>, 'main')}
+          <Scroll ref={ref} onReload={onReload}>{children}{side}</Scroll>
         </>
       )}
     </View>
+  );
+}
+
+/** Khung cuộn của một cột. */
+function Scroll({ ref, onReload, children }: Pick<TPStageProps, 'ref' | 'onReload' | 'children'>) {
+  const chrome = useChrome();
+  const { list, y, reveal } = useScrollHandle(ref);
+  return (
+    <ScrollView
+      ref={list}
+      scrollEventThrottle={32}
+      onScroll={({ nativeEvent }) => void (y.current = nativeEvent.contentOffset.y)}
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ flexGrow: 1, paddingTop: space[2], paddingBottom: chrome.bottom }}
+      refreshControl={onReload ? <RefreshControl refreshing={false} onRefresh={() => void onReload()} tintColor={colors['object-secondary']} /> : undefined}
+      style={styles.fill}
+    >
+      <Reveal value={reveal}>{children}</Reveal>
+    </ScrollView>
   );
 }
 

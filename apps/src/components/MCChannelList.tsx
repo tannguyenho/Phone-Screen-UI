@@ -1,6 +1,7 @@
 import { useFocusEffect } from 'expo-router';
-import { memo, useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Fragment, memo, useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Animated, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { hasBanner } from '@/api/ads';
 import { getChannels, putFavorites } from '@/api/channels';
 import { ApiError } from '@/api/mock';
 import { useReduceMotion } from '@/hooks/useA11y';
@@ -22,6 +23,7 @@ import { ELIcon } from './ELIcon';
 import { ELImage } from './ELImage';
 import { ELSkeleton } from './ELSkeleton';
 import { ELText } from './ELText';
+import { MCAdBanner } from './MCAdBanner';
 import { MCChipRow } from './MCChipRow';
 import { MCLoad } from './MCLoad';
 
@@ -58,9 +60,10 @@ export function useToggleFavorite() {
     }
   };
   return (channel: Pick<TvChannel, 'id' | 'name'>) =>
-    open.withLogin('Đăng nhập để lưu kênh này vào danh sách của bạn.', () => {
+    open.withLogin('Đăng nhập để lưu kênh này vào danh sách của bạn.', (justSignedIn) => {
       const before = useLibrary.getState().favoriteChannels;
       if (!before.includes(channel.id)) return void save(before, [...before, channel.id], () => showToast({ title: `Đã lưu ${channel.name} vào Kênh truyền hình của bạn.` }));
+      if (justSignedIn) return;
       const after = before.filter((id) => id !== channel.id);
       void save(before, after, () => showToast({ title: `Đã bỏ ${channel.name} khỏi Kênh truyền hình của bạn.`, actionLabel: 'Hoàn tác', onAction: () => void save(after, before, () => {}) }));
     });
@@ -72,6 +75,8 @@ export function MCChannelList({ current, onSelect, onMedia }: MCChannelListProps
   const chrome = useChrome();
   const { gutter, height } = useLayout();
   const profile = useSession((s) => s.profile?.id);
+  // Mua gói xong thì banner biến mất ngay (FR-073-02).
+  useSession((s) => s.account?.plan);
   const load = useLoad(getChannels, [profile]);
   const [width, setWidth] = useState(0);
   const favorites = useFavoriteIds();
@@ -87,6 +92,7 @@ export function MCChannelList({ current, onSelect, onMedia }: MCChannelListProps
   select.current = onSelect;
 
   const side = onMedia ? space[4] : width >= 600 ? space[6] : space[4];
+  const hasAd = !onMedia && hasBanner();
   const isBig = useTextScale() >= 1.3;
   const columns = isBig ? Math.max(2, Math.floor(width / 200)) : Math.max(3, Math.floor((width - side * 2) / 128));
   const cell = Math.floor((width - side * 2 - space[3] * (columns - 1)) / columns);
@@ -144,28 +150,31 @@ export function MCChannelList({ current, onSelect, onMedia }: MCChannelListProps
                   </View>
                 )}
                 <View style={styles.grid}>
-                  {group.channelIds.map((id) => {
+                  {group.channelIds.map((id, i) => {
                     const channel = channels.find((item) => item.id === id)!;
                     return (
-                      <Tile
-                        key={id}
-                        channel={channel}
-                        width={cell}
-                        now={now}
-                        isSaved={mine.includes(id)}
-                        isCurrent={id === current}
-                        isOn={id === current && isOn}
-                        isMoving={id === current && isMoving}
-                        onMedia={onMedia}
-                        onPress={() => select.current(id)}
-                        onSave={() => toggle(channel)}
-                        // Mở ra là thấy ngay kênh đang phát (FR-035-03); đổi nhóm sau đó thì lưới ở đầu (FR-030-04).
-                        onPlace={(y) => {
-                          if (id !== current || isPlaced.current || cell <= 0) return;
-                          isPlaced.current = true;
-                          list.current?.scrollTo({ y: Math.max(0, y - cell), animated: false });
-                        }}
-                      />
+                      <Fragment key={id}>
+                        <Tile
+                          channel={channel}
+                          width={cell}
+                          now={now}
+                          isSaved={mine.includes(id)}
+                          isCurrent={id === current}
+                          isOn={id === current && isOn}
+                          isMoving={id === current && isMoving}
+                          onMedia={onMedia}
+                          onPress={() => select.current(id)}
+                          onSave={() => toggle(channel)}
+                          // Mở ra là thấy ngay kênh đang phát (FR-035-03); đổi nhóm sau đó thì lưới ở đầu (FR-030-04).
+                          onPlace={(y) => {
+                            if (id !== current || isPlaced.current || cell <= 0) return;
+                            isPlaced.current = true;
+                            list.current?.scrollTo({ y: Math.max(0, y - cell), animated: false });
+                          }}
+                        />
+                        {/* Chỗ cố định sau hai hàng kênh đầu (FR-073-11). Banner tự có lề của trang nên kéo ra cho thẳng với lưới. */}
+                        {hasAd && i === Math.min(columns * 2, group.channelIds.length) - 1 && <View style={{ width: width - side * 2 + gutter * 2, marginHorizontal: -gutter }}><MCAdBanner place="tv" /></View>}
+                      </Fragment>
                     );
                   })}
                 </View>

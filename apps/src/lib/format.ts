@@ -38,6 +38,12 @@ export function clock(sec: number) {
 }
 /** 1440 giây là "còn 24 phút", làm tròn lên (API-021-01) */
 export const remaining = (sec: number) => `còn ${Math.max(1, Math.ceil(sec / 60))} phút`;
+/** 999, 1,2K, 123K, 1,5M: làm tròn xuống, dùng cho số lượt thích (FR-041-02) */
+export function compact(n: number) {
+  if (n < 1000) return String(n);
+  const value = n / (n < 1e6 ? 1000 : 1e6);
+  return `${String(value < 100 ? Math.floor(value * 10) / 10 : Math.floor(value)).replace('.', ',')}${n < 1e6 ? 'K' : 'M'}`;
+}
 /** Chỉ hiện ba số cuối (NFR-21): ••• ••• 678 */
 export const maskPhone = (phone: string) => `••• ••• ${phone.slice(-3)}`;
 /** 79.000 ₫ */

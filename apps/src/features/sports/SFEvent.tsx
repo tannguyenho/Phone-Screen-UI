@@ -1,7 +1,7 @@
 import { useIsFocused } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { entitlementOf } from '@/api/entitlement';
+import { entitlementOf, recheck } from '@/api/entitlement';
 import { sourceOf } from '@/api/playback';
 import { getMatch, isFresh } from '@/api/sports';
 import { ELBadge } from '@/components/ELBadge';
@@ -22,7 +22,7 @@ import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
 import { useOpen } from '@/hooks/useOpen';
 import { usePlayGate } from '@/hooks/usePlayGate';
-import { accessButtons } from '@/lib/access';
+import { accessButtons, accessNotice, type AccessButton } from '@/lib/access';
 import { date, duration, timeOnDate } from '@/lib/format';
 import { behindOf, usePlayback, type PlaySource } from '@/stores/playback';
 import { useSession, useViewer } from '@/stores/session';
@@ -86,12 +86,16 @@ function Screen({ event, highlights, others, reload }: Match & { reload: () => P
 
   const phase = phaseOf(event, now);
   const right = entitlementOf(event.id, event.access, event.ageRating);
-  const can = right.state === 'PLAYABLE';
+  // Trước giờ: đã có gói hoặc sự kiện miễn phí thì không còn gì phải mua.
+  const can = right.state === 'PLAYABLE' || (right.state === 'UPCOMING' && right.isSoldInApp && !right.requiredPlans.length);
+  const before = phase === 'soon' || phase === 'due' || phase === 'late';
+  const timed = phase === 'soon' && event.isTimeSet;
   const main = sourceOf(event.id)!;
   const teaser: PlaySource = { id: `trl_${event.id}`, kind: 'film', title: `Trailer ${event.title}`, image: event.posterUrl, durationSec: event.trailerSec ?? 0, ageRating: event.ageRating };
   const source = trailer ? teaser : main;
   const mine = play.now?.id === event.id;
-  const behind = mine ? behindOf(play) : 0;
+  // Hết phút xem thử thì hình đứng lại, không phải đang tua lại.
+  const behind = mine && play.now?.trialSec !== 0 ? behindOf(play) : 0;
   const hidden = !!event.score && !revealed && (phase === 'LIVE' ? behind >= 1 : isFresh(event) && phase === 'ENDED');
   const replayGone = !!event.replay.expiresAt && new Date(event.replay.expiresAt).getTime() < now;
   const canReplay = phase === 'ENDED' && event.replay.state === 'READY' && !replayGone;
@@ -126,8 +130,9 @@ function Screen({ event, highlights, others, reload }: Match & { reload: () => P
     if (phase === 'CANCELLED') return <SFStageNote text="Trận này đã huỷ." detail={event.statusReason ?? undefined} action={other} />;
     // Luồng của trận mất tín hiệu thì gợi ý trận khác, không báo mã lỗi như phim (ER-056-04).
     if (phase === 'LIVE' && mine && play.problem === 'failed') return <SFStageNote text="Tín hiệu trận đang bị gián đoạn." detail="MyTV đang tự thử lại." action={{ label: 'Thử lại', onPress: play.retry }} secondary={other} />;
+    if (canReplay && mine && play.ended) return <SFStageNote text="Trận đấu đã kết thúc." action={other} secondary={{ label: 'Đóng', onPress: play.stop }} />;
     if (phase !== 'ENDED' || canReplay) return undefined;
-    if (replayGone) return <SFStageNote text="Bản xem lại này đã hết hạn." action={other} />;
+    if (replayGone) return <SFStageNote text="Bản xem lại này đã hết hạn." action={highlights[0] && { label: 'Xem highlight', onPress: () => open.push('/highlights', { id: highlights[0].id }) }} secondary={other} />;
     if (event.highlightState === 'READY') return <SFStageNote text="Trận này chỉ có highlight, không có bản xem lại." />;
     if (event.replay.state === 'PENDING' || event.highlightState === 'PENDING') return <SFStageNote text="Trận đấu đã kết thúc." detail="Bản xem lại hoặc highlight sẽ có tại trang này." action={other} />;
     return <SFStageNote text="Trận này không có bản xem lại." action={other} />;
@@ -144,15 +149,22 @@ function Screen({ event, highlights, others, reload }: Match & { reload: () => P
     )
   );
 
-  const hasActions = (phase === 'soon' && event.isTimeSet) || canReplay || (phase === 'LIVE' && !can);
+  const hasActions = timed || canReplay || ((before || phase === 'LIVE') && !can);
   const split = wide && landscape;
   const clips = <MCRail title="Highlight của trận" items={highlights} keyOf={(item) => item.id} renderItem={(item) => <SFClipCard clip={item} width={card.wide} onPress={() => open.push('/highlights', { id: item.id })} />} />;
   const clipsFirst = phase === 'ENDED' && !split;
   const plan = right.requiredPlans[0]?.name.replace(/^Gói /, '');
-  const goBuy = () => open.access('buy', event.id, right.requiredPlans[0]?.id);
-  const buy = { label: `${right.isUpgrade ? 'Nâng cấp gói' : 'Mua gói'} ${plan}`, onPress: () => (viewer === 'guest' ? open.withLogin(`Đăng nhập để mua gói "${plan}". Gói sẽ nằm trong tài khoản của bạn.`, goBuy) : goBuy()) };
   const buttons = accessButtons(right, viewer, null);
-  const run = (button: typeof buttons.primary) => () => (button.action === 'login' ? watch() : button.action === 'trial' ? watch(true) : open.access(button.action, event.id, button.planId));
+  const notice = !mine && accessNotice(right);
+  const run = ({ action, planId }: AccessButton) => () => {
+    if (action === 'login' || action === 'trial') return watch(action === 'trial');
+    // Đồng hồ của trang vẽ lại mỗi giây, nút tự đổi theo quyền vừa kiểm lại.
+    if (action === 'retry') return recheck();
+    const go = () => open.access(action, event.id, planId);
+    // Khách mua trước được: đăng nhập xong thì tới thẳng màn mua gói đó (FR-072-02).
+    if (action === 'buy' && viewer === 'guest') return open.withLogin(`Đăng nhập để mua gói "${plan}". Gói sẽ nằm trong tài khoản của bạn.`, go);
+    go();
+  };
 
   return (
     <TPStage
@@ -193,26 +205,26 @@ function Screen({ event, highlights, others, reload }: Match & { reload: () => P
           <SFScoreboard event={event} hidden={hidden} onReveal={() => reveal(event.id)} />
           {event.previousStartAt && <ELText variant="footnote" align="center" tone="object-warning">{`Trận đổi sang ${timeOnDate(event.startAt)}.\nGiờ cũ là ${timeOnDate(event.previousStartAt)}.`}</ELText>}
           {hasActions && <View style={styles.actions}>
-            {phase === 'soon' && event.isTimeSet && (
+            {notice && <Say text={notice} />}
+            {!can && (
               <>
-                {can ? event.access === 'PLAN' && <Say text="Gói của bạn xem được trận này." /> : <Say text={`Sự kiện chưa bắt đầu nên chưa xem thử được. Mua trước gói ${plan} để xem ngay khi bắt đầu.`} />}
-                {!can && <ELGlassButton label={buy.label} material="tinted" size="lg" fullWidth onPress={buy.onPress} />}
-                <View style={styles.pair}>
-                  <ELGlassButton label={reminder.on ? 'Đã nhắc' : 'Đặt nhắc'} icon="bell" iconFilled={reminder.on} material={can && !reminder.on ? 'tinted' : 'clear'} size="lg" accessibilityLabel={reminder.on ? `Đã nhắc, bấm để bỏ nhắc ${event.title}` : `Đặt nhắc ${event.title}`} onPress={reminder.toggle} style={styles.grow} />
-                  {event.trailerSec && !trailer && <ELGlassButton label="Xem trailer" icon="play" size="lg" onPress={() => (setTrailer(true), gate.play(teaser, 'FREE'))} style={styles.grow} />}
-                </View>
+                {!mine && <ELGlassButton label={buttons.primary.label} material="tinted" size="lg" fullWidth disabled={buttons.primary.action === 'none'} onPress={run(buttons.primary)} />}
+                {buttons.secondary && <ELGlassButton label={buttons.secondary.label} material={mine && play.now?.trialSec ? 'tinted' : 'clear'} size="lg" fullWidth onPress={run(buttons.secondary)} />}
               </>
             )}
-            {(phase === 'LIVE' || canReplay) &&
-              (can ? (
-                canReplay && !mine && <ELGlassButton label="Xem lại trận đấu" icon="play" iconFilled material="tinted" size="lg" fullWidth onPress={() => watch()} />
-              ) : (
-                <>
-                  {!mine && <ELGlassButton label={buttons.primary.label} material="tinted" size="lg" fullWidth disabled={buttons.primary.action === 'none'} onPress={run(buttons.primary)} />}
-                  {buttons.secondary && <ELGlassButton label={buttons.secondary.label} material={mine && play.now?.trialSec ? 'tinted' : 'clear'} size="lg" fullWidth onPress={run(buttons.secondary)} />}
-                  {buttons.note && <Say text={buttons.note} />}
-                </>
-              ))}
+            {timed && (
+              <View style={styles.pair}>
+                <ELGlassButton label={reminder.on ? 'Đã nhắc' : 'Đặt nhắc'} icon="bell" iconFilled={reminder.on} material={can && !reminder.on ? 'tinted' : 'clear'} size="lg" accessibilityLabel={reminder.on ? `Đã nhắc, bấm để bỏ nhắc ${event.title}` : `Đặt nhắc ${event.title}`} onPress={reminder.toggle} style={styles.grow} />
+                {event.trailerSec && !trailer && <ELGlassButton label="Xem trailer" icon="play" size="lg" onPress={() => (setTrailer(true), gate.play(teaser, 'FREE'))} style={styles.grow} />}
+              </View>
+            )}
+            {can && canReplay && !mine && <ELGlassButton label="Xem lại trận đấu" icon="play" iconFilled material="tinted" size="lg" fullWidth onPress={() => watch()} />}
+            {!can && buttons.note && (
+              <Pressable onPress={() => open.access('buy', event.id)} accessibilityRole="button" accessibilityHint="Mở các gói" style={({ pressed }) => [styles.note, pressed && styles.pressed]}>
+                <ELText variant="footnote" align="center" tone="object-secondary">{buttons.note}</ELText>
+                <ELIcon name="forward" size={16} tone="object-secondary" />
+              </Pressable>
+            )}
             {canReplay && event.replay.expiresAt && <Say text={`Bản xem lại có tới hết ngày ${date(event.replay.expiresAt)}.`} />}
           </View>}
         </View>
@@ -246,6 +258,7 @@ const styles = StyleSheet.create({
   top: { gap: space[4] },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[3] },
   competition: { flexShrink: 1, minHeight: HIT, flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  note: { minHeight: HIT, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[1] },
   pressed: { opacity: 0.6 },
   actions: { width: '100%', maxWidth: MAX_FORM, alignSelf: 'center', gap: space[3] },
   pair: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },

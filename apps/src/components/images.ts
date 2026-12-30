@@ -71,7 +71,6 @@ export const images = {
   'sport/sea-games-31': require('../../assets/images/sport/sea-games-31.jpg'),
   'sport/u17-chau-a': require('../../assets/images/sport/u17-chau-a.jpg'),
   'sport/u23-han-quoc': require('../../assets/images/sport/u23-han-quoc.jpg'),
-  'sport/viet-nam-bo-dao-nha': require('../../assets/images/sport/viet-nam-bo-dao-nha.jpg'),
   'sport/viet-nam-indonesia': require('../../assets/images/sport/viet-nam-indonesia.jpg'),
   'sport/world-cup-truc-tiep': require('../../assets/images/sport/world-cup-truc-tiep.jpg'),
   'sport/xem-lai': require('../../assets/images/sport/xem-lai.jpg'),

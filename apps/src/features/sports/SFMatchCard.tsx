@@ -55,7 +55,7 @@ export function SFMatchCard({ event, width, row }: Props) {
         {row && bell}
       </View>
       {!row && (
-        <View pointerEvents="box-none" style={styles.foot}>
+        <View pointerEvents="box-none" style={[styles.foot, !bell && styles.slim]}>
           <View pointerEvents="none" style={styles.name}><ELText variant="caption1" tone="object-secondary">{note}</ELText></View>
           {bell}
         </View>
@@ -104,6 +104,8 @@ const styles = StyleSheet.create({
   when: { minWidth: 78, maxWidth: 120, alignItems: 'flex-start', gap: space[1] },
   teams: { flex: 1, gap: space[2] },
   foot: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  // Không có chuông thì thẻ thấp lại, không để trống chỗ của chuông.
+  slim: { minHeight: 32 },
   name: { flex: 1 },
   block: { backgroundColor: colors['bg-layer-2'], borderRadius: radius.panel, overflow: 'hidden' },
   line: { height: StyleSheet.hairlineWidth, marginHorizontal: space[4], backgroundColor: colors['border-default'] },

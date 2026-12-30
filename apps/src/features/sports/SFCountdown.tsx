@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { ELGlassSurface } from '@/components/ELGlassSurface';
 import { ELText } from '@/components/ELText';
-import { colors, space } from '@/theme';
+import { space } from '@/theme';
 
 /** Đếm ngược tới giờ bắt đầu: từ 24 giờ trở lên ghi ngày và giờ, ít hơn thì ghi giờ, phút, giây. */
 export function SFCountdown({ ms }: { ms: number }) {
@@ -24,8 +24,7 @@ export function SFCountdown({ ms }: { ms: number }) {
 }
 
 const styles = StyleSheet.create({
-  // Nền mờ sẵn dưới kính: ảnh trận nhiều chữ, chữ trên kính vẫn phải đọc được.
-  box: { backgroundColor: colors['bg-media_scrim'], alignSelf: 'center', alignItems: 'center', gap: space[1], paddingHorizontal: space[5], paddingVertical: space[3], marginBottom: space[5] },
+  box: { alignSelf: 'center', alignItems: 'center', gap: space[1], paddingHorizontal: space[5], paddingVertical: space[3], marginBottom: space[5] },
   row: { flexDirection: 'row', gap: space[5] },
   part: { alignItems: 'center', minWidth: 48 },
   number: { fontVariant: ['tabular-nums'] },

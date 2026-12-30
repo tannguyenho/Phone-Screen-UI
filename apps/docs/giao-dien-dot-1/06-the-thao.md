@@ -55,38 +55,38 @@ Mỗi trạng thái trong cột giữa phải thấy được trên app. Cột T
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 055-1 | Trang Thể thao | Đang tải, có trận đang diễn ra, không có trận đang diễn ra, đang lọc theo giải, giải không có nội dung, chưa có nội dung nào, một dải hỏng, cả trang hỏng, mất mạng | | |
-| 055-2 | Thẻ trận | Đang diễn ra, sắp diễn ra chưa đặt nhắc, sắp diễn ra đã đặt nhắc, miễn phí, cần gói | | |
-| 055-3 | Danh sách đầy đủ của một dải | Đang tải, có nội dung, đang tải thêm, không tải được | | |
-| 055-4 | Trình phát tin tức | Đang phát, đếm ngược sang tin kế, không đếm ngược, hết tin cuối | | |
-| 055-iPad | Bản iPad | Trên iPad, mỗi dải hiện nhiều thẻ hơn theo bề rộng; cầm ngang thì trận đang diễn ra và trận sắp diễn ra nằm cạnh nhau. | | |
+| 055-1 | Trang Thể thao | Đang tải, có trận đang diễn ra, không có trận đang diễn ra, đang lọc theo giải, giải không có nội dung, chưa có nội dung nào, một dải hỏng, cả trang hỏng, mất mạng | Đạt | |
+| 055-2 | Thẻ trận | Đang diễn ra, sắp diễn ra chưa đặt nhắc, sắp diễn ra đã đặt nhắc, miễn phí, cần gói | Đạt (thẻ không có nhãn miễn phí hay cần gói, theo quyết định của chủ dự án) | |
+| 055-3 | Danh sách đầy đủ của một dải | Đang tải, có nội dung, đang tải thêm, không tải được | Đạt | |
+| 055-4 | Trình phát tin tức | Đang phát, đếm ngược sang tin kế, không đếm ngược, hết tin cuối | Đạt | |
+| 055-iPad | Bản iPad | Trên iPad, mỗi dải hiện nhiều thẻ hơn theo bề rộng; cầm ngang thì trận đang diễn ra và trận sắp diễn ra nằm cạnh nhau. | Đạt | |
 
 ### F-056 Xem trực tiếp sự kiện
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 056-1 | Trang sự kiện, sắp diễn ra | Đang tải, còn trên 24 giờ, còn dưới 24 giờ, có trailer, đã đặt nhắc, đã có gói, chưa có gói, đã đổi giờ, hết đếm ngược mà chưa có hình | | |
-| 056-2 | Trang sự kiện, đang diễn ra | Đang phát trực tiếp, đang tua lại và che tỷ số, khách, còn phút xem thử, cần mua gói, mất tín hiệu | | |
-| 056-3 | Trang sự kiện, sau trận | Vừa kết thúc, không có bản xem lại, có bản xem lại, chỉ có highlight, đang che tỷ số, đã hiện tỷ số | | |
-| 056-4 | Trang sự kiện, hoãn hoặc huỷ | Hoãn chưa có giờ mới, huỷ, có lý do, không có lý do | | |
-| 056-5 | Trang sự kiện, lỗi | Không tải được, không còn sự kiện | | |
-| 056-6 | Thông báo iOS | Đổi giờ, hoãn, huỷ | | |
-| 056-iPad | Bản iPad | Trên iPad cầm ngang, trình phát và thông tin nằm bên trái, highlight và các trận khác nằm bên phải. Cầm dọc thì xếp như iPhone. | | |
+| 056-1 | Trang sự kiện, sắp diễn ra | Đang tải, còn trên 24 giờ, còn dưới 24 giờ, có trailer, đã đặt nhắc, đã có gói, chưa có gói, đã đổi giờ, hết đếm ngược mà chưa có hình | Đạt | |
+| 056-2 | Trang sự kiện, đang diễn ra | Đang phát trực tiếp, đang tua lại và che tỷ số, khách, còn phút xem thử, cần mua gói, mất tín hiệu | Đạt | |
+| 056-3 | Trang sự kiện, sau trận | Vừa kết thúc, không có bản xem lại, có bản xem lại, chỉ có highlight, đang che tỷ số, đã hiện tỷ số | Đạt | |
+| 056-4 | Trang sự kiện, hoãn hoặc huỷ | Hoãn chưa có giờ mới, huỷ, có lý do, không có lý do | Đạt | |
+| 056-5 | Trang sự kiện, lỗi | Không tải được, không còn sự kiện | Đạt | |
+| 056-6 | Thông báo iOS | Đổi giờ, hoãn, huỷ | Chưa: chưa có thông báo đẩy của iOS, bản web không gửi được | |
+| 056-iPad | Bản iPad | Trên iPad cầm ngang, trình phát và thông tin nằm bên trái, highlight và các trận khác nằm bên phải. Cầm dọc thì xếp như iPhone. | Đạt | |
 
 ### F-057 Lịch thi đấu và thông tin trận
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 057-1 | Lịch thi đấu | Đang tải, hôm nay có trận đang diễn ra, ngày khác, đang lọc một giải, ngày không có trận, giải không có trận, không tải được, mất mạng, tỷ số cập nhật chậm | | |
-| 057-2 | Dòng trận | Sắp diễn ra, trực tiếp, đã kết thúc, đã hoãn, đã huỷ, chưa có giờ, miễn phí, cần gói, không phát trên MyTV, đã đặt nhắc | | |
-| 057-3 | Thông tin trận trên trang sự kiện | Đủ mục, thiếu sân, chưa có diễn biến, trận MyTV không phát | | |
-| 057-iPad | Bản iPad | Trên iPad cầm ngang, dải ngày và danh sách giải nằm bên trái, các trận nằm bên phải. | | |
+| 057-1 | Lịch thi đấu | Đang tải, hôm nay có trận đang diễn ra, ngày khác, đang lọc một giải, ngày không có trận, giải không có trận, không tải được, mất mạng, tỷ số cập nhật chậm | Đạt | |
+| 057-2 | Dòng trận | Sắp diễn ra, trực tiếp, đã kết thúc, đã hoãn, đã huỷ, chưa có giờ, miễn phí, cần gói, không phát trên MyTV, đã đặt nhắc | Đạt (thẻ không có nhãn miễn phí hay cần gói, theo quyết định của chủ dự án) | |
+| 057-3 | Thông tin trận trên trang sự kiện | Đủ mục, thiếu sân, chưa có diễn biến, trận MyTV không phát | Đạt | |
+| 057-iPad | Bản iPad | Trên iPad cầm ngang, dải ngày và danh sách giải nằm bên trái, các trận nằm bên phải. | Đạt | |
 
 ### F-058 Highlight và chương trình thể thao
 
 | Mã | Màn | Trạng thái phải có | Tự kiểm | Kiểm độc lập |
 |---|---|---|---|---|
-| 058-1 | Thẻ highlight | Trong 24 giờ sau trận, sau 24 giờ, có nhãn AI cắt, miễn phí, cần gói | | |
-| 058-2 | Trang xem highlight | Đang phát, đếm ngược sang cái kế, không đếm ngược, hết highlight, highlight cần gói, highlight bị khoá theo độ tuổi, danh sách không tải được | | |
-| 058-3 | Trang chương trình | Đang tải, chưa xem số nào, đang xem dở một số, vừa xem xong một số, chưa có số nào, không tải được | | |
-| 058-iPad | Bản iPad | Trên iPad cầm ngang, danh sách highlight nằm bên phải trình phát. | | |
+| 058-1 | Thẻ highlight | Trong 24 giờ sau trận, sau 24 giờ, có nhãn AI cắt, miễn phí, cần gói | Đạt (thẻ không có nhãn miễn phí hay cần gói, theo quyết định của chủ dự án) | |
+| 058-2 | Trang xem highlight | Đang phát, đếm ngược sang cái kế, không đếm ngược, hết highlight, highlight cần gói, highlight bị khoá theo độ tuổi, danh sách không tải được | Đạt | |
+| 058-3 | Trang chương trình | Đang tải, chưa xem số nào, đang xem dở một số, vừa xem xong một số, chưa có số nào, không tải được | Đạt | |
+| 058-iPad | Bản iPad | Trên iPad cầm ngang, danh sách highlight nằm bên phải trình phát. | Đạt | |

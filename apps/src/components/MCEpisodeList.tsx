@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { EPISODES_PER_PAGE, getEpisodes, type EpisodePage } from '@/api/titles';
 import { useLayout } from '@/hooks/useLayout';
 import { useLoad } from '@/hooks/useLoad';
+import { Reveal } from '@/hooks/useScrollHandle';
 import { date, duration } from '@/lib/format';
 import { downloadId, downloadStatus, isExpired, isExpiring, isPlayable, useDownloads, type Download } from '@/stores/downloads';
 import { usePlayback } from '@/stores/playback';
@@ -19,7 +20,6 @@ import { ELSkeleton } from './ELSkeleton';
 import { ELText } from './ELText';
 import { MCChipRow } from './MCChipRow';
 import { MCLoad } from './MCLoad';
-import { MCState } from './MCState';
 
 export type MCEpisodeListProps = {
   titleId: string;
@@ -33,12 +33,12 @@ export type MCEpisodeListProps = {
 /** Phim đang xếp Mới trước, nhớ theo từng phim (FR-039-05). */
 const newestFirst = new Set<string>();
 const startOf = (episode: number | null) => Math.floor(((episode ?? 1) - 1) / EPISODES_PER_PAGE) * EPISODES_PER_PAGE + 1;
-/** Đưa dòng vào tầm nhìn. Chỉ có ở bản web cho tới khi khung cuộn chung cho phép cuộn từ bên trong. */
-const reveal = (row: unknown) => (row as { scrollIntoView?: (o: object) => void } | null)?.scrollIntoView?.({ block: 'center' });
 
 /** Danh sách tập của phim bộ, dùng ở trang phim (F-039) và trong trình phát (F-048). */
 export function MCEpisodeList({ titleId, current, onSelect, onMedia }: MCEpisodeListProps) {
-  const { gutter } = useLayout();
+  const { gutter, wide, landscape } = useLayout();
+  // Danh sách có khung cuộn riêng thì mở ra là thấy ngay tập đang xem (FR-039-04). Trang một cột thì đứng yên, để không nhảy qua phần thông tin phim.
+  const beside = !!onMedia || (wide && landscape);
   const [from, setFrom] = useState(startOf(current));
   const [newest, setNewest] = useState(newestFirst.has(titleId));
   const [asked, setAsked] = useState<number | null>(null);
@@ -92,20 +92,16 @@ export function MCEpisodeList({ titleId, current, onSelect, onMedia }: MCEpisode
         )
       )}
       {last > 100 && <GoTo last={last} onMedia={onMedia} onGo={(episode) => (setFrom(startOf(episode)), setAsked(episode))} />}
-      {load.status === 'offline' ? (
-        <MCState inline icon="offline" text="Không có kết nối mạng." action={{ label: 'Thử lại', onPress: () => void load.reload() }} onMedia={onMedia} />
-      ) : (
-        <MCLoad load={load} inline onMedia={onMedia} errorText="Chưa tải được danh sách tập." skeleton={<Waiting />} empty={(page) => !page.items.length && { icon: 'episodes', text: 'Chưa có tập nào để xem.' }}>
-          {(page: EpisodePage) => (
-            <View style={[styles.list, { paddingHorizontal: gutter }]}>
-              {(newest ? [...page.items].reverse() : page.items).map((item) => (
-                <Row key={item.number} titleId={titleId} item={item} onSelect={onSelect} onMedia={onMedia} asked={asked === item.number} opened={!!onMedia && item.number === current} />
-              ))}
-              {nextStart && <ELGlassButton label={nameOf(nextStart)} icon="down" iconPosition="end" fullWidth quiet onMedia={onMedia} onPress={() => setFrom(nextStart)} />}
-            </View>
-          )}
-        </MCLoad>
-      )}
+      <MCLoad load={load} inline onMedia={onMedia} errorText="Chưa tải được danh sách tập." offlineText="Không có kết nối mạng." skeleton={<Waiting />} empty={(page) => !page.items.length && { icon: 'episodes', text: 'Chưa có tập nào để xem.' }}>
+        {(page: EpisodePage) => (
+          <View style={[styles.list, { paddingHorizontal: gutter }]}>
+            {(newest ? [...page.items].reverse() : page.items).map((item) => (
+              <Row key={item.number} titleId={titleId} item={item} onSelect={onSelect} onMedia={onMedia} asked={asked === item.number} opened={beside && item.number === current} />
+            ))}
+            {nextStart && <ELGlassButton label={nameOf(nextStart)} icon="down" iconPosition="end" fullWidth quiet onMedia={onMedia} onPress={() => setFrom(nextStart)} />}
+          </View>
+        )}
+      </MCLoad>
     </View>
   );
 }
@@ -115,7 +111,8 @@ const fromDownload = (item: Download): Episode => ({ number: item.episode!, name
 type RowProps = { titleId: string; item: Episode; onSelect: (episode: number) => void; onMedia?: boolean; /** Vừa được tìm bằng ô Tới tập. */ asked?: boolean; /** Tập đang xem khi bảng vừa mở. */ opened?: boolean };
 
 function Row({ titleId, item, onSelect, onMedia, asked, opened }: RowProps) {
-  const row = useRef(null);
+  const row = useRef<ComponentRef<typeof View>>(null);
+  const reveal = useContext(Reveal);
   const [whole, setWhole] = useState(false);
   const [long, setLong] = useState(false);
   const { fontScale } = useWindowDimensions();
@@ -124,7 +121,7 @@ function Row({ titleId, item, onSelect, onMedia, asked, opened }: RowProps) {
   const saved = useDownloads((s) => s.items.find((x) => x.id === downloadId(titleId, item.number)));
   useEffect(() => {
     if (asked || opened) reveal(row.current);
-  }, [asked, opened]);
+  }, [asked, opened, reveal]);
 
   const twoLines = type.footnote.lineHeight * fontScale * 2;
   const main = onMedia ? 'object-onmedia' : 'object-primary';

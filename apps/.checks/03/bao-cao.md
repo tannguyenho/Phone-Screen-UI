@@ -13,7 +13,28 @@ Kèm theo: `MCChannelList`, `MCProgramList` (nhóm 05 đang dùng trong trình p
 
 ## Lệnh kiểm
 
-KET_QUA
+Chạy lại sau lần sửa cuối, bản web:
+
+- `check-ui` bốn màn × `iphone, se, ipad, ipad-land` (`--as vip`): 16 lượt ĐẠT. `--text 1.5` iphone: 4 lượt ĐẠT. Khách: 4 lượt ĐẠT. Hồ sơ trẻ em, hai màn có hình: 4 lượt ĐẠT. `/tv?ad=1` chữ 1.5: ĐẠT.
+- `/player/chn_vtv1`, `/player/chn_antv`, `/player/ttl_hau-due-mat-troi?episode=5` × `iphone, land, ipad-land` (kiểm lại vì có sửa `MCVideoStage`): 9 lượt ĐẠT.
+- `npm run -s typecheck`: không lỗi. `check-code features/tv api/channels api/schedule`: ĐẠT. Quét thêm `components stores hooks`: còn một lỗi có từ trước ở `TPSoon.tsx`, không thuộc nhóm.
+- Sáu luồng Nối màn: chạy bằng `--do`, đạt cả sáu.
+- Tự kiểm: 19 dòng Đạt, 4 dòng Chưa. Vài trạng thái phải dựng bằng cách đổi dữ liệu trong trình duyệt: đẩy đồng hồ (vừa hết hạn, còn 5 phút), đổi mạng giữa chừng (lưu lỗi, phụ đề không bật được), đổi trận đã đặt nhắc thành đã hoãn.
+
+## Đã sửa trong lượt này
+
+- `MCAdBanner place="tv"` nằm sau hai hàng kênh đầu; mua gói xong thì mất ngay; không hiện trong trình phát.
+- Tự thu nhỏ: rời trang khi đang phát thì kênh chuyển sang trạng thái thu nhỏ, quay lại thì hết; tắt trong Cài đặt thì dừng; sang Shorts thì dừng (FR-102-07). Bản web chỉ mô phỏng trạng thái, cửa sổ nhỏ thật là của iOS.
+- Màn quyền xem: cả màn một nút cam, nút Mua gói đầu trang chuyển trong. Hết phút xem thử không còn ghi nhầm "Tua lại, chậm 2 giây".
+- Toàn màn hình có đủ mất tín hiệu, nghỉ phát sóng, phụ đề AI, nút sao.
+- Xem lại tôn trọng "Tự phát tập kế" và nhớ chỗ xem dở theo chương trình.
+- Các lỗi dùng chung 2 tới 7 của báo cáo trước: đã hết; đọc code và chạy lại đều đúng.
+
+## File dùng chung đã sửa
+
+- `src/components/MCVideoStage.tsx`: tín hiệu và phụ đề của kênh khi toàn màn hình; nhóm nút ẩn đi thay vì gỡ, nhờ đó bảng đang mở không tự đóng.
+- `src/hooks/usePlayGate.tsx`: câu mời đăng nhập lấy số tuổi theo nhãn (T16, T18). Mới đọc code, chưa thấy câu T16 trên ảnh.
+- Mới: `src/components/MCChannelSignal.tsx`, `src/components/MCChannelSubtitles.tsx`, chuyển từ `features/tv`. Chưa có design doc và chưa vào `docs/COMPONENT-MAP.md`.
 
 ## Bản thử để người kiểm mở
 
@@ -35,21 +56,14 @@ KET_QUA
 
 ## Lỗi ở phần dùng chung, kèm cách sửa
 
-1. **Nút kính mất viền một bên khi đứng cạnh hàng cuộn (bản web).** Thấy ở hai nút cuối dải ngày và nút Sắp xếp. Thư viện kính cho hai nút gần nhau hoà vào nhau (`COHESION` trong `src/vendor/liquid-glass/engine.ts`) và tính cả phần nút đã bị khung cuộn che. Đã thử bỏ `maskImage` và thêm nền đặc, vẫn còn. Đề nghị: trong `ELGlassSurface.web.tsx` thêm `import { COHESION } from '@/vendor/liquid-glass/engine'; COHESION.on = false;`. Các nút của app cách nhau từ 8px nên không mất hiệu ứng nào. iPhone không bị. Chưa thử vì ngoài phạm vi nhóm.
-2. **`MCChipRow` không cuộn tới mục đang chọn lúc mới mở**: effect chạy trước `onLayout`. Đề nghị: trong `onLayout` của mục có `key === value`, lần đầu thì `scrollTo` luôn. `MCProgramList` đang làm vòng bằng cách chọn ngày sau khi hàng có kích thước.
-3. **`usePlayGate`** luôn mời "Đăng nhập để xem phim này" kể cả với kênh. Đề nghị thêm câu theo `source.kind`. `useTvPlayer` đang tự mời với kênh.
-4. **`library.toggle('favoriteChannels')`** thêm vào đầu danh sách, trái FR-036-06 (thêm vào cuối). Nhóm 03 tự ghi danh sách.
-5. **`api/playback.sourceOf`**: kênh nào cũng dùng ảnh `wide/trieu-ca` và 7200 giây. Đề nghị dùng `liveOf(channel)` của `api/channels.ts`.
-6. **`ELTimeline` của kênh trực tiếp**: khi kéo chỉ hiện "Chậm …", thiếu giờ phát sóng và tên chương trình (FR-034-02), thiếu vạch đổi chương trình (FR-034-03). `programAt()` trong `useTvPlayer.ts` trả về đúng tên cần hiện.
-7. **`MCVideoStage`**: kênh không cho tua thì ẩn thanh và nút lùi; SRS muốn làm mờ và báo ER-034-01 khi bấm.
-8. **ER-034-02** (không tải được đoạn vừa tua tới): `stores/playback.seek` không có đường hỏng để thử.
-9. **`TPStage`** chỉ có một khung cuộn chung, trong khi hai mục phải nhớ chỗ riêng (FR-031-04). `SFChannelPage` làm vòng bằng `Pane` phủ kín khung.
-10. **Dải nhắc trước 5 phút** chỉ chạy khi đang ở trang Truyền hình hoặc lịch. Muốn hiện ở mọi màn thì đặt `SFReminders` ở layout gốc.
-11. **Màn quyền xem** và nút Mua gói ở đầu trang cùng màu cam trên một màn khi khách chưa có gói (M-02).
+1. **`features/title/SFTitle.tsx`, `useFocusEffect`**: rời trang phim thì `stop()` bất kể đang phát gì, nên tắt cả kênh đang thu nhỏ, và quay lại thì phát kênh đó trong trang phim. Đề nghị chỉ ghi `away` và `stop()` khi `was` là phim của trang.
+2. **`features/player/SFPlayer.tsx`**: nhãn "Xem lại" thiếu giờ và ngày (FR-033-05); nhãn Trực tiếp không tự ẩn sau 5 giây (FR-031-09); nút Về trực tiếp ẩn cùng lớp điều khiển (FR-031-10); chọn chương trình trong bảng lịch luôn phát từ đầu (`at: 0`), không tiếp chỗ xem dở (FR-033-04).
+3. **`ELGlassSheet` trên iPad**: bảng nằm sát đáy, SRS muốn ở giữa màn hình (037-iPad).
 
 ## Chưa xong
 
-- Thông báo của iOS (037-4): cần thư viện thông báo và bản chạy trên iPhone.
-- Đang kéo thanh tua có giờ và tên chương trình; đoạn tua tới không tải được (034-1): chờ mục 6, 8 ở trên.
-- Viền nút kính ở dải ngày trên bản web: chờ mục 1 ở trên.
+- 037-4 thông báo của iOS: cần thư viện thông báo và bản chạy trên iPhone.
+- 037-iPad: chờ mục 3 ở trên.
+- 036-2 đang kéo một kênh: xếp bằng nút lên, xuống nên không có trạng thái này.
+- 030-iPad chia đôi màn hình: chưa kiểm.
 - Chưa chạy trên iPhone hay máy ảo iOS; mọi ảnh là bản web.

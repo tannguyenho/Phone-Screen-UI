@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { getAlternatives, getSignal } from '@/api/channels';
-import { ELGlassButton } from '@/components/ELGlassButton';
-import { ELIcon } from '@/components/ELIcon';
-import { ELImage } from '@/components/ELImage';
-import { ELText } from '@/components/ELText';
-import { ChannelLogo } from '@/components/MCChannelList';
+import { ELGlassButton } from './ELGlassButton';
+import { ELIcon } from './ELIcon';
+import { ELImage } from './ELImage';
+import { ELText } from './ELText';
+import { ChannelLogo } from './MCChannelList';
 import { useLayout } from '@/hooks/useLayout';
 import { useOpen } from '@/hooks/useOpen';
 import { time } from '@/lib/format';
@@ -17,7 +17,7 @@ const LONG = 5 * 60_000;
 const lasted = (signal: ChannelSignal) => (signal.since ? Date.now() - Date.parse(signal.since) : 0);
 
 /** Theo dõi tín hiệu của kênh đang xem trực tiếp: tự thử lại mỗi 10 giây trong 5 phút đầu, rồi mỗi 60 giây (FR-107-07). */
-export function useSignal(channelId: string | null) {
+export function useChannelSignal(channelId: string | null) {
   const [signal, setSignal] = useState<ChannelSignal | null>(null);
   const [others, setOthers] = useState<Alternatives | null>(null);
   const [isRetrying, setRetrying] = useState(false);
@@ -29,8 +29,9 @@ export function useSignal(channelId: string | null) {
     let isBusy = false;
     let isDown = false;
     let timer: ReturnType<typeof setTimeout>;
-    const { problem, setProblem } = usePlayback.getState();
-    if (!problem) setProblem('buffering');
+    const { problem, setProblem, startedAt } = usePlayback.getState();
+    // Quay lại một kênh đang chạy, ví dụ từ toàn màn hình, thì hỏi lại mà không ngắt hình.
+    if (!problem && Date.now() - startedAt < 1000) setProblem('buffering');
     const check = async () => {
       if (isBusy) return;
       isBusy = true;
@@ -64,10 +65,10 @@ export function useSignal(channelId: string | null) {
   return { signal, others, isRetrying, retry: () => retry.current() };
 }
 
-type Signal = ReturnType<typeof useSignal>;
+type Signal = ReturnType<typeof useChannelSignal>;
 
-/** Màn báo thay đúng chỗ hình (F-107). iPad còn chỗ thì gợi ý nằm luôn trong đó. */
-export function SFSignalCover({ signal, others, isRetrying, retry, onChannel }: Signal & { onChannel: (channel: TvChannel) => void }) {
+/** Màn báo thay đúng chỗ hình (F-107). iPad và toàn màn hình còn chỗ thì gợi ý nằm luôn trong đó. */
+export function MCSignalCover({ signal, others, isRetrying, retry, onChannel, full }: Signal & { onChannel: (channel: TvChannel) => void; full?: boolean }) {
   const { wide } = useLayout();
   if (!signal) return null;
   const isOff = signal.status === 'OFF_AIR';
@@ -81,13 +82,13 @@ export function SFSignalCover({ signal, others, isRetrying, retry, onChannel }: 
       <ELIcon name={isOff ? 'clock' : 'broadcast'} tone="object-onmedia_secondary" />
       <ELText variant="subheadline" align="center" tone="object-onmedia" style={styles.text}>{text}</ELText>
       {!isOff && <ELGlassButton label="Thử lại" dense onMedia loading={isRetrying} onPress={retry} style={styles.middle} />}
-      {wide && others && <SFAlternatives others={others} onChannel={onChannel} onMedia />}
+      {(wide || full) && others && <MCAlternatives others={others} onChannel={onChannel} onMedia />}
     </View>
   );
 }
 
 /** Tối đa ba kênh và một phim để xem trong lúc chờ (FR-107-06). */
-export function SFAlternatives({ others, onChannel, onMedia }: { others: Alternatives; onChannel: (channel: TvChannel) => void; onMedia?: boolean }) {
+export function MCAlternatives({ others, onChannel, onMedia }: { others: Alternatives; onChannel: (channel: TvChannel) => void; onMedia?: boolean }) {
   const open = useOpen();
   const { title } = others;
   if (!title && !others.channels.length) return null;

@@ -22,7 +22,8 @@ function statusOf(source: TvSource, behind: number, signal: ChannelSignal | null
 /** Hàng ngay dưới hình, lúc nào cũng thấy: trạng thái, tên kênh, tên chương trình, Về trực tiếp, lưu kênh (FR-031-08 tới FR-031-10). */
 export function SFOnAir({ channel, source, isOn, signal, onLive }: Props) {
   const { gutter } = useLayout();
-  const behind = usePlayback((s) => (isOn ? Math.round(behindOf(s)) : 0));
+  // Hết phút xem thử thì hình đã dừng, không phải đang tua lại.
+  const behind = usePlayback((s) => (isOn && s.now?.trialSec !== 0 ? Math.round(behindOf(s)) : 0));
   const now = useClock((s) => s.now);
   const isSaved = useFavoriteIds().includes(channel.id);
   const toggle = useToggleFavorite();

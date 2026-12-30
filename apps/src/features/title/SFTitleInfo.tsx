@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useReducer, useRef, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { entitlementOf } from '@/api/entitlement';
+import { entitlementOf, recheck } from '@/api/entitlement';
 import { episodeAccess } from '@/api/titles';
-import { ELBadge } from '@/components/ELBadge';
 import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELGlassSheet } from '@/components/ELGlassSheet';
 import { ELIcon, type IconName } from '@/components/ELIcon';
@@ -10,7 +10,7 @@ import { ELProgressBar } from '@/components/ELProgressBar';
 import { ELText } from '@/components/ELText';
 import { useLayout } from '@/hooks/useLayout';
 import { useOpen } from '@/hooks/useOpen';
-import { accessButtons, type AccessButton } from '@/lib/access';
+import { accessButtons, accessNotice, type AccessButton } from '@/lib/access';
 import { date, duration } from '@/lib/format';
 import { usePlayback } from '@/stores/playback';
 import { useViewer } from '@/stores/session';
@@ -35,6 +35,18 @@ export function SFTitleInfo({ title, playing, episode, onPlay, onTrailer, onFull
   const { fontScale } = useWindowDimensions();
   const [reading, setReading] = useState(false);
   const [long, setLong] = useState(false);
+  // Mở một tên từ bảng mô tả rồi quay lại thì bảng vẫn đang mở (FR-109-04).
+  const left = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (left.current) setReading(true);
+      left.current = false;
+    }, []),
+  );
+  const leave = () => {
+    left.current = true;
+    setReading(false);
+  };
   const { episodes: eps, maxQuality } = title;
   const length = eps ? (eps.total ? `${eps.released}/${eps.total} tập` : `${eps.released} tập`) : title.status === 'RELEASED' && duration(title.durationSec).replace(/ /g, '\u00a0');
   const most = type.subheadline.lineHeight * fontScale * LINES;
@@ -45,7 +57,7 @@ export function SFTitleInfo({ title, playing, episode, onPlay, onTrailer, onFull
         <ELText variant="footnote" tone="object-secondary">{[title.year, title.country, title.genres.join(', '), length].filter(Boolean).join(' · ')}</ELText>
         {(maxQuality >= 1080 || title.badges.length > 0) && (
           <View style={styles.badges}>
-            {maxQuality >= 1080 && <View accessible accessibilityLabel={`Chất lượng ${maxQuality === 2160 ? '4K' : 'Full HD'}`}><ELBadge label={maxQuality === 2160 ? '4K' : 'Full HD'} kind="neutral" /></View>}
+            {maxQuality >= 1080 && <View accessible accessibilityLabel={`Chất lượng ${maxQuality === 2160 ? '4K' : 'Full HD'}`}><ELText variant="caption1" weight="600" tone="object-secondary">{maxQuality === 2160 ? '4K' : 'Full HD'}</ELText></View>}
             {title.badges.map((badge) => (
               <View key={badge} style={styles.badge}>
                 <ELIcon name={SOUND[badge][1]} size={16} tone="object-secondary" />
@@ -87,8 +99,8 @@ export function SFTitleInfo({ title, playing, episode, onPlay, onTrailer, onFull
       <ELGlassSheet visible={reading} title="Mô tả phim" onClose={() => setReading(false)}>
         <View style={styles.sheet}>
           <ELText variant="subheadline">{title.summary}</ELText>
-          <People label="Đạo diễn" names={title.directors} onOpen={() => setReading(false)} />
-          <People label="Diễn viên" names={title.cast} onOpen={() => setReading(false)} />
+          <People label="Đạo diễn" names={title.directors} onOpen={leave} />
+          <People label="Diễn viên" names={title.cast} onOpen={leave} />
           <ELText variant="footnote" tone="object-secondary">{[title.year, title.country, title.genres.join(', '), length].filter(Boolean).join(' · ')}</ELText>
         </View>
       </ELGlassSheet>
@@ -104,7 +116,13 @@ function MainButton({ title, playing, episode, onPlay, onFullscreen }: Omit<SFTi
   const right = entitlementOf(title.id, episodeAccess(title, episode), title.ageRating);
   const progress = episode === target.episode ? target.progress : null;
   const { primary, secondary, note } = accessButtons(right, viewer, progress, episode ?? undefined);
-  const press = ({ action, planId }: AccessButton) => (action === 'buy' ? open.access(action, title.id, planId) : onPlay(action === 'trial'));
+  const notice = accessNotice(right);
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
+  const press = ({ action, planId }: AccessButton) => {
+    if (action === 'retry') return recheck(), redraw();
+    if (action === 'play' || action === 'login' || action === 'trial') return onPlay(action === 'trial');
+    open.access(action, title.id, planId);
+  };
   // Gói đang dùng không có mức chất lượng cao nhất của phim (TB-082-01).
   const plan = right.state === 'PLAYABLE' ? right.currentPlan : null;
   const lower = plan && title.maxQuality === 2160 && plan.id !== 'plan_vip_max';
@@ -121,6 +139,7 @@ function MainButton({ title, playing, episode, onPlay, onFullscreen }: Omit<SFTi
   }
   return (
     <>
+      {notice && <ELText variant="footnote" tone="object-secondary">{notice}</ELText>}
       <ELGlassButton label={primary.label} icon={primary.action === 'play' || primary.action === 'trial' ? 'play' : undefined} iconFilled material="tinted" size="lg" fullWidth disabled={primary.action === 'none'} onPress={() => press(primary)} />
       {progress && right.state === 'PLAYABLE' && (
         <View style={styles.progress}>

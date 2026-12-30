@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { respond } from '@/api/mock';
-import { ELBadge } from '@/components/ELBadge';
-import { ELGlassButton } from '@/components/ELGlassButton';
-import { ELGlassSheet } from '@/components/ELGlassSheet';
-import { showToast } from '@/components/ELGlassToast';
-import { ELOptionRow } from '@/components/ELOptionRow';
-import { ELText } from '@/components/ELText';
+import { ELBadge } from './ELBadge';
+import { ELGlassButton } from './ELGlassButton';
+import { ELGlassSheet } from './ELGlassSheet';
+import { showToast } from './ELGlassToast';
+import { ELOptionRow } from './ELOptionRow';
+import { ELText } from './ELText';
 import { usePlayback } from '@/stores/playback';
 import { useMemory, useTv } from '@/stores/tv';
 import { colors, radius, space } from '@/theme';
@@ -22,7 +22,7 @@ const LINES: Record<SubtitleLang, string[]> = {
 };
 
 /** Nút phụ đề của kênh và bảng chọn ngôn ngữ (F-106). Kênh không có phụ đề thì không có nút. */
-export function SFSubtitleButton({ channel }: { channel: TvChannel }) {
+export function MCSubtitleButton({ channel }: { channel: TvChannel }) {
   const [isOpen, setOpen] = useState(false);
   const chosen = useMemory('subtitle');
   const value = chosen && channel.subtitles.includes(chosen) ? chosen : null;
@@ -61,7 +61,7 @@ export function SFSubtitleButton({ channel }: { channel: TvChannel }) {
 }
 
 /** Dòng phụ đề trên hình, nhãn AI luôn nằm cạnh (FR-106-03). Đặt vào `label` của MCVideoStage nên tự dời lên khi các nút hiện. */
-export function SFSubtitleLine({ channel, source }: { channel: TvChannel; source: TvSource }) {
+export function MCSubtitleLine({ channel, source }: { channel: TvChannel; source: Pick<TvSource, 'kind'> }) {
   const lang = useMemory('subtitle');
   const isRunning = usePlayback((s) => s.playing && !s.problem);
   const [at, setAt] = useState(0);

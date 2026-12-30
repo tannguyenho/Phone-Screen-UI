@@ -7,15 +7,16 @@ let pending: (() => void) | null = null;
 /**
  * Đã đăng nhập thì làm luôn. Khách thì thấy lời mời nêu đúng việc vừa bấm (FR-011-05), ví dụ
  * "Đăng nhập để lưu phim này vào danh sách của bạn."; bấm Đăng nhập thì mở màn đăng nhập.
+ * `justSignedIn`: khách vừa đăng nhập xong. Nút bật tắt khi đó chỉ được bật, vì hồ sơ có thể đã bật sẵn từ trước (FR-041-07).
  */
-export function requireLogin(invite: string, openLogin: () => void, then: () => void) {
-  if (useSession.getState().account) return then();
+export function requireLogin(invite: string, openLogin: () => void, then: (justSignedIn: boolean) => void) {
+  if (useSession.getState().account) return then(false);
   ask({
     title: invite,
     confirmLabel: 'Đăng nhập',
     cancelLabel: 'Để sau',
     onConfirm: () => {
-      pending = then;
+      pending = () => then(true);
       openLogin();
     },
   });

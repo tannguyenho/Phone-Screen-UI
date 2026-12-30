@@ -2,6 +2,7 @@ import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Animated, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { findChannel, liveOf } from '@/api/channels';
 import { cueAt, programsBehind } from '@/api/playback';
 import { useReduceMotion, useScreenReader } from '@/hooks/useA11y';
 import { useOpen } from '@/hooks/useOpen';
@@ -18,6 +19,9 @@ import { ELScrim } from './ELScrim';
 import { ELText } from './ELText';
 import { ELTimeline } from './ELTimeline';
 import { MCAdBreak } from './MCAdBreak';
+import { useFavoriteIds, useToggleFavorite } from './MCChannelList';
+import { MCSignalCover, useChannelSignal } from './MCChannelSignal';
+import { MCSubtitleButton, MCSubtitleLine } from './MCChannelSubtitles';
 import { MCNextCard, MCPlayEnd, useEpisodes } from './MCNextEpisode';
 import { usePlayChoices } from './MCPlayOptions';
 import { MCStageStrip } from './MCStageStrip';
@@ -130,6 +134,11 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
 
   // Kênh, sự kiện trực tiếp mất tín hiệu thì tự thử lại sau mỗi 10 giây (FR-107-07).
   const isChannel = now.id.startsWith('chn_');
+  // Trang kênh tự lo tín hiệu, phụ đề và nút lưu ở quanh hình; toàn màn hình thì nằm ngay trên hình (F-106, F-107, FR-036-01).
+  const channel = full && mine ? findChannel(now.id) : undefined;
+  const signal = useChannelSignal(channel && live && focused && !cover ? channel.id : null);
+  const isSaved = useFavoriteIds().includes(now.id);
+  const toggleSaved = useToggleFavorite();
   const lost = live && focused && play.problem === 'failed';
   useEffect(() => {
     if (!lost) return;
@@ -160,6 +169,8 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
       <MCTrialEnd source={now} onClose={() => (play.stop(), full && open.back())} />
     ) : problem ? (
       <MCState {...problem} inline onMedia />
+    ) : signal.signal ? (
+      <MCSignalCover {...signal} full onChannel={(next) => play.start(liveOf(next))} />
     ) : asking ? (
       <MCState icon="play" text="Bạn còn xem không?" action={{ label: 'Xem tiếp', onPress: () => (setAsking(false), episodes.goNext()) }} secondary={{ label: 'Dừng', onPress: stay }} inline onMedia />
     ) : film && play.ended && !over ? (
@@ -281,7 +292,8 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
               {titled && !narrow && titled}
               {!full && strips}
             </View>
-            {(controls || (!mine && !covered)) && tools}
+            {/* Ẩn chứ không gỡ: bảng mở từ các nút này phải còn khi nút tự ẩn. */}
+            <View pointerEvents="box-none" style={[styles.tools, !(controls || (!mine && !covered)) && styles.gone]}>{tools}</View>
             {tagged && full && !narrow && <ELImage source="brand/mytv-white" fit="contain" style={styles.logo} />}
           </View>
           {full && narrow && (titled || tagged) && (
@@ -291,7 +303,7 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
             </View>
           )}
           {(warned || (tagged && !full)) && (
-            <View pointerEvents="none" style={[styles.warning, hold && !narrow && styles.half]}>
+            <View pointerEvents="none" style={[styles.warning, !full && styles.close, hold && !narrow && styles.half]}>
               {!full && <ELBadge label={now.ageRating!} kind="neutral" />}
               {warned && <ELText variant={full ? 'footnote' : 'caption2'} tone="object-onmedia" accessibilityLiveRegion="polite" style={styles.shadow}>{session.warning}</ELText>}
             </View>
@@ -304,7 +316,7 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
         ) : play.problem === 'buffering' ? (
           <View style={styles.center}><Disc><ActivityIndicator accessibilityLabel="Đang tải hình" size="large" color={colors['object-onmedia']} style={styles.wait} /></Disc></View>
         ) : (
-          <View pointerEvents="box-none" style={[styles.center, full && styles.spread, (near || !!strips || !!cue) && controls && full && box.height < 500 && styles.raised]}>
+          <View pointerEvents="box-none" style={[styles.center, full && styles.spread, !full && narrow && film && styles.lowered, (near || !!strips || !!cue) && controls && full && box.height < 500 && styles.raised]}>
             {controls && !crowded && !dragging ? (
               <>
                 {seekable && <Disc dim={fixed}><ELGlassButton icon="rewind10" size={full ? 'lg' : 'md'} onMedia accessibilityLabel="Lùi 10 giây" onPress={() => play.skip(-10)} /></Disc>}
@@ -326,7 +338,18 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
             )}
             {near && !full && <MCNextCard next={next!} hold={hold} onNext={advance} />}
             {full && strips}
-            {label && !hold && <View pointerEvents="box-none" style={styles.label}>{label}</View>}
+            {channel && !hold && <View pointerEvents="none" style={[styles.label, styles.caption]}><MCSubtitleLine channel={channel} source={now} /></View>}
+            {(label || channel) && !hold && (
+              <View pointerEvents="box-none" style={styles.label}>
+                {label}
+                {channel && (
+                  <View pointerEvents="box-none" style={[styles.tools, styles.end, !controls && styles.gone]}>
+                    <MCSubtitleButton channel={channel} />
+                    <ELGlassButton icon="star" iconFilled={isSaved} onMedia accessibilityLabel={isSaved ? `Bỏ lưu kênh ${channel.name}` : `Lưu kênh ${channel.name}`} onPress={() => toggleSaved(channel)} />
+                  </View>
+                )}
+              </View>
+            )}
             {controls && !(near && !full) && (
               <View style={[styles.row, styles.times]}>
                 {!live && <ELText variant={text} tone="object-onmedia">{clock(play.position)}</ELText>}
@@ -338,6 +361,8 @@ export function MCVideoStage({ source, onPlay, playLabel = 'Phát', lead, headin
             {controls && bottom}
           </View>
         )}
+        {/* Kênh mất hình vẫn đổi được kênh khác (FR-107-05, ER-035-04). */}
+        {channel && covered && !cover && !hold && !locked && now.trialSec !== 0 && bottom}
       </View>
     </View>
     {!full && trialText && <MCStageStrip {...trialText} flat />}
@@ -383,11 +408,17 @@ const styles = StyleSheet.create({
   times: { gap: space[3] },
   top: { minHeight: 44 },
   lead: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  tools: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  // Dòng phụ đề được rộng gần hết màn như trên trang.
+  caption: { marginHorizontal: -space[3] },
+  end: { marginLeft: 'auto' },
+  gone: { display: 'none' },
   title: { flexShrink: 1 },
   titleRow: { gap: space[3], marginTop: space[2] },
   tag: { alignSelf: 'center' },
   logo: { width: 67, height: 16, marginLeft: space[1] },
   warning: { flexDirection: 'row', alignItems: 'flex-start', gap: space[2], paddingHorizontal: space[1], marginTop: space[2], maxWidth: 560 },
+  close: { marginTop: space[1] },
   half: { maxWidth: '48%' },
   shadow: { flexShrink: 1 },
   note: { marginTop: space[2] },
@@ -395,6 +426,8 @@ const styles = StyleSheet.create({
   spread: { gap: space[12] },
   // iPhone cầm ngang: nhấc các nút giữa lên để phụ đề và thẻ Tập kế tiếp không đè lên nút.
   raised: { bottom: space[12] },
+  // Khung trong trang của iPhone chỉ cao hơn 200: hạ các nút giữa xuống để cảnh báo độ tuổi hai dòng nằm trọn phía trên.
+  lowered: { top: space[6] },
   disc: { ...StyleSheet.absoluteFill, borderRadius: radius.pill, backgroundColor: colors['bg-media_scrim'], opacity: 0.6 },
   wait: { padding: space[2] },
   cover: { flexGrow: 1, justifyContent: 'center' },

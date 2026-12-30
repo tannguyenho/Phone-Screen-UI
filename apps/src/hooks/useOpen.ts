@@ -25,7 +25,7 @@ export function useOpen() {
       back: () => (router.canGoBack() ? router.back() : router.replace('/')),
       /** Trang của nội dung theo loại (FR-022-03). */
       content: (card: Pick<ContentCard, 'id' | 'type'>) => {
-        const at = { movie: '/title/[id]', series: '/title/[id]', channel: '/channel/[id]', event: '/event/[id]', shortSeries: '/short-series/[id]', short: '/shorts', clip: '/highlights' }[card.type];
+        const at = { movie: '/title/[id]', series: '/title/[id]', channel: '/channel/[id]', event: '/event/[id]', shortSeries: '/short-series/[id]', short: '/short/[id]', clip: '/highlights' }[card.type];
         push(at, { id: card.id });
       },
       /** Trình phát toàn màn hình. `id` là phim, tập, kênh hoặc sự kiện. */
@@ -35,10 +35,12 @@ export function useOpen() {
         if (action === 'play') push('/player/[id]', { id });
         else if (action === 'trial') push('/player/[id]', { id, trial: '1' });
         else if (action === 'buy') push(planId ? '/packages/[id]' : '/packages', { ...(planId && { id: planId }), for: id });
+        else if (action === 'support') push('/support');
+        else if (action === 'downloads') push('/downloads');
         else if (action === 'login') requireLogin('Đăng nhập để xem nội dung này.', login, () => push('/player/[id]', { id }));
       },
       /** Đã đăng nhập thì làm luôn, khách thì mời đăng nhập bằng câu `invite`. */
-      withLogin: (invite: string, then: () => void) => requireLogin(invite, login, then),
+      withLogin: (invite: string, then: (justSignedIn: boolean) => void) => requireLogin(invite, login, then),
     };
   }, [router]);
 }

@@ -2,15 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { CHANNELS, expiresAt, findChannel, liveOf, programsOf, replayOf } from '@/api/channels';
 import { programAfter } from '@/api/schedule';
 import { usePlayGate } from '@/hooks/usePlayGate';
-import { time, timeOnDate } from '@/lib/format';
+import { timeOnDate } from '@/lib/format';
 import { ask, useAsk } from '@/stores/ask';
 import { behindOf, usePlayback } from '@/stores/playback';
+import { usePlayPrefs } from '@/stores/playPrefs';
 import { useViewer } from '@/stores/session';
 import { useClock, useMemory, useTv } from '@/stores/tv';
 import type { Program } from '@/types/live';
 import type { TvChannel, TvSource } from '@/types/tv';
 
 const isChannel = (id?: string) => !!id?.startsWith('chn_');
+/** Chỗ đang xem dở của từng chương trình, để bấm lại thì phát tiếp (FR-033-04). */
+const halfway = new Map<string, number>();
 const say = (text: string) => usePlayback.getState().say(text);
 
 /** Chương trình của kênh ở một thời điểm, để tua lại qua mốc đổi chương trình thì tên cũng đổi (FR-034-03). */
@@ -50,7 +53,7 @@ export function useTvPlayer(openedId?: string, openedProgram?: Program) {
     }
     const nextSource = program ? replayOf(next, program) : liveOf(next);
     setWanted(nextSource);
-    gate.play(nextSource, next.access, { at: program ? 0 : undefined, trial: s.now?.id === next.id && !!s.now.trialSec });
+    gate.play(nextSource, next.access, { at: program ? (halfway.get(program.programId) ?? 0) : undefined, trial: s.now?.id === next.id && !!s.now.trialSec });
   };
 
   const nowId = now?.id;
@@ -65,7 +68,8 @@ export function useTvPlayer(openedId?: string, openedProgram?: Program) {
   advance.current = () => {
     const from = now?.program;
     const next = from && programAfter(channel, from);
-    if (!next) return;
+    // Mục Tự phát tập kế đang tắt thì hình dừng ở cuối chương trình (FR-033-09).
+    if (!next || !usePlayPrefs.getState().autoNext) return;
     const go = () => {
       const isLive = Date.parse(next.endAt) > Date.now();
       gate.play(isLive ? liveOf(channel) : replayOf(channel, next), channel.access, { at: isLive ? undefined : 0, trial: !!now?.trialSec });
@@ -83,14 +87,15 @@ export function useTvPlayer(openedId?: string, openedProgram?: Program) {
   useEffect(
     () =>
       usePlayback.subscribe((s, before) => {
+        const { program } = (s.now ?? {}) as Partial<TvSource>;
+        if (program && s.position !== before.position) {
+          if (s.ended) halfway.delete(program.programId);
+          else halfway.set(program.programId, s.position);
+        }
         if (!s.now || !isChannel(s.now.id) || s.now.id !== before.now?.id || s.now.kind !== before.now.kind) return;
         if (s.ended && !before.ended) return advance.current();
         if (s.now.kind !== 'live') return;
         if (before.problem === 'weak' && !s.problem && !behindOf(s)) say('Mạng vừa bị chậm. Kênh đã về trực tiếp.');
-        const span = s.now.durationSec;
-        if (!s.playing || before.playing || s.problem || before.problem) return;
-        if (!span) say('Kênh này không tua lại được nên phát từ trực tiếp.');
-        else if (!s.position && !before.position) say(`Chỉ tua lại được trong 2 giờ. Đang phát từ ${time(new Date(Date.now() - span * 1000).toISOString())}.`);
       }),
     [],
   );

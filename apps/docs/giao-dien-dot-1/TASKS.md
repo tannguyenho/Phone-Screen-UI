@@ -9,10 +9,10 @@ Dựng toàn bộ màn của app theo `docs/srs/` với component Liquid Glass. 
 |---|---|---|---|---|
 | [01](01-trang-chu.md) | Trang chủ | F-018 tới F-024 | Xong | |
 | [02](02-kham-pha.md) | Khám phá | F-020 tới F-022, F-025 tới F-029 | Xong | |
-| [03](03-truyen-hinh.md) | Truyền hình | F-030 tới F-034, F-036, F-037, F-106, F-107 | Đang dở | |
-| [04](04-phim.md) | Phim | F-038 tới F-043, F-081, F-082, F-108, F-109 | Đang dở | |
+| [03](03-truyen-hinh.md) | Truyền hình | F-030 tới F-034, F-036, F-037, F-106, F-107 | Xong | |
+| [04](04-phim.md) | Phim | F-038 tới F-043, F-081, F-082, F-108, F-109 | Xong | |
 | [05](05-trinh-phat.md) | Trình phát | F-035, F-044 tới F-053, F-073, F-083, F-098, F-099, F-101 tới F-103, F-110 | Xong | |
-| [06](06-the-thao.md) | Thể thao | F-055 tới F-058 | Đang dở | |
+| [06](06-the-thao.md) | Thể thao | F-055 tới F-058 | Xong | |
 | [07](07-shorts.md) | Shorts | F-059 tới F-061 | Xong | |
 | [08](08-goi-cuoc.md) | Gói cước | F-066 tới F-069, F-072 | Xong | |
 | [09](09-tai-khoan.md) | Tài khoản, cài đặt, hỗ trợ | F-006 tới F-010, F-012, F-076, F-077 | Xong | |

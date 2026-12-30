@@ -7,6 +7,7 @@ import { ELGlassSurface } from './ELGlassSurface';
 import { ELText } from './ELText';
 import { useReduceMotion } from '@/hooks/useA11y';
 import { useLayout } from '@/hooks/useLayout';
+import { Reveal, useScrollHandle } from '@/hooks/useScrollHandle';
 import { radius, space } from '@/theme';
 
 type Props = {
@@ -32,6 +33,7 @@ export function MCSidePanel({ visible, title, onClose, onBack, backTitle = 'Tuá»
   const { width, height, landscape, wide, gutter } = useLayout();
   const insets = useSafeAreaInsets();
   const still = useReduceMotion();
+  const { list, y, reveal } = useScrollHandle();
   const [enter] = useState(() => new Animated.Value(0));
   useEffect(() => {
     enter.setValue(0);
@@ -73,13 +75,16 @@ export function MCSidePanel({ visible, title, onClose, onBack, backTitle = 'Tuá»
             <View style={[styles.fill, styles.clip]}>{children}</View>
           ) : (
             <ScrollView
+              ref={list}
+              scrollEventThrottle={32}
+              onScroll={({ nativeEvent }) => void (y.current = nativeEvent.contentOffset.y)}
               style={[styles.fill, hug && styles.hug]}
               keyboardShouldPersistTaps="handled"
               automaticallyAdjustKeyboardInsets
               onScrollBeginDrag={onTouch}
               contentContainerStyle={[styles.body, content === 'padded' && styles.padded, { paddingBottom: Math.max(insets.bottom, space[4]) }]}
             >
-              {content === 'flush' ? <View style={{ marginHorizontal: space[4] - gutter }}>{children}</View> : children}
+              <Reveal value={reveal}>{content === 'flush' ? <View style={{ marginHorizontal: space[4] - gutter }}>{children}</View> : children}</Reveal>
             </ScrollView>
           )}
         </ELGlassSurface>

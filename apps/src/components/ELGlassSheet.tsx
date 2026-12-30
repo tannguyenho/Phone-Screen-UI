@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Animated, KeyboardAvoidingView, Modal, PanResponder, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReduceMotion } from '@/hooks/useA11y';
-import { useScrollHandle, type ScrollHandle } from '@/hooks/useScrollHandle';
+import { Reveal, useScrollHandle, type ScrollHandle } from '@/hooks/useScrollHandle';
 import { colors, radius, space } from '@/theme';
 import { ELGlassButton } from './ELGlassButton';
 import { ELGlassSurface } from './ELGlassSurface';
@@ -26,7 +26,7 @@ export function ELGlassSheet({ visible, title, onClose, children, footer, onMedi
   const { height, width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const still = useReduceMotion();
-  const { list, y } = useScrollHandle(ref);
+  const { list, y, reveal } = useScrollHandle(ref);
   const [mounted, setMounted] = useState(visible);
   const [open] = useState(() => new Animated.Value(0));
   const [drag] = useState(() => new Animated.Value(0));
@@ -72,7 +72,7 @@ export function ELGlassSheet({ visible, title, onClose, children, footer, onMedi
                 </View>
               </View>
               <ScrollView ref={list} scrollEventThrottle={32} onScroll={({ nativeEvent }) => void (y.current = nativeEvent.contentOffset.y)} style={styles.scroll} contentContainerStyle={[styles.body, !footer && { paddingBottom: Math.max(insets.bottom, space[4]) }]} keyboardShouldPersistTaps="handled">
-                {children}
+                <Reveal value={reveal}>{children}</Reveal>
               </ScrollView>
               {footer && <View style={[styles.foot, { paddingBottom: Math.max(insets.bottom, space[4]) }]}>{footer}</View>}
             </ELGlassSurface>

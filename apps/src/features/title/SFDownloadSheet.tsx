@@ -18,11 +18,16 @@ import { useOpen } from '@/hooks/useOpen';
 import { ask } from '@/stores/ask';
 import { demo } from '@/stores/demo';
 import { downloadId, size, useDownloads } from '@/stores/downloads';
+import { usePlayPrefs } from '@/stores/playPrefs';
 import { useViewer } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 import { space } from '@/theme';
 import type { DownloadOptions, Title } from '@/types/title';
 
 const QUALITY: Record<number, string> = { 480: '480p, nhẹ nhất', 720: '720p', 1080: '1080p, Full HD' };
+// Loại đang dùng khi xem (stores/playPrefs), theo tên trong bảng này.
+const AUDIO: Record<string, string> = { original: 'Tiếng gốc', voice: 'Thuyết minh', dub: 'Lồng tiếng', 'ai-nu': 'Thuyết minh AI', 'ai-nam': 'Thuyết minh AI' };
+const SUBTITLE: Record<string, string> = { vi: 'Tiếng Việt', en: 'Tiếng Anh', off: 'Không có' };
 /** Được xem trọn mới tải được, xem thử thì chưa (FR-043-01). */
 const canWatch = (title: Title, episode: number | null) => entitlementOf(title.id, episodeAccess(title, episode), title.ageRating).state === 'PLAYABLE';
 
@@ -67,7 +72,9 @@ export function SFDownloadSheet({ title }: { title: Title }) {
 function Picker({ title, episode, onClose }: { title: Title; episode: number | null; onClose: () => void }) {
   const load = useLoad(() => getDownloadOptions(title), [title.id]);
   const [chosen, setChosen] = useState(() => (episode ? [episode] : nextUp(title)));
-  const [height, setHeight] = useState(720);
+  // Chọn sẵn mức trong Cài đặt; nội dung hoặc gói không có mức đó thì lấy mức gần nhất bên dưới (FR-043-03).
+  const [asked, setAsked] = useState(() => Number(useSettings.getState().downloadQuality));
+  const height = load.data?.qualities.filter((q) => q.height <= asked).at(-1)?.height ?? asked;
   const freeMb = useDownloads((s) => s.freeMb);
   const count = title.episodes ? chosen.length : 1;
   const sizeOf = (options: DownloadOptions, at: number) => ((options.qualities.find((q) => q.height === at)?.mbPerMinute ?? 0) * title.durationSec) / 60;
@@ -82,7 +89,8 @@ function Picker({ title, episode, onClose }: { title: Title; episode: number | n
   };
   const submit = () => {
     onClose();
-    if (useDownloads.getState().onWifi) return add();
+    // Tắt Chỉ tải bằng Wi-Fi thì tải bằng dữ liệu di động mà không hỏi (FR-076-04).
+    if (useDownloads.getState().onWifi || !useSettings.getState().downloadWifiOnly) return add();
     ask({ title: `Bạn đang dùng dữ liệu di động. Tải ${size(total)} ngay hay chờ Wi-Fi?`, confirmLabel: 'Tải ngay', cancelLabel: 'Chờ Wi-Fi', onConfirm: () => add(), onCancel: () => add(true) });
   };
 
@@ -117,7 +125,7 @@ function Picker({ title, episode, onClose }: { title: Title; episode: number | n
           <View style={styles.box}>
             <View accessibilityRole="radiogroup" accessibilityLabel="Chất lượng">
               {options.qualities.map((q) => (
-                <ELOptionRow key={q.height} label={QUALITY[q.height]} description={size(sizeOf(options, q.height)) + (title.episodes ? ' một tập' : '')} selected={q.height === height} onPress={() => setHeight(q.height)} />
+                <ELOptionRow key={q.height} label={QUALITY[q.height]} description={size(sizeOf(options, q.height)) + (title.episodes ? ' một tập' : '')} selected={q.height === height} onPress={() => setAsked(q.height)} />
               ))}
             </View>
             {title.episodes && <EpisodePicker title={title} chosen={chosen} onChange={setChosen} />}
@@ -129,9 +137,11 @@ function Picker({ title, episode, onClose }: { title: Title; episode: number | n
   );
 }
 
+const having = (names: string[], wanted: string) => (names.includes(wanted) ? wanted : names[0]);
+/** Chọn sẵn âm thanh và phụ đề đang dùng (F-083). */
 function Tracks({ options }: { options: DownloadOptions }) {
-  const [audio, setAudio] = useState(options.audio[0]);
-  const [subtitle, setSubtitle] = useState(options.subtitles[0]);
+  const [audio, setAudio] = useState(() => having(options.audio, AUDIO[usePlayPrefs.getState().audio ?? 'voice']));
+  const [subtitle, setSubtitle] = useState(() => having(options.subtitles, SUBTITLE[usePlayPrefs.getState().subtitle]));
   const list = (names: string[]) => names.map((name) => ({ key: name, label: name }));
   return (
     <View style={styles.tracks}>

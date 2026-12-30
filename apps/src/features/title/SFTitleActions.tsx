@@ -7,18 +7,13 @@ import { ELText } from '@/components/ELText';
 import { DownloadButton } from '@/components/MCEpisodeList';
 import { share } from '@/hooks/share';
 import { useOpen } from '@/hooks/useOpen';
+import { useSave, writeLibrary } from '@/hooks/useSave';
+import { compact } from '@/lib/format';
 import { isExpired, useDownloads, type Download } from '@/stores/downloads';
 import { useLibrary } from '@/stores/library';
 import { useSession } from '@/stores/session';
 import { MAX_FORM, space } from '@/theme';
 import type { Title } from '@/types/title';
-
-/** 999, 1,2K, 123K, 1,5M: làm tròn xuống (FR-041-02). */
-function short(n: number) {
-  if (n < 1000) return String(n);
-  const value = n / (n < 1e6 ? 1000 : 1e6);
-  return `${String(value < 100 ? Math.floor(value * 10) / 10 : Math.floor(value)).replace('.', ',')}${n < 1e6 ? 'K' : 'M'}`;
-}
 
 /** Chữ ngắn dưới nút tải của phim lẻ; câu đầy đủ nằm trong bảng mở ra khi bấm. */
 function fileLabel(file: Download | undefined) {
@@ -33,22 +28,18 @@ function fileLabel(file: Download | undefined) {
 export function SFTitleActions({ title }: { title: Title }) {
   const open = useOpen();
   const signedIn = useSession((s) => !!s.account);
-  const saved = useLibrary((s) => signedIn && s.myList.includes(title.id));
+  const { saved, save } = useSave(title.id);
   const mine = useLibrary((s) => (signedIn ? s.reactions[title.id] : undefined));
   const file = useDownloads((s) => (signedIn && title.type === 'movie' ? s.items.find((x) => x.id === title.id) : undefined));
 
-  const save = () =>
-    open.withLogin('Đăng nhập để lưu phim này vào danh sách của bạn.', () => {
-      const { myList, toggle } = useLibrary.getState();
-      if (toggle('myList', title.id)) showToast({ title: 'Đã lưu vào Danh sách của tôi.', actionLabel: 'Mở danh sách', onAction: () => open.push('/my-list') });
-      else showToast({ title: 'Đã bỏ khỏi Danh sách của tôi.', actionLabel: 'Hoàn tác', onAction: () => useLibrary.setState({ myList }) });
-    });
   const react = (value: 'like' | 'dislike') =>
-    open.withLogin('Đăng nhập để MyTV ghi nhớ bạn thích hay không thích phim này.', () => {
+    open.withLogin('Đăng nhập để MyTV ghi nhớ bạn thích hay không thích phim này.', (justSignedIn) => {
       const { reactions, react: choose } = useLibrary.getState();
-      choose(title.id, value);
-      if (reactions[title.id] === value) return;
-      showToast({ title: value === 'like' ? 'Đã thích. MyTV sẽ gợi ý thêm nội dung như thế này.' : 'Đã ghi nhận. MyTV sẽ bớt gợi ý nội dung như thế này.' });
+      const had = reactions[title.id] === value;
+      if (had && justSignedIn) return;
+      void writeLibrary(() => choose(title.id, value), value === 'like' ? 'Cần có mạng để thích phim.' : 'Cần có mạng để ghi lựa chọn này.', 'Chưa ghi được lựa chọn của bạn.', () => {
+        if (!had) showToast({ title: value === 'like' ? 'Đã thích. MyTV sẽ gợi ý thêm nội dung như thế này.' : 'Đã ghi nhận. MyTV sẽ bớt gợi ý nội dung như thế này.' });
+      });
     });
   const download = () => useDownloads.setState({ request: { titleId: title.id, episode: null } });
 
@@ -56,7 +47,7 @@ export function SFTitleActions({ title }: { title: Title }) {
   return (
     <View style={styles.row}>
       <Action label={saved ? 'Đã lưu' : 'Lưu'} name={saved ? `Bỏ ${title.title} khỏi Danh sách của tôi` : `Lưu ${title.title} vào Danh sách của tôi`} icon={saved ? 'check' : 'plus'} onPress={save} />
-      <Action label={likes ? `Thích ${short(likes)}` : 'Thích'} name={`Thích ${title.title}${likes ? `, ${short(likes)} lượt thích` : ''}`} icon="like" active={mine === 'like'} onPress={() => react('like')} />
+      <Action label={likes ? `Thích ${compact(likes)}` : 'Thích'} name={`Thích ${title.title}${likes ? `, ${compact(likes)} lượt thích` : ''}`} icon="like" active={mine === 'like'} onPress={() => react('like')} />
       <Action label="Không thích" name={`Không thích ${title.title}`} icon="dislike" active={mine === 'dislike'} onPress={() => react('dislike')} />
       {title.canDownload && (
         <Action label={fileLabel(file)} onPress={download}>
@@ -83,6 +74,7 @@ function Action({ label, onPress, ...rest }: ActionProps) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', width: '100%', maxWidth: MAX_FORM },
-  action: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', alignItems: 'center', paddingHorizontal: 2 },
+  // Đủ chỗ cho chữ "Thích" ở cỡ chữ lớn, để không bị ngắt giữa chữ.
+  action: { minWidth: 56, flexGrow: 1, flexShrink: 1, flexBasis: 'auto', alignItems: 'center', paddingHorizontal: 2 },
   label: { paddingTop: space[2], alignSelf: 'stretch' },
 });

@@ -28,7 +28,7 @@ type Row = [key: string, title: string, year: number, country: string, genres: s
 
 const ROWS: Row[] = [
   ['nha-ba-nu', 'Nhà bà Nữ', 2023, 'Việt Nam', 'Hài, Gia đình, Tâm lý', 'T16', 'PLAN', null, { posterUrl: 'brand/nha-ba-nu-art', wideUrl: 'wide/nha-ba-nu', badges: ['UHD'], durationSec: 6120 }],
-  ['bay-kiep-may-man', 'Bảy kiếp may mắn', 2022, 'Trung Quốc', 'Cổ trang, Tình cảm', 'T13', 'MIXED', 38, { posterUrl: 'wide/bay-kiep-may-man', wideUrl: 'wide/bay-kiep-may-man', badges: ['AI_DUB', 'FHD'] }],
+  ['bay-kiep-may-man', 'Bảy kiếp may mắn', 2022, 'Trung Quốc', 'Cổ trang, Tình cảm', 'T13', 'MIXED', 38, { posterUrl: 'wide/bay-kiep-may-man', wideUrl: 'wide/bay-kiep-may-man', badges: ['AI_DUB', 'MULTI_LANGUAGE', 'FHD'] }],
   ['hau-due-mat-troi', 'Hậu duệ mặt trời', 2016, 'Hàn Quốc', 'Tình cảm, Hành động', 'T13', 'MIXED', 16, { badges: ['AI_DUB', 'FHD'] }],
   ['khanh-khanh-nhat-thuong', 'Khanh khanh nhật thường', 2022, 'Trung Quốc', 'Cổ trang, Hài', 'T13', 'PLAN', 40, { wideUrl: 'wide/khanh-khanh-nhat-thuong', badges: ['AI_DUB'] }],
   ['bo-gia', 'Bố già', 2021, 'Việt Nam', 'Gia đình, Hài', 'T13', 'FREE', null, { durationSec: 7680, badges: ['FHD'] }],
@@ -57,7 +57,7 @@ const ROWS: Row[] = [
   ['thu-thach-cuoc-doi', 'Thử thách cuộc đời', 2019, 'Hàn Quốc', 'Tâm lý', 'T13', 'MIXED', 22],
   ['tieng-set-trong-mua', 'Tiếng sét trong mưa', 2019, 'Việt Nam', 'Tâm lý, Gia đình', 'T16', 'FREE', 54],
   ['vua-su-tu', 'Vua sư tử', 2019, 'Mỹ', 'Hoạt hình, Phiêu lưu', 'P', 'PLAN', null, { durationSec: 7080, badges: ['MULTI_LANGUAGE', 'UHD'] }],
-  ['tenet', 'Tenet', 2020, 'Mỹ', 'Hành động, Khoa học viễn tưởng', 'T13', 'PLAN', null, { posterUrl: 'wide/tenet', wideUrl: 'wide/tenet', durationSec: 9000, badges: ['UHD', 'MULTI_LANGUAGE'] }],
+  ['tenet', 'Tenet', 2020, 'Mỹ', 'Hành động, Khoa học viễn tưởng', 'T13', 'PLAN', null, { posterUrl: 'wide/tenet', wideUrl: 'wide/tenet', durationSec: 9000, badges: ['MULTI_LANGUAGE', 'UHD'] }],
   ['tam-sinh-tam-the', 'Tam sinh tam thế: Chẩm thượng thư', 2020, 'Trung Quốc', 'Cổ trang, Kỳ ảo', 'T13', 'MIXED', 56, { posterUrl: 'wide/tam-sinh-tam-the', wideUrl: 'wide/tam-sinh-tam-the', badges: ['AI_DUB'] }],
   ['anh-la-ngoai-le-cua-em', 'Anh là ngoại lệ của em', 2023, 'Trung Quốc', 'Tình cảm', 'T13', 'MIXED', 28, { posterUrl: 'wide/anh-la-ngoai-le-cua-em', wideUrl: 'wide/anh-la-ngoai-le-cua-em' }],
   ['bo-khong-can-con-gai', 'Bố không cần con gái', 2021, 'Trung Quốc', 'Gia đình', 'T13', 'FREE', 32, { posterUrl: 'wide/bo-khong-can-con-gai', wideUrl: 'wide/bo-khong-can-con-gai' }],

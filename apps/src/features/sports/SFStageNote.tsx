@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { ELGlassButton } from '@/components/ELGlassButton';
 import { ELGlassSurface } from '@/components/ELGlassSurface';
 import { ELText } from '@/components/ELText';
-import { colors, space } from '@/theme';
+import { space } from '@/theme';
 
 type Action = { label: string; onPress: () => void };
 
@@ -25,7 +25,6 @@ export function SFStageNote({ text, detail, action, secondary, children }: { tex
 }
 
 const styles = StyleSheet.create({
-  // Nền mờ sẵn dưới kính: ảnh trận nhiều chữ, chữ trên kính vẫn phải đọc được.
-  box: { backgroundColor: colors['bg-media_scrim'], alignSelf: 'center', maxWidth: '92%', alignItems: 'center', gap: space[1], paddingHorizontal: space[5], paddingVertical: space[3], marginBottom: space[3] },
+  box: { alignSelf: 'center', maxWidth: '92%', alignItems: 'center', gap: space[1], paddingHorizontal: space[5], paddingVertical: space[3], marginBottom: space[3] },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space[2], marginTop: space[2] },
 });
