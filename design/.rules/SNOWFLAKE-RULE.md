@@ -11,6 +11,9 @@
 - Thiếu trường hợp thì thêm giá trị enum, không mở thêm prop enum / boolean. Nếu `_MC_` chưa vẽ được trường hợp đó thì thêm prop / giá trị vào `_MC_` trước.
 - Trong Builder Studio, enum này chính là danh sách **Variant** của component; mỗi instance chọn đúng một variant. Không mở thêm prop kiểu Option để đổi cấu hình.
 - Giá trị enum là tên hiển thị của variant, viết kebab-case, mô tả trường hợp (`empty`, `completed-overdue`), không mô tả nội dung mẫu.
+- Chỉ một trường hợp thì không mở enum: `_SF_` là component đơn.
+- Hai trường hợp giống hệt nhau cả cấu trúc lẫn nội dung thì gộp làm một, kể cả khi hai màn khác nhau dùng.
+- Hàng, thẻ lặp lại trong danh sách là instance của một `_SF_` hoặc `_MC_` hàng, không ghép tay từng hàng.
 - Nội dung chữ (tiêu đề, số liệu, giờ, nhãn…) được mở thành prop chữ của `_SF_` và nối thẳng xuống prop chữ của `_MC_`, để page sửa nội dung.
 
 ## Thêm, đổi, bỏ một trường hợp

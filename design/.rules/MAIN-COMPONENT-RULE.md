@@ -25,6 +25,15 @@ Chỉ `_EL_` được dựng từ phần tử cơ bản. Từ `_MC_` trở lên,
 - Hai chỗ cần cùng một thứ (ví dụ nút ✓ hoàn thành ở card và ở màn chi tiết) thì dùng chung một element, không vẽ hai bản.
 - Khi review một component: thấy span / p, icon rời có tương tác, hoặc div tô màu (chấm, vạch) nằm ngoài `_EL_` thì coi là lỗi: thay bằng element có sẵn, hoặc báo PO là thiếu element.
 
+## Property và variant
+
+- Mỗi property đổi được một thứ nhìn thấy trên component. Property không gắn lớp nào, hoặc chỉ có một giá trị, thì bỏ.
+- Khác bố cục thì là variant. Bật tắt một lớp thì là property bật tắt, đổi chữ là property chữ, đổi icon là property thay instance. Không tạo variant chỉ vì khác nội dung mẫu.
+- Component một trường hợp là component đơn, không bọc trong bộ variant. Riêng `_SC_` theo `SCREEN-RULE.md`.
+- Tên property và giá trị nói lên trường hợp ("Có nút quay lại", "Xem dở"). Không dùng "Property 1", không đánh số.
+- Lớp chữ đặt tên theo vai trò (Tên, Dòng phụ, Giá bán). Instance con mà nơi dùng cần chỉnh thì cho lộ property ra ngoài.
+- Bỏ qua auto layout chỉ dành cho lớp đè lên lớp khác: huy hiệu ở góc ảnh, lớp phủ, vạch Home.
+
 ## Đặt tên
 
 - `<tiền tố><TênPascalCase>`, ví dụ `_EL_Button`, `_MC_Dialog`, `_SF_ItemCard`, `_TP_Home`. Tạo component mới thì đặt tiền tố và folder ngay.
@@ -42,6 +51,7 @@ Không đợi được nhắc.
   - Thêm một dòng cho nó vào `apps/docs/COMPONENT-MAP.md`, đúng bảng của tầng, xếp theo ABC: tên kèm link, id, mô tả, dùng khi, dựng từ. Thêm tên nó vào cột "Dùng trong" của mọi component nó dựng từ.
   - Thêm dòng trạng thái cho nó theo `CONNECT-CODE-RULE.md`.
 - **Sửa component:** review Component Info và design doc của nó, đối chiếu với component mới: Do / Don't, Keyword, PROPS, RULES, SUB-ELEMENTS. Chỗ nào lệch thì cập nhật.
+- **Thêm, sửa component trên file Figma:** chạy `scripts/figma/check.mjs` (cách chạy ở `scripts/CLAUDE.md`), sửa tới khi còn 0 lỗi.
 - **Xong một component hoặc page:** mở phần xem trước, bật **Inspect**, sửa hết màu, kiểu chữ và phần tử rời nó báo. Lỗi giữ lại có chủ đích thì ghi vào RULES.
 - **Đổi component con bên trong, đổi tên, chuyển folder hoặc xoá:** sửa `apps/docs/COMPONENT-MAP.md`: dòng của chính nó, cột "Dùng trong" của các component con liên quan, và mục Lệch cấu trúc nếu chỗ lệch vừa được sửa hoặc vừa sinh ra.
 
