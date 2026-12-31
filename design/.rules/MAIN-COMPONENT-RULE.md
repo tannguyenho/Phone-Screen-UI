@@ -1,15 +1,16 @@
-Áp dụng khi tạo, sửa, đổi tên, chuyển folder, xoá hoặc review một component ở mọi tầng. Quy tắc riêng của `_SF_`: `SNOWFLAKE-RULE.md`. Đặt component vào page: `TEMPLATE-RULE.md`.
+Áp dụng khi tạo, sửa, đổi tên, chuyển folder, xoá hoặc review một component ở mọi tầng. Quy tắc riêng của `_SF_`: `SNOWFLAKE-RULE.md`. Đặt component vào page: `TEMPLATE-RULE.md`. Quy tắc riêng của `_SC_`: `SCREEN-RULE.md`.
 
 ## Tầng main component
 
-Bốn tầng, chỉ dùng xuôi một chiều (tầng dưới không dùng tầng trên):
+Năm tầng, chỉ dùng xuôi một chiều (tầng dưới không dùng tầng trên):
 
 | Tầng | Tiền tố tên | Folder | Dựng từ | Ai được dùng |
 |---|---|---|---|---|
 | Element | `_EL_` | Element | Phần tử cơ bản (stack, text, icon, component của Liquid Glass UI) và element khác | Main component |
 | Main Component | `_MC_` | Main Component | Element (và `_MC_` khác) | Snowflake, Template |
-| Snowflake | `_SF_` | `SF · <tên flow>` — mỗi flow một folder; dùng ở từ hai flow trở lên thì để `SF · Dùng chung` | MC + Element + context của flow | Page (đặt vào vùng nội dung của template) |
-| Template | `_TP_` | Không có folder: nằm ở mục Template của Builder Studio | MC + Element: khung màn (thanh tiêu đề, vùng nội dung, tab bar) | Page (gắn một template) |
+| Snowflake | `_SF_` | `SF · <tên flow>` — mỗi flow một folder; dùng ở từ hai flow trở lên thì để `SF · Dùng chung` | MC + Element + context của flow | Screen (đặt vào vùng nội dung của template) |
+| Template | `_TP_` | Không có folder: nằm ở mục Template của Builder Studio | MC + Element: khung màn (thanh tiêu đề, vùng nội dung, tab bar) | Screen (gắn một template) |
+| Screen | `_SC_` | Trên Figma: trang `→ SC` của nhóm màn. Trên Builder Studio: page | Một `_TP_` và các `_SF_` | Flow |
 
 ## Bên trong component
 

@@ -20,7 +20,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Màn đã thiết kế lại, xếp theo luồng: [trang 08 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-9). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
+Màn đã thiết kế lại: [trang SC 08 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-9). Flow dùng các màn này: [nhóm J](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-15). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
 
 Trang 08 vẽ theo luồng mua gói MyTV đang dùng: năm chu kỳ, nhiều phương thức thanh toán, không có màn so sánh gói. App trong `apps/` và `docs/srs/J-goi-cuoc.md` vẫn theo bản chỉ mua qua Apple. Hai bản chờ chủ dự án chọn; khi dựng code thì theo SRS.
 

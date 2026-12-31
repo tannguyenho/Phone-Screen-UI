@@ -1,4 +1,4 @@
-Áp dụng khi dựng, sửa, review một page hoặc đặt template lên canvas. Component được dùng trong template: `SNOWFLAKE-RULE.md`.
+Áp dụng khi dựng, sửa, review một page hoặc đặt template lên canvas. Component được dùng trong template: `SNOWFLAKE-RULE.md`. Màn và flow trên Figma: `SCREEN-RULE.md`.
 
 ## 1 page = 1 template + các Snowflake
 

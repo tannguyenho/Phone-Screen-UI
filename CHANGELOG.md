@@ -7,7 +7,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Nền chung của app trong `apps/`: component kính `ELGlass*` (iPhone dùng kính của iOS 26, bản web dùng Liquid Glass UI), cỡ chữ theo bộ của Apple, chỉ có chế độ tối.
 - Dựng xong và kiểm lại cả 11 nhóm màn trên bản web, chạy bằng dữ liệu mẫu. Chưa thử trên iPhone, iPad thật; các dòng còn lỗi hoặc chưa kiểm được ghi trong từng file ở `apps/docs/giao-dien-dot-1/`.
 - Bỏ F-084 khỏi tài liệu, đợt 1 còn 82 tính năng.
-- Đưa 209 màn iPhone của 11 nhóm lên file Figma Update Phone IOS, xếp theo luồng, có màn mở app. Màn dựng từ component Liquid Glass chia tầng `_EL_`, `_MC_`, `_SF_`, `_TP_`; mỗi tầng một trang, `_SF_` chia trang theo nhóm, component nào cũng có mô tả. Icon dùng bộ Solar. Link từng nhóm nằm ở cột Figma trong `apps/docs/giao-dien-dot-1/TASKS.md`.
+- Đưa 209 màn iPhone của 11 nhóm lên file Figma Update Phone IOS, có màn mở app. Màn dựng từ component Liquid Glass chia tầng `_EL_`, `_MC_`, `_SF_`, `_TP_`, `_SC_`, component nào cũng có mô tả. Flow chia theo nhóm A tới K của PRD và SRS, chỉ dùng `_SC_`; trang Navigation nối tài liệu với flow. Icon dùng bộ Solar. Link từng nhóm nằm ở cột Figma trong `apps/docs/giao-dien-dot-1/TASKS.md`.
 - Nhóm Gói cước trên Figma vẽ theo luồng mua gói MyTV đang dùng, khác với app và SRS. Xem `apps/docs/giao-dien-dot-1/08-goi-cuoc.md`.
 
 ## 2026-12-30 · Khởi tạo repo

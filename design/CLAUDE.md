@@ -9,16 +9,17 @@
 | `DESIGN-TOKEN.md` | Toàn bộ design token của dự án, chia theo cụm và ba tầng primitive → brand → semantic, mỗi token ghi alias | Cần chọn một token; thêm, sửa, xoá token |
 | `.rules/DESIGN-TOKEN-RULE.md` | Kiến trúc ba tầng token, cách đặt tên, quy trình khi cần một màu. Chỉ giữ rule; danh sách token nằm ở `DESIGN-TOKEN.md` | Trước khi thêm hoặc đổi token; tô màu cho một phần tử |
 | `.rules/DESIGN-GUIDELINE.md` | Dùng gì ở đâu: màu, trạng thái tương tác, chữ, icon, bo góc, kính, bố cục, chuyển động, giọng văn | Dựng hoặc review giao diện |
-| `.rules/MAIN-COMPONENT-RULE.md` | Bốn tầng component, bên trong component, đặt tên, việc đi kèm | Tạo, sửa, đổi tên, chuyển folder, xoá, review một component |
+| `.rules/MAIN-COMPONENT-RULE.md` | Năm tầng component, bên trong component, đặt tên, việc đi kèm | Tạo, sửa, đổi tên, chuyển folder, xoá, review một component |
 | `.rules/SNOWFLAKE-RULE.md` | Rule riêng của `_SF_`: một enum chốt cấu hình, thêm / bỏ trường hợp | Tạo hoặc sửa một `_SF_` |
 | `.rules/TEMPLATE-RULE.md` | Dựng page từ một template `_TP_` và các `_SF_`; sắp page theo flow | Dựng, sửa, review một page |
+| `.rules/SCREEN-RULE.md` | Dựng màn `_SC_` và flow trên Figma | Dựng, sửa, review một `_SC_` hoặc một flow |
 | `.rules/CONNECT-CODE-RULE.md` | Export từ Builder Studio về repo, viết lại component bằng React Native, giữ bảng trạng thái | Export; viết component React Native; tạo, đổi tên, xoá component |
 | `components/` | Design doc của từng component: `<ID>.md`, ví dụ `ELButton.md` | Tạo, sửa, dùng hoặc chuyển một component sang code |
 | `builder-studio/` | Bản export App mới nhất từ Builder Studio, đã giải nén. Chỉ đọc | Xem code của design; viết component React Native |
 
 ## Tầng component
 
-`_EL_` Element → `_MC_` Main Component → `_SF_` Snowflake → `_TP_` Template → Page. Tầng bên phải dựng từ tầng bên trái. Rule của từng tầng: `.rules/MAIN-COMPONENT-RULE.md`. Bản đồ mọi component (nằm ở tầng nào, dựng từ gì, ai dùng): `apps/docs/COMPONENT-MAP.md`.
+`_EL_` Element → `_MC_` Main Component → `_SF_` Snowflake → `_TP_` Template → `_SC_` Screen. Tầng bên phải dựng từ tầng bên trái. Trên Builder Studio, một Screen là một page; trên Figma, flow chỉ dùng `_SC_`. Rule của từng tầng: `.rules/MAIN-COMPONENT-RULE.md`. Bản đồ mọi component (nằm ở tầng nào, dựng từ gì, ai dùng): `apps/docs/COMPONENT-MAP.md`.
 
 ## Ghi vào VISUAL-DIRECTION.md
 
@@ -34,7 +35,7 @@ Thêm, sửa token theo quy trình ở `.rules/DESIGN-TOKEN-RULE.md`. Mỗi toke
 |---|---|---|
 | Rule | `.rules/` trong repo | Không có bản sao trên Builder Studio |
 | Giao diện component và page | Project **MyTV iOS** trên Builder Studio | `builder-studio/` (export), rồi `apps/src/components/` |
-| Màn iPhone theo luồng, để xem và góp ý | Code trong `apps/` | File Figma [Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-13): mỗi nhóm màn một trang; component chia trang 🍀 ELEMENT, 🍀 MAIN COMPONENT, 🍀 TEMPLATE và mỗi nhóm một trang ❄️ SF |
+| Màn iPhone theo luồng, để xem và góp ý | Code trong `apps/` | File Figma [Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-2), mở từ trang 🧭 NAVIGATION: 🦶 USER FLOW chia theo nhóm A tới K của PRD và SRS, 🖥️ SCREEN và ❄️ SF chia theo nhóm màn, 🍀 ELEMENT, 🍀 MAIN COMPONENT, 🍀 TEMPLATE mỗi tầng một trang |
 | Token | `DESIGN-TOKEN.md` | Color preset trên Builder Studio, rồi `apps/src/theme/` |
 
 - Mở Builder Studio: trong bản clone của `tannguyenho/builder-studio`, chạy `npm run dev`, rồi mở http://localhost:3333/builder/mytv-ios.

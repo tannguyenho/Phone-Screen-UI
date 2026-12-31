@@ -20,7 +20,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Màn đã thiết kế lại, xếp theo luồng: [trang 01 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-2). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
+Màn đã thiết kế lại: [trang SC 01 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-2). Flow dùng các màn này: [nhóm C](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-8). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
 
 file Figma "Trang chủ": Đề xuất `40741:1507`, Phim bộ `40744:4437`, Danh mục `40744:10750`, bản chốt `40741:7012`. Trang mẫu của design system: file Figma "Design system", node `576:3332`.
 

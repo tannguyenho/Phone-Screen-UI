@@ -194,7 +194,7 @@ Chuyển động chỉ để giải thích việc vừa xảy ra: phần tử t�
 
 ## Components
 
-Bốn tầng, tầng sau dựng từ tầng trước: `_EL_` Element, `_MC_` Main Component, `_SF_` Snowflake, `_TP_` Template. Page chỉ gắn một template và đặt các `_SF_`. Rule: `@.rules/MAIN-COMPONENT-RULE.md`.
+Năm tầng, tầng sau dựng từ tầng trước: `_EL_` Element, `_MC_` Main Component, `_SF_` Snowflake, `_TP_` Template, `_SC_` Screen. Screen chỉ gắn một template và đặt các `_SF_`. Rule: `@.rules/MAIN-COMPONENT-RULE.md`.
 
 Đã có 23 element bằng Liquid Glass, mỗi element một doc `components/<ID>.md`:
 

@@ -28,7 +28,7 @@ File khác chỉ đọc.
 
 ## Figma
 
-Màn đã thiết kế lại, xếp theo luồng: [trang 05 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-6). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
+Màn đã thiết kế lại: [trang SC 05 trong file Update Phone IOS](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=6-6). Flow dùng các màn này: [nhóm F](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-11), [nhóm D](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-9), [nhóm I](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-14), [nhóm B](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-7), [nhóm J](https://www.figma.com/design/PlRv3SQ5yzU6Rul2RR7NFk/Update-Phone-IOS?node-id=81-15). Các mã node bên dưới thuộc bản Figma cũ, chỉ để tham khảo.
 
 Mở bằng công cụ `get_screenshot` của Figma (nạp qua ToolSearch), chỉ đọc. Figma cho biết màn có gì và xếp ra sao; mọi nút, thanh, bảng trong đó đổi sang component kính.
 
