@@ -109,7 +109,11 @@ Font: _chưa chốt_. Tối đa hai họ font, tối đa hai độ đậm (token
 
 ## Icon
 
-Bộ icon: _chưa chốt_. Chỉ dùng một bộ, có trong cả project Builder Studio lẫn app React Native; không trộn hai bộ.
+Bộ icon: [Solar](https://github.com/480-Design/Solar-Icon-Set) của 480 Design (CC BY 4.0). Chỉ dùng một bộ, không trộn hai bộ. Figma đã dùng Solar; app còn dùng Phosphor, chờ chuyển.
+
+- **Lấy icon:** trang 🍀 ICON của file Figma chứa các icon đang dùng, chia theo nhóm. Chưa có thì tìm và thêm từng icon bằng `scripts/figma/icon.mjs`, không nhập cả bộ.
+- **Kiểu:** Outline cho icon thường, Bold cho icon đang chọn, tên có đuôi `-fill`. Cỡ gốc 24.
+- **Tên:** theo tên trong `apps/src/components/ELIcon.tsx`, không theo tên của Solar.
 
 - **Màu:** monotone, cùng token object-* với chữ. Icon mang nghĩa (cảnh báo, lỗi) dùng object-primary hoặc màu ngữ nghĩa, không object-secondary.
 - **Icon không chữ** luôn có nhãn cho VoiceOver.
