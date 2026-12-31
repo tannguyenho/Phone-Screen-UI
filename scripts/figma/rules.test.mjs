@@ -59,8 +59,24 @@ const cases = {
   'trạng thái không có trong flow': [(s) => { s.file.document.children[0].children = []; }, 'trang-thai-trong-flow'],
   'flow đặt main component': [(s) => s.file.document.children[0].children[0].children.push(use('m1')), 'flow-chi-co-man'],
   'snowflake không ai dùng': [(s) => { s.sc.children[0].children[0].children = []; }, 'khong-dung'],
+  'khối rộng hết khung mà đặt cố định': [(s) => { Object.assign(s.sf, { width: 402, paddingLeft: 20, paddingRight: 20, boundVariables: { paddingLeft: {} } }); Object.assign(s.sf.children[0], { width: 362, layoutSizingHorizontal: 'FIXED' }); }, 'co-gian'],
+  'lề màn khác 20': [(s) => Object.assign(s.sf, { width: 402, paddingLeft: 16, paddingRight: 16 }), 'le-trang'],
+  'lề 20 gõ tay, không gắn biến': [(s) => Object.assign(s.sf, { width: 402, paddingLeft: 20, paddingRight: 20 }), 'le-trang'],
+  'bật lớp phủ mà không có gì': [(s) => { const t = s.sc.children[0].children[0]; t.componentProperties = { 'Có lớp phủ#1': { type: 'BOOLEAN', value: true } }; t.children.push({ type: 'SLOT', name: 'Lớp phủ', children: [] }); }, 'lop-phu-rong'],
+  'nút bị làm mờ bằng tay': [(s) => { s.el.name = '_EL_GlassButton'; s.mc.children[0].children[0].opacity = 0.4; }, 'mo-bang-tay'],
+  'instance trỏ về component đã xoá': [(s) => { s.file.components.cu = { name: '_MC_Row/ban-cu' }; s.sf.children.push(use('cu')); }, 'mat-component-goc'],
   'màn có hai template': [(s) => s.sc.children[0].children.push(use('t')), 'mot-template'],
 };
+test('khối fill, lề gắn biến, hàng tự đệm 8 và nút Bị tắt thì hợp lệ', () => {
+  const s = sample();
+  Object.assign(s.sf, { width: 402, paddingLeft: 20, paddingRight: 20, boundVariables: { paddingLeft: {} } });
+  Object.assign(s.sf.children[0], { width: 362, layoutSizingHorizontal: 'FILL' });
+  s.el.name = '_EL_GlassButton';
+  s.file.componentSets.m.description = five(' Ghép từ _EL_GlassButton.');
+  Object.assign(s.mc.children[0].children[0], { opacity: 0.4, componentProperties: { 'Trạng thái': { type: 'VARIANT', value: 'Bị tắt' } } });
+  Object.assign(s.tp, { width: 402, paddingLeft: 12, paddingRight: 12 });
+  assert.deepEqual(run(s.file), []);
+});
 test('khung hình vẽ trong element không cần auto layout', () => {
   const s = sample();
   s.el.children.push({ type: 'FRAME', name: 'Hình vẽ', children: [{ type: 'GROUP', name: 'g', children: [{ type: 'VECTOR', name: 'v' }] }] });

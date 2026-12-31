@@ -34,6 +34,16 @@ Chỉ `_EL_` được dựng từ phần tử cơ bản. Từ `_MC_` trở lên,
 - Lớp chữ đặt tên theo vai trò (Tên, Dòng phụ, Giá bán). Instance con mà nơi dùng cần chỉnh thì cho lộ property ra ngoài.
 - Bỏ qua auto layout chỉ dành cho lớp đè lên lớp khác: huy hiệu ở góc ảnh, lớp phủ, vạch Home.
 
+- Bộ trạng thái của element phải đủ cho mọi nơi dùng. Nơi dùng phải ẩn lớp, đổi màu hay giảm độ mờ bằng tay nghĩa là element đang thiếu property: thêm vào component gốc.
+
+## Kích thước và lề
+
+- Khối rộng theo khung cha thì để fill, khối ôm nội dung thì để hug. Chỉ đặt cố định cho thứ có cỡ riêng: icon, nút tròn, ảnh, logo, mã QR, thẻ trong dải cuộn ngang.
+- Lưới chia cột bằng các ô fill trong hàng auto layout. Hàng thiếu thẻ thì giữ ô trống để cột không giãn.
+- Lề hai bên màn iPhone là 20, gắn biến `lề/trang`. Danh sách có nền hàng tự đệm 8 thì lề 12, chữ vẫn cách mép 20.
+- Không theo lề trang: bảng trượt (cách mép 8, đệm trong 16), hộp thoại, trình phát ngang (theo vùng an toàn), ảnh tràn mép, dải cuộn ngang (lề 20 ở đầu dải).
+- Lề chỉ đặt ở một lớp: ở slot khi mọi khối trong slot có lề, ở từng khối khi slot có khối tràn mép.
+
 ## Đặt tên
 
 - `<tiền tố><TênPascalCase>`, ví dụ `_EL_Button`, `_MC_Dialog`, `_SF_ItemCard`, `_TP_Home`. Tạo component mới thì đặt tiền tố và folder ngay.
@@ -51,7 +61,7 @@ Không đợi được nhắc.
   - Thêm một dòng cho nó vào `apps/docs/COMPONENT-MAP.md`, đúng bảng của tầng, xếp theo ABC: tên kèm link, id, mô tả, dùng khi, dựng từ. Thêm tên nó vào cột "Dùng trong" của mọi component nó dựng từ.
   - Thêm dòng trạng thái cho nó theo `CONNECT-CODE-RULE.md`.
 - **Sửa component:** review Component Info và design doc của nó, đối chiếu với component mới: Do / Don't, Keyword, PROPS, RULES, SUB-ELEMENTS. Chỗ nào lệch thì cập nhật.
-- **Thêm, sửa component trên file Figma:** chạy `scripts/figma/check.mjs` (cách chạy ở `scripts/CLAUDE.md`), sửa tới khi còn 0 lỗi.
+- **Thêm, sửa component trên file Figma:** chạy `scripts/figma/check.mjs` (cách chạy ở `scripts/CLAUDE.md`), sửa tới khi còn 0 lỗi, rồi đi hết `COMPONENT-CHECKLIST.md`.
 - **Xong một component hoặc page:** mở phần xem trước, bật **Inspect**, sửa hết màu, kiểu chữ và phần tử rời nó báo. Lỗi giữ lại có chủ đích thì ghi vào RULES.
 - **Đổi component con bên trong, đổi tên, chuyển folder hoặc xoá:** sửa `apps/docs/COMPONENT-MAP.md`: dòng của chính nó, cột "Dùng trong" của các component con liên quan, và mục Lệch cấu trúc nếu chỗ lệch vừa được sửa hoặc vừa sinh ra.
 

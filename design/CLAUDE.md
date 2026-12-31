@@ -10,6 +10,7 @@
 | `.rules/DESIGN-TOKEN-RULE.md` | Kiến trúc ba tầng token, cách đặt tên, quy trình khi cần một màu. Chỉ giữ rule; danh sách token nằm ở `DESIGN-TOKEN.md` | Trước khi thêm hoặc đổi token; tô màu cho một phần tử |
 | `.rules/DESIGN-GUIDELINE.md` | Dùng gì ở đâu: màu, trạng thái tương tác, chữ, icon, bo góc, kính, bố cục, chuyển động, giọng văn | Dựng hoặc review giao diện |
 | `.rules/MAIN-COMPONENT-RULE.md` | Năm tầng component, bên trong component, đặt tên, việc đi kèm | Tạo, sửa, đổi tên, chuyển folder, xoá, review một component |
+| `.rules/COMPONENT-CHECKLIST.md` | Checklist kiểm component trên Figma theo từng tầng, kèm cách kiểm từng mục | Vừa tạo hoặc sửa component trên Figma |
 | `.rules/SNOWFLAKE-RULE.md` | Rule riêng của `_SF_`: một enum chốt cấu hình, thêm / bỏ trường hợp | Tạo hoặc sửa một `_SF_` |
 | `.rules/TEMPLATE-RULE.md` | Dựng page từ một template `_TP_` và các `_SF_`; sắp page theo flow | Dựng, sửa, review một page |
 | `.rules/SCREEN-RULE.md` | Dựng màn `_SC_` và flow trên Figma | Dựng, sửa, review một `_SC_` hoặc một flow |

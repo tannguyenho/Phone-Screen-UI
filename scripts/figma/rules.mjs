@@ -21,14 +21,48 @@ const DRAWN = new Set(['TEXT', 'RECTANGLE', 'ELLIPSE', 'LINE', 'VECTOR', 'STAR',
 /** Số lớp được bỏ qua auto layout trong một variant: huy hiệu đè góc ảnh, lớp phủ, vạch Home. */
 const ABSOLUTE_LIMIT = { EL: 3, MC: 3, SF: 2, TP: 2, SC: 0 };
 
+/** Màn iPhone rộng 402. Lề hai bên 20; danh sách có hàng tự đệm 8 thì lề 12, chữ vẫn cách mép 20. */
+const PHONE = 402;
+const PAGE_MARGIN = 20;
+const ROW_INSET = 8;
+/** Bảng trượt nổi cách mép màn 8, không theo lề trang. */
+const SHEET = /(Sheet|Panel)$/;
+
 const tierOf = (name) => (/^_(EL|MC|SF|TP|SC)_/.exec(name) || [])[1];
 const layoutOf = (node) => node.layoutMode || 'NONE';
+const widthOf = (node) => node.width ?? node.size?.x ?? node.absoluteBoundingBox?.width ?? 0;
 const isPainted = (list) => Array.isArray(list) && list.some((paint) => paint.visible !== false);
+
+/** Lớp rộng bằng lòng khung cha mà lại đặt cố định: khung cha đổi bề rộng thì nó không co theo. */
+function isStuck(node, parent) {
+  if (!['HORIZONTAL', 'VERTICAL'].includes(layoutOf(parent)) || parent.layoutSizingHorizontal === 'HUG') return false;
+  if (node.layoutPositioning === 'ABSOLUTE' || node.layoutSizingHorizontal !== 'FIXED') return false;
+  const inner = widthOf(parent) - (parent.paddingLeft || 0) - (parent.paddingRight || 0);
+  return widthOf(node) >= 100 && Math.abs(widthOf(node) - inner) < 1;
+}
+
+/** Lề của khung rộng hết màn. Trả về null khi đúng. */
+function wrongMargin(node) {
+  if (Math.round(widthOf(node)) !== PHONE || layoutOf(node) === 'NONE') return null;
+  const left = Math.round(node.paddingLeft || 0);
+  if (!left || left === PAGE_MARGIN - ROW_INSET) return null;
+  if (left !== PAGE_MARGIN) return `lề trái ${left}, phải là ${PAGE_MARGIN}`;
+  return node.boundVariables?.paddingLeft ? null : `lề ${PAGE_MARGIN} chưa gắn biến lề/trang`;
+}
+
+/** Template đang bật lớp phủ trong khi vùng lớp phủ không có gì. */
+function hasEmptyOverlay(node) {
+  const on = Object.entries(node.componentProperties || {}).some(([key, p]) => key.split('#')[0] === 'Có lớp phủ' && p.value === true);
+  if (!on) return false;
+  const find = (n) => (n.name === 'Lớp phủ' ? n : (n.children || []).map(find).find(Boolean));
+  const slot = find(node);
+  return Boolean(slot) && !(slot.children || []).length;
+}
 
 /** Đi qua mọi lớp thuộc chính component, dừng ở instance (bên trong nó là việc của component khác). */
 function walk(node, visit) {
   for (const child of node.children || []) {
-    visit(child);
+    visit(child, node);
     if (child.type !== 'INSTANCE') walk(child, visit);
   }
 }
@@ -180,7 +214,12 @@ export function check(root, mainOf, descriptionOf = (n) => n.description || '') 
       let absolute = 0;
       if (layoutOf(v) === 'NONE' && (v.children || []).length && tier !== 'EL') add('lỗi', 'auto-layout', at, 'khung ngoài không có auto layout');
       const screen = [];
-      walk(v, (n) => {
+      const margin = tier === 'EL' || SHEET.test(name) ? null : wrongMargin(v);
+      if (margin) add('lỗi', 'le-trang', at, margin);
+      walk(v, (n, parent) => {
+        if (tier !== 'EL' && isStuck(n, parent)) add('lỗi', 'co-gian', at, `"${n.name}" rộng cố định ${Math.round(widthOf(n))}, phải để fill`);
+        const inside = tier !== 'EL' && n.type !== 'INSTANCE' && wrongMargin(n);
+        if (inside) add('lỗi', 'le-trang', at, `"${n.name}" ${inside}`);
         if (n.type === 'FRAME' && layoutOf(n) === 'NONE' && (n.children || []).length && !(tier === 'EL' && isDrawing(n))) add('lỗi', 'auto-layout', at, `khung "${n.name}" không có auto layout`);
         if (n.layoutPositioning === 'ABSOLUTE') absolute += 1;
         if (tier !== 'EL' && DRAWN.has(n.type)) add('lỗi', 'chi-dung-instance', at, `lớp ${n.type} "${n.name}" vẽ rời`);
@@ -189,8 +228,13 @@ export function check(root, mainOf, descriptionOf = (n) => n.description || '') 
           const main = mainOf(n);
           const used = main && tierOf(main.set);
           if (!main) add('lỗi', 'mat-component-goc', at, `instance "${n.name}" không còn component gốc`);
+          else if (used && !names.has(main.set)) add('lỗi', 'mat-component-goc', at, `"${n.name}" trỏ về ${main.set}, component đã bị xoá`);
           else if (used && !rule.uses.includes(used)) add('lỗi', 'chieu-tang', at, `dùng ${main.set}`);
-          if (used === 'TP') screen.push(main.set);
+          if (main && /Button$/.test(main.set) && n.opacity < 1 && n.componentProperties?.['Trạng thái']?.value !== 'Bị tắt') add('lỗi', 'mo-bang-tay', at, `${main.set} giảm độ mờ bằng tay, dùng Trạng thái=Bị tắt`);
+          if (used === 'TP') {
+            screen.push(main.set);
+            if (hasEmptyOverlay(n)) add('lỗi', 'lop-phu-rong', at, '"Có lớp phủ" đang bật mà vùng lớp phủ trống');
+          }
         }
       });
       const limit = ABSOLUTE_LIMIT[tier];

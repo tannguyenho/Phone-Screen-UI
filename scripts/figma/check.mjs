@@ -5,7 +5,7 @@
  *   node scripts/figma/check.mjs                Tải file qua Figma REST API rồi kiểm tra.
  *   node scripts/figma/check.mjs file.json      Kiểm tra một file JSON đã tải sẵn (kết quả của GET /v1/files/:key).
  *   node scripts/figma/check.mjs --snippet      In đoạn mã chạy ngay trong Figma, không cần token.
- *   node --test "scripts/figma/*.test.mjs"                  Chạy test của chính bộ rule.
+ *   node --test "scripts/figma/*.test.mjs"    Chạy test của chính bộ rule.
  *
  * Tham số:
  *   FIGMA_TOKEN  biến môi trường, chỉ cần khi tải qua REST API. Token đọc file là đủ. Không ghi token vào repo.
@@ -30,6 +30,8 @@ figma.skipInvisibleInstanceChildren = true;
 for (const page of figma.root.children) if (!page.isPageDivider) await page.loadAsync();
 const mains = new Map();
 for (const page of figma.root.children) for (const i of page.findAllWithCriteria({ types: ['INSTANCE'] })) {
+  // Trang flow chỉ xét màn đặt ngoài cùng. Bỏ lớp lồng bên trong để không quá giờ.
+  if (FLOW_PAGE.test(page.name) && i.id.startsWith('I')) continue;
   const m = await i.getMainComponentAsync();
   if (m) mains.set(i.id, { set: m.parent?.type === 'COMPONENT_SET' ? m.parent.name : m.name, variant: m.name, id: m.id });
 }

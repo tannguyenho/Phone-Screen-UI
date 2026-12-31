@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-31 · Component Figma co giãn được
+
+- Lề hai bên màn iPhone đổi thành 20, gắn biến `lề/trang`. Khối trong màn chuyển từ kích thước cố định sang fill hoặc hug, thử được ở bề rộng 375 và 440.
+- Bổ sung trạng thái và property bật tắt còn thiếu cho Element và Main Component; nơi dùng không còn ẩn lớp bằng tay.
+- `scripts/figma/` có thêm rule về lề, fill và hug, lớp phủ trống, nút làm mờ tay, và script thử co giãn. Checklist kiểm component: `design/.rules/COMPONENT-CHECKLIST.md`.
+
 ## 2026-12-30 · Giao diện đợt 1
 
 - Nền chung của app trong `apps/`: component kính `ELGlass*` (iPhone dùng kính của iOS 26, bản web dùng Liquid Glass UI), cỡ chữ theo bộ của Apple, chỉ có chế độ tối.
